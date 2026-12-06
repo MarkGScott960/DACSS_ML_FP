@@ -14,3 +14,5 @@ jupyter
 ipykernel
 nbformat
 nbclient
+joblib>=1.3
+glum>=3.0              # penalised GLMs for ridge / lasso / elastic net (decision D-26)

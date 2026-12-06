@@ -59,3 +59,103 @@ class RidgeLogit(ElasticNetLogit):
             warnings.simplefilter("ignore", ConvergenceWarning)
             self.m_ = LogisticRegression(C=self.C, max_iter=self.max_iter).fit(Z, np.asarray(y, int))
         return self
+
+
+# ---------------------------------------------------------------------------
+# Development lineup (notebook 11): ridge, lasso and elastic net on one solver
+# ---------------------------------------------------------------------------
+
+GROUPS = ("electoral_autocracy", "closed_autocracy")
+
+
+class GroupDesign:
+    """Training-only preprocessing plus, optionally, regime-group terms (decision D-24).
+
+    Base columns go through ``FeaturePreprocessor`` (median imputation, group missingness
+    indicators, standardisation; fit on training rows). With ``interactions=True`` and a training
+    set that contains non-democracy rows (P1/P2), each regime group present in training adds a
+    0/1 indicator and that indicator times every standardised base column. The interaction
+    columns are left on the standardised-feature scale, so the penalty shrinks each group's
+    deviations towards the shared (democracy) coefficients: partial pooling.
+
+    Every scored row is a democracy, so the group terms are zero at prediction time and the
+    forecast uses the base coefficients only.
+    """
+
+    def __init__(self, cfg: dict[str, Any], columns: list[str], interactions: bool = False):
+        self.cfg, self.columns, self.interactions = cfg, list(columns), interactions
+
+    def fit(self, X: pd.DataFrame) -> "GroupDesign":
+        self.pre_ = FeaturePreprocessor(self.columns, column_groups(self.cfg), coverage_rule_groups(self.cfg)).fit(X)
+        present = set(X["pop_group"].astype(str)) if "pop_group" in X else set()
+        self.groups_ = [g for g in GROUPS if g in present] if self.interactions else []
+        return self
+
+    def transform(self, X: pd.DataFrame) -> np.ndarray:
+        Z = self.pre_.transform(X)
+        if not self.groups_:
+            return Z
+        pg = X["pop_group"].astype(str).to_numpy()
+        G = np.column_stack([(pg == g).astype(float) for g in self.groups_])
+        return np.hstack([Z, G] + [G[:, [j]] * Z for j in range(G.shape[1])])
+
+    @property
+    def names(self) -> list[str]:
+        base = self.pre_.output_names
+        out = list(base) + [f"group__{g}" for g in self.groups_]
+        for g in self.groups_:
+            out += [f"{g}__x__{c}" for c in base]
+        return out
+
+
+class PenalizedLogit:
+    """Penalised logistic regression fit with ``glum`` (decision D-26).
+
+    Objective: mean binomial deviance / 2 + alpha * (l1_ratio * ||b||_1 + (1 - l1_ratio) / 2 * ||b||_2^2),
+    intercept unpenalised. ``l1_ratio`` = 0 is ridge, 1 is lasso. Equivalent to scikit-learn's
+    ``LogisticRegression(C)`` with alpha = 1 / (C * n_rows) (checked: max |dp| ~ 1e-6).
+
+    ``alphas`` may be a single value or a path. A path is fitted once with warm starts and
+    ``predict_proba`` then returns one column per alpha (in the order given).
+    """
+
+    def __init__(self, cfg: dict[str, Any], columns: list[str], alphas, l1_ratio: float = 0.0,
+                 interactions: bool = False, gradient_tol: float = 1e-5, max_iter: int = 500):
+        self.cfg, self.columns = cfg, list(columns)
+        self.alphas = np.atleast_1d(np.asarray(alphas, float))
+        self.l1_ratio, self.interactions = float(l1_ratio), interactions
+        self.gradient_tol, self.max_iter = gradient_tol, max_iter
+
+    def fit(self, X: pd.DataFrame, y) -> "PenalizedLogit":
+        from glum import GeneralizedLinearRegressor
+
+        self.design_ = GroupDesign(self.cfg, self.columns, self.interactions).fit(X)
+        Z = self.design_.transform(X)
+        order = np.argsort(-self.alphas)                  # glum walks the path from strong to weak
+        self.order_ = order
+        kw = dict(family="binomial", l1_ratio=self.l1_ratio, gradient_tol=self.gradient_tol, max_iter=self.max_iter)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            if len(self.alphas) == 1:
+                m = GeneralizedLinearRegressor(alpha=float(self.alphas[0]), **kw).fit(Z, np.asarray(y, float))
+                self.coef_path_, self.intercept_path_ = m.coef_[None, :], np.array([m.intercept_])
+            else:
+                m = GeneralizedLinearRegressor(alphas=self.alphas[order], alpha_search=True, **kw).fit(Z, np.asarray(y, float))
+                inv = np.argsort(order)
+                self.coef_path_ = np.asarray(m.coef_path_)[inv]
+                self.intercept_path_ = np.asarray(m.intercept_path_)[inv]
+        return self
+
+    def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
+        Z = self.design_.transform(X)
+        eta = self.intercept_path_[None, :] + Z @ self.coef_path_.T
+        p = 1.0 / (1.0 + np.exp(-eta))
+        return p[:, 0] if p.shape[1] == 1 else p
+
+    def coef(self, i: int = 0) -> pd.Series:
+        return pd.Series(self.coef_path_[i], index=self.design_.names)
+
+
+def make_penalized(cfg: dict[str, Any], columns: list[str], alphas, l1_ratio: float, interactions: bool) -> PenalizedLogit:
+    """Module-level factory (picklable for parallel workers)."""
+    return PenalizedLogit(cfg, columns, alphas, l1_ratio, interactions)

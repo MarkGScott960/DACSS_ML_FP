@@ -2,7 +2,9 @@
 
 Built in zip 2 (needed by the power simulation; no model has been fit to real outcomes):
   baselines.py   persistence bins, EDI-momentum logit
-  linear.py      ridge logit (primary confirmatory model, D-20b) and elastic net
+  linear.py      ridge logit (primary confirmatory model, D-20b) and elastic net (scikit-learn; power simulation);
+                 PenalizedLogit + GroupDesign (glum; ridge / lasso / elastic net with regime-group terms, D-24, D-26)
+  grids.py       the 39-configuration search designs per model class (D-26)
 
 After the pre-registration is frozen:
   gbm.py         gradient boosting (theory-driven and kitchen-sink)

@@ -1,0 +1,92 @@
+---
+title: "Project Check-in 3: Hypothesis and Literature Review"
+author: "Mark Scott"
+date: "2026-11-04"
+format: html
+---
+
+
+
+# Hypothesis
+
+**H1 (confirmatory).** An elastic-net regression trained only on *clean* V-dem warining-sign features (no component of, or variable derived from the Electoral Democracy Index) will forecast the onset of a democratic autocratization epsiode more accurately than a persistence baseline at horizons $k \in \{1,2\}$. The test is on a locked 2005 to 2024 test set. H1 will only pass if, at both horizons, the Brier skill score is above 0 against persistence and PR-AUC is above the baseline when divided by the base rate. 
+
+**Secondary expectations (estimation only)** At longer horizons ($k \in \{3,5\}$), Paxton's *leading* warning signs (polarization, politcal violence, attacks on courts, and weakened legislative contraints) will add predictive skill beyond the outcomes own interia. I will measure this as the increase in test log loss when I drop all leading groups from the full model and refit it, rather than by reading coefficients. 
+
+
+## Justification
+
+Modern autocratization is a mostly gradual erosion by elected incumbents rather than abrupt coups,[^luhrmann] so no single indicator crossing a threshold will be flagged early. That is the case for a multivariate forecasting model. The ERT framework gives a reproducible threshold-based definition of when an episode starts;[^ert] which means we have a clear outcome to forecast and detect. 
+
+The bar to beat is persistence. Simple models are hard to beat in political forecasting,[^goldstone] and statistically significant predictors often add little out of sample,[^ward] which is why the secondary expectation is tested with drop-group refits. All tuning happens on development folds and the test is scored once, because reported machine-learning skill on rare political events has collapsed when tuning and evaluation share data.[^ns] Finally, H1 uses clean features only because expert-coded indices may carry the coders' overall sense of decline into every indicator;[^littlemeng] removing EDI components makes H1 a harder test. 
+
+# Theoretical Background
+
+::: {.column-page}
+
+| Source | Summary & Key Findings | Purpose | Limitations |
+|---|---|---|---|
+| "A third wave of autocratization is here: What is new about it?",[^luhrmann-s] Anna L&uuml;hrmann and Staffan I. Lindberg, *Democratization*, 2019 | Using V-Dem, the authors define autocrtization as a substantial decline in democratic regime traits and trace three historical waves. They date a third wave from 1994. Unlike earlier waves, it mainly affects democracies and proceeds gradually, through legalistic erosion by elected incumbents who keep a democratic appearance. | This paper lays out the problem of detecting and measuring gradual autocratization. | This paper is largely descriptive, and built on the same V-Dem codings as my project, so it shares the measurement concerns I cover below |
+| "Episodes of Regime Transformation",[^ert-s] Seraphine F. Maerz, Amanda B. Edgell, Matthew C. Wilson, Sebastian Hellmeier, and Staffan I. Lindberg, *Journal of Peace Research*, 2024 | The paper introduces the ERT dataset: 680 episodes of democratization and autocratization from 1900 to 2019. It treats regime change as a gradual and uncertain process, using a single framework for both trends. Episodes fall into four types and ten outcome patterns. Overall, roughly thirty-two percent of episodes end in a regime’s transition. | This dataset will provide the outcome variable I am trying to forecast.  |  Episodes are thresholds computed from V-DEM data, so the outcome depends on V-Dem coding and somewhat arbitrary cutoffs. Episode starts are backdated once the cumulative threshold is crossed, which builds in hindsight. I re-run ERT on truncated data to avoid this |
+| "How Democracies Prevail: Democratic resilience as a two-stage process",[^boese] Vanessa A. Boese, Amanda B. Edgell, Sebastian Hellmeier, Seraphine F. Maerz, and Staffan I. Lindberg, *Democratization*, 2021 | This paper aimed at uncovering how modern democratic polities wither under autocratic pressure, and when they recover. The authors found that democratic resilience is divided into two distinct phases: (1) the capacity of a democracy to avoid the *start* of autocratization; (2) its ability to avoid breakdown once an episode has begun. | This paper helped me design my own modeling framework. My model needs to detect the onset, then severity or breakdown. | Uses the same ERT episodes and V-Dem data, so its stage definitions inherit the same thresholds and measurement concerns |
+
+: {tbl-colwidths="[22,34,24,20]"}
+
+:::
+
+# Modeling Background
+
+::: {.column-page}
+
+
+| Source | Summary & Key Findings | Purpose | Limitations |
+|---|---|---|---|
+| "Comparing Random Forest with Logistic Regression for Predicting Class-Imbalanced Civil War Onset Data",[^muchlinski] David Muchlinski, David Siroky, Jingrui He, and Matthew Kocher, *Political Analysis*, 2016 | This paper compares the performance of random forest and logistic regression models in predicting rare conflict events. The authors found that random forest models outperformed logistic regression. | I believe the purpose of this paper is clear to me; it provides a clear reference for model selection on my imbalanced dataset. It is the standard reference for comparing tree ensembles with logistic regression on an imbalanced political dataset. | Its out-of-sample claims did not survive replication (next two rows), so I treat it as motivation for the comparison, not as evidence of support that ensembles are guaranteed to be superior |
+| "Comparing Random Forest with Logistic Regression for Predicting Class Imbalanced Civil War Onset Data: A Comment.",[^wang] Yu Wang, *Political Analysis*, 2019 | Wang finds that Muchlinski et al. tuned with cross-validation but drew their reported results from a final model trained on the full dataset. The random forest was also badly calibrated, and boosting performed about as well | This paper shows why I evaluate calibration, not just ranking metrics like AUC | This is a short comment on one paper. It re-examines evaluation but does not propose general validation designs. | 
+| "How Cross-Validation Can Go Wrong and What to Do About It",[^ns-s] Marcel Neunhoeffer and Sebastian Sternberg, *Political Analysis*, 2019 | Using one cross validation procedure for both tuning and error estimation seriously overstates performance and every training step must happen inside the training folds. In their reanalysis of Muchlinski et al., PR-AUC fell from 0.43 to 0.07 out of sample | This paper provides the fix for the methods I want to follow. By tuning on rolling-origin development folds only, imputation remains inside each fold, and a locked test set will mitigate and provide a more rigorous evaluation of my model | This addresses ordinary k-fold cross-validation, not time series; extending its logic to rolling-origin validation is a new step I am adding| 
+| "The perils of policy by p-value: Predicting Civil Conflicts",[^ward-s]  Michael D. Ward, Brian D. Greenhill, and Kristin M. Bakke, *Journal of Peace Research*, 2010| This paper shows that significant variables often add little out of sample predictive power. | This paper supports my model design, which tests incremental skill, and uses drop-group refits rather than just reading the coefficients | Focuses on civil conflict models; the transfer to regime change is an assumption | 
+| "A Global Model for Forecasting Political Instability",[^goldstone-s] Jack A Goldstone et al., *American Journal of Political Science*, 2010 | This is the classic instability forecasting model. A four-variable model (regime type with factionalism, infant mortality, armed conflict in neighboring states, and state-led discrimination) forecasts instability two years ahead with high accuracy. | It shows that simple models can be serious workhorses. This is why I hold my models to a persistence baseline | Forecasts instability broadly (including civil war and adverse regime change), not autocratization onset specifically. |
+
+: {tbl-colwidths="[22,34,24,20]"}
+
+:::
+
+# My Blind Spots
+
+Most of my blind spots come from the fact that I will be relying on the V-DEM dataset. Little and Meng found that expert coded indices such as V-Dem can overstate democratic backsliding, because objective indicators such as electoral competivness show *less* decline in comparison.[^littlemeng-s] This speaks to the circularity in the V-Dem dataset, as my features and outcomes are coded retroactively by the same biased (in a statistical manner) experts, allowing this bias to sit on both sides of the model. This means any model may learn to predict the coder and not the underlying phenomenon. It is important to note that V-Dem researchers dispute this claim.[^knutsen]
+
+
+
+[^luhrmann]: Anna L&uuml;hrmann and Staffan I. Lindberg, "A Third Wave of Autocratization Is Here: What Is New about It?," *Democratization* 26, no. 7 (2019): 1095-1113.
+
+[^ert]: Seraphine F. Maerz, Amanda B. Edgell, Matthew C. Wilson, Sebastian Hellmeier, and Staffan I. Lindberg, "Episodes of Regime Transformation," *Journal of Peace Research* 61, no. 6 (2024): 967-984.
+
+[^boese]: Vanessa A. Boese, Amanda B. Edgell, Sebastian Hellmeier, Seraphine F. Maerz, and Staffan I. Lindberg, "How Democracies Prevail: Democratic Resilience as a Two-Stage Process," *Democratization* 28, no. 5 (2021): 885-907.
+
+[^muchlinski]: David Muchlinski, David Siroky, Jingrui He, and Matthew Kocher, "Comparing Random Forest with Logistic Regression for Predicting Class-Imbalanced Civil War Onset Data," *Political Analysis* 24, no. 1 (2016): 87-103.
+
+[^wang]: Yu Wang, "Comparing Random Forest with Logistic Regression for Predicting Class-Imbalanced Civil War Onset Data: A Comment," *Political Analysis* 27, no. 1 (2019): 107-110.
+
+[^ns]: Marcel Neunhoeffer and Sebastian Sternberg, "How Cross-Validation Can Go Wrong and What to Do About It," *Political Analysis* 27, no. 1 (2019): 101-106.
+
+[^ward]: Michael D. Ward, Brian D. Greenhill, and Kristin M. Bakke, "The Perils of Policy by P-Value: Predicting Civil Conflicts," *Journal of Peace Research* 47, no. 4 (2010): 363-375.
+
+[^goldstone]: Jack A. Goldstone, Robert H. Bates, David L. Epstein, Ted Robert Gurr, Michael B. Lustik, Monty G. Marshall, Jay Ulfelder, and Mark Woodward, "A Global Model for Forecasting Political Instability," *American Journal of Political Science* 54, no. 1 (2010): 190-208.
+
+[^littlemeng]: Andrew T. Little and Anne Meng, "Measuring Democratic Backsliding," *PS: Political Science & Politics* 57, no. 2 (2024): 149-161.
+
+[^knutsen]: Carl Henrik Knutsen et al., "Conceptual and Measurement Issues in Assessing Democratic Backsliding," *PS: Political Science & Politics* 57, no. 2 (2024).
+
+[^luhrmann-s]: L&uuml;hrmann and Lindberg, "A Third Wave of Autocratization Is Here."
+
+[^ert-s]: Maerz et al., "Episodes of Regime Transformation."
+
+[^goldstone-s]: Goldstone et al., "A Global Model for Forecasting Political Instability."
+
+[^ward-s]: Ward, Greenhill, and Bakke, "The Perils of Policy by P-Value."
+
+[^ns-s]: Neunhoeffer and Sternberg, "How Cross-Validation Can Go Wrong."
+
+[^littlemeng-s]: Little and Meng, "Measuring Democratic Backsliding."
+
+

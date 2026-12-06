@@ -25,7 +25,7 @@ rdata = ["pyreadr>=0.5"]
 notebooks = ["jupyter", "ipykernel", "nbformat", "nbclient"]
 dev = ["pytest>=8"]
 # Added in later zips (models). Listed now so the environment can be built once.
-models = ["lightgbm>=4", "shap>=0.45", "lifelines>=0.29"]
+models = ["glum>=3.0", "joblib>=1.3", "lightgbm>=4", "shap>=0.45", "lifelines>=0.29"]
 # scikit-survival and torch are installed separately (see README) because their
 # wheels depend on platform / CUDA build.
 

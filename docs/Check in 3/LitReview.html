@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Mark Scott">
+<meta name="dcterms.date" content="2026-11-04">
+
+<title>Project Check-in 3: Hypothesis and Literature Review</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="LitReview_files/libs/clipboard/clipboard.min.js"></script>
+<script src="LitReview_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="LitReview_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="LitReview_files/libs/quarto-html/popper.min.js"></script>
+<script src="LitReview_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="LitReview_files/libs/quarto-html/anchor.min.js"></script>
+<link href="LitReview_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="LitReview_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="LitReview_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="LitReview_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="LitReview_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Project Check-in 3: Hypothesis and Literature Review</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Mark Scott </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 4, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="hypothesis" class="level1">
+<h1>Hypothesis</h1>
+<p><strong>H1 (confirmatory).</strong> An elastic-net regression trained only on <em>clean</em> V-dem warining-sign features (no component of, or variable derived from the Electoral Democracy Index) will forecast the onset of a democratic autocratization epsiode more accurately than a persistence baseline at horizons <span class="math inline">\(k \in \{1,2\}\)</span>. The test is on a locked 2005 to 2024 test set. H1 will only pass if, at both horizons, the Brier skill score is above 0 against persistence and PR-AUC is above the baseline when divided by the base rate.</p>
+<p><strong>Secondary expectations (estimation only)</strong> At longer horizons (<span class="math inline">\(k \in \{3,5\}\)</span>), Paxton’s <em>leading</em> warning signs (polarization, politcal violence, attacks on courts, and weakened legislative contraints) will add predictive skill beyond the outcomes own interia. I will measure this as the increase in test log loss when I drop all leading groups from the full model and refit it, rather than by reading coefficients.</p>
+<section id="justification" class="level2">
+<h2 class="anchored" data-anchor-id="justification">Justification</h2>
+<p>Modern autocratization is a mostly gradual erosion by elected incumbents rather than abrupt coups,<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> so no single indicator crossing a threshold will be flagged early. That is the case for a multivariate forecasting model. The ERT framework gives a reproducible threshold-based definition of when an episode starts;<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> which means we have a clear outcome to forecast and detect.</p>
+<p>The bar to beat is persistence. Simple models are hard to beat in political forecasting,<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> and statistically significant predictors often add little out of sample,<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> which is why the secondary expectation is tested with drop-group refits. All tuning happens on development folds and the test is scored once, because reported machine-learning skill on rare political events has collapsed when tuning and evaluation share data.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> Finally, H1 uses clean features only because expert-coded indices may carry the coders’ overall sense of decline into every indicator;<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> removing EDI components makes H1 a harder test.</p>
+</section>
+</section>
+<section id="theoretical-background" class="level1 page-columns page-full">
+<h1>Theoretical Background</h1>
+<div class="column-page">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 34%">
+<col style="width: 24%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Summary &amp; Key Findings</th>
+<th>Purpose</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“A third wave of autocratization is here: What is new about it?”,<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> Anna Lührmann and Staffan I. Lindberg, <em>Democratization</em>, 2019</td>
+<td>Using V-Dem, the authors define autocrtization as a substantial decline in democratic regime traits and trace three historical waves. They date a third wave from 1994. Unlike earlier waves, it mainly affects democracies and proceeds gradually, through legalistic erosion by elected incumbents who keep a democratic appearance.</td>
+<td>This paper lays out the problem of detecting and measuring gradual autocratization.</td>
+<td>This paper is largely descriptive, and built on the same V-Dem codings as my project, so it shares the measurement concerns I cover below</td>
+</tr>
+<tr class="even">
+<td>“Episodes of Regime Transformation”,<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> Seraphine F. Maerz, Amanda B. Edgell, Matthew C. Wilson, Sebastian Hellmeier, and Staffan I. Lindberg, <em>Journal of Peace Research</em>, 2024</td>
+<td>The paper introduces the ERT dataset: 680 episodes of democratization and autocratization from 1900 to 2019. It treats regime change as a gradual and uncertain process, using a single framework for both trends. Episodes fall into four types and ten outcome patterns. Overall, roughly thirty-two percent of episodes end in a regime’s transition.</td>
+<td>This dataset will provide the outcome variable I am trying to forecast.</td>
+<td>Episodes are thresholds computed from V-DEM data, so the outcome depends on V-Dem coding and somewhat arbitrary cutoffs. Episode starts are backdated once the cumulative threshold is crossed, which builds in hindsight. I re-run ERT on truncated data to avoid this</td>
+</tr>
+<tr class="odd">
+<td>“How Democracies Prevail: Democratic resilience as a two-stage process”,<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> Vanessa A. Boese, Amanda B. Edgell, Sebastian Hellmeier, Seraphine F. Maerz, and Staffan I. Lindberg, <em>Democratization</em>, 2021</td>
+<td>This paper aimed at uncovering how modern democratic polities wither under autocratic pressure, and when they recover. The authors found that democratic resilience is divided into two distinct phases: (1) the capacity of a democracy to avoid the <em>start</em> of autocratization; (2) its ability to avoid breakdown once an episode has begun.</td>
+<td>This paper helped me design my own modeling framework. My model needs to detect the onset, then severity or breakdown.</td>
+<td>Uses the same ERT episodes and V-Dem data, so its stage definitions inherit the same thresholds and measurement concerns</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="modeling-background" class="level1 page-columns page-full">
+<h1>Modeling Background</h1>
+<div class="column-page">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 34%">
+<col style="width: 24%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Summary &amp; Key Findings</th>
+<th>Purpose</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“Comparing Random Forest with Logistic Regression for Predicting Class-Imbalanced Civil War Onset Data”,<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> David Muchlinski, David Siroky, Jingrui He, and Matthew Kocher, <em>Political Analysis</em>, 2016</td>
+<td>This paper compares the performance of random forest and logistic regression models in predicting rare conflict events. The authors found that random forest models outperformed logistic regression.</td>
+<td>I believe the purpose of this paper is clear to me; it provides a clear reference for model selection on my imbalanced dataset. It is the standard reference for comparing tree ensembles with logistic regression on an imbalanced political dataset.</td>
+<td>Its out-of-sample claims did not survive replication (next two rows), so I treat it as motivation for the comparison, not as evidence of support that ensembles are guaranteed to be superior</td>
+</tr>
+<tr class="even">
+<td>“Comparing Random Forest with Logistic Regression for Predicting Class Imbalanced Civil War Onset Data: A Comment.”,<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> Yu Wang, <em>Political Analysis</em>, 2019</td>
+<td>Wang finds that Muchlinski et al.&nbsp;tuned with cross-validation but drew their reported results from a final model trained on the full dataset. The random forest was also badly calibrated, and boosting performed about as well</td>
+<td>This paper shows why I evaluate calibration, not just ranking metrics like AUC</td>
+<td>This is a short comment on one paper. It re-examines evaluation but does not propose general validation designs.</td>
+</tr>
+<tr class="odd">
+<td>“How Cross-Validation Can Go Wrong and What to Do About It”,<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> Marcel Neunhoeffer and Sebastian Sternberg, <em>Political Analysis</em>, 2019</td>
+<td>Using one cross validation procedure for both tuning and error estimation seriously overstates performance and every training step must happen inside the training folds. In their reanalysis of Muchlinski et al., PR-AUC fell from 0.43 to 0.07 out of sample</td>
+<td>This paper provides the fix for the methods I want to follow. By tuning on rolling-origin development folds only, imputation remains inside each fold, and a locked test set will mitigate and provide a more rigorous evaluation of my model</td>
+<td>This addresses ordinary k-fold cross-validation, not time series; extending its logic to rolling-origin validation is a new step I am adding</td>
+</tr>
+<tr class="even">
+<td>“The perils of policy by p-value: Predicting Civil Conflicts”,<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> Michael D. Ward, Brian D. Greenhill, and Kristin M. Bakke, <em>Journal of Peace Research</em>, 2010</td>
+<td>This paper shows that significant variables often add little out of sample predictive power.</td>
+<td>This paper supports my model design, which tests incremental skill, and uses drop-group refits rather than just reading the coefficients</td>
+<td>Focuses on civil conflict models; the transfer to regime change is an assumption</td>
+</tr>
+<tr class="odd">
+<td>“A Global Model for Forecasting Political Instability”,<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> Jack A Goldstone et al., <em>American Journal of Political Science</em>, 2010</td>
+<td>This is the classic instability forecasting model. A four-variable model (regime type with factionalism, infant mortality, armed conflict in neighboring states, and state-led discrimination) forecasts instability two years ahead with high accuracy.</td>
+<td>It shows that simple models can be serious workhorses. This is why I hold my models to a persistence baseline</td>
+<td>Forecasts instability broadly (including civil war and adverse regime change), not autocratization onset specifically.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="my-blind-spots" class="level1">
+<h1>My Blind Spots</h1>
+<p>Most of my blind spots come from the fact that I will be relying on the V-DEM dataset. Little and Meng found that expert coded indices such as V-Dem can overstate democratic backsliding, because objective indicators such as electoral competivness show <em>less</em> decline in comparison.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> This speaks to the circularity in the V-Dem dataset, as my features and outcomes are coded retroactively by the same biased (in a statistical manner) experts, allowing this bias to sit on both sides of the model. This means any model may learn to predict the coder and not the underlying phenomenon. It is important to note that V-Dem researchers dispute this claim.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a></p>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>Anna Lührmann and Staffan I. Lindberg, “A Third Wave of Autocratization Is Here: What Is New about It?,” <em>Democratization</em> 26, no. 7 (2019): 1095-1113.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Seraphine F. Maerz, Amanda B. Edgell, Matthew C. Wilson, Sebastian Hellmeier, and Staffan I. Lindberg, “Episodes of Regime Transformation,” <em>Journal of Peace Research</em> 61, no. 6 (2024): 967-984.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Jack A. Goldstone, Robert H. Bates, David L. Epstein, Ted Robert Gurr, Michael B. Lustik, Monty G. Marshall, Jay Ulfelder, and Mark Woodward, “A Global Model for Forecasting Political Instability,” <em>American Journal of Political Science</em> 54, no. 1 (2010): 190-208.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Michael D. Ward, Brian D. Greenhill, and Kristin M. Bakke, “The Perils of Policy by P-Value: Predicting Civil Conflicts,” <em>Journal of Peace Research</em> 47, no. 4 (2010): 363-375.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Marcel Neunhoeffer and Sebastian Sternberg, “How Cross-Validation Can Go Wrong and What to Do About It,” <em>Political Analysis</em> 27, no. 1 (2019): 101-106.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Andrew T. Little and Anne Meng, “Measuring Democratic Backsliding,” <em>PS: Political Science &amp; Politics</em> 57, no. 2 (2024): 149-161.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Lührmann and Lindberg, “A Third Wave of Autocratization Is Here.”<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Maerz et al., “Episodes of Regime Transformation.”<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Vanessa A. Boese, Amanda B. Edgell, Sebastian Hellmeier, Seraphine F. Maerz, and Staffan I. Lindberg, “How Democracies Prevail: Democratic Resilience as a Two-Stage Process,” <em>Democratization</em> 28, no. 5 (2021): 885-907.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>David Muchlinski, David Siroky, Jingrui He, and Matthew Kocher, “Comparing Random Forest with Logistic Regression for Predicting Class-Imbalanced Civil War Onset Data,” <em>Political Analysis</em> 24, no. 1 (2016): 87-103.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>Yu Wang, “Comparing Random Forest with Logistic Regression for Predicting Class-Imbalanced Civil War Onset Data: A Comment,” <em>Political Analysis</em> 27, no. 1 (2019): 107-110.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Neunhoeffer and Sternberg, “How Cross-Validation Can Go Wrong.”<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>Ward, Greenhill, and Bakke, “The Perils of Policy by P-Value.”<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>Goldstone et al., “A Global Model for Forecasting Political Instability.”<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>Little and Meng, “Measuring Democratic Backsliding.”<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>Carl Henrik Knutsen et al., “Conceptual and Measurement Issues in Assessing Democratic Backsliding,” <em>PS: Political Science &amp; Politics</em> 57, no. 2 (2024).<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

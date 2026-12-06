@@ -53,7 +53,11 @@ def base_rate(y, w=None):
 
 
 def ap_ratio(y, score, w=None):
-    return average_precision(y, score, w) / base_rate(y, w)
+    """PR-AUC / base rate; NaN when there are no positives (e.g. a validation block without events)."""
+    ap, br = average_precision(y, score, w), base_rate(y, w)
+    if np.ndim(br) == 0:
+        return float(ap / br) if br > 0 else np.nan
+    return np.where(br > 0, ap / np.where(br > 0, br, 1.0), np.nan)
 
 
 def brier(y, p, w=None):

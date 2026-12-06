@@ -135,3 +135,45 @@ Files: `results/dev/power/mde.csv`, `power_table.csv`, `stand_in_check.csv`. β 
 
 **Next.** Development phase: `notebooks/1x_development`, starting with the baselines.
 
+## 2026-10-19 (night) · Development phase starts: harness and baselines (notebook 10)
+
+**Built.**
+* `eval/harness.py`: `load_dev_data`, `scoring_frame` / `training_frame` (population-aware, D-24), `run_dev` (development folds, training cutoff, recalibration on recent democracy rows, D-25), `score_dev` (pooled and per block), `contrasts_dev` (country-clustered bootstrap, descriptive), `gradual_subset` (H1b scoring rows), prediction store in `results/dev/predictions/`.
+* `metrics.ap_ratio` returns NaN for a scoring set without positives (a validation block can have none).
+* `tests/test_harness.py`: 8 tests with a spy model (training cutoffs incl. the breakdown lag, block membership, no locked origins, populations change training rows only, recalibration ignores autocracy rows, row alignment). 78 tests pass.
+* `notebooks/1x_development/10_baselines.ipynb`: persistence and EDI momentum, declarations and breakdowns, *k* = 1, 2, 3, 5.
+
+**Findings (development folds, pooled 1970–2004).**
+* Scored positives at *k* = 1: 17 declarations, 19 breakdowns (1964 scored rows); block 1980–84 has none. Gradual declarations: 4 at *k* = 1.
+* EDI momentum vs persistence, PR-AUC ÷ base rate: declarations 15.8 vs 3.2 (*k* = 1) → 3.6 vs 2.2 (*k* = 5); breakdowns 22.6 vs 5.5 → 5.5 vs 2.6. Brier skill of momentum 0.02 (*k* = 1, interval −0.11 to 0.12) to 0.06.
+* Recalibration shifts mostly negative in development (−0.85 to +0.11 logit at *k* = 1).
+
+**Next.** Notebook 11: ridge (primary), lasso, elastic net on clean and full sets, with the 40-configuration budget including the training population (P1–P3) and regime-group interactions for P1/P2.
+
+## 2026-10-19 (late) · Notebook 11: linear models
+
+**Built.** `models/linear.py`: `GroupDesign` (training-only preprocessing + regime-group indicators × features for P1/P2) and `PenalizedLogit` (`glum`; one warm-started path per population and l1_ratio). `models/grids.py`: 39-configuration designs (D-26), class-specific alpha ranges and the edge rule (D-27). `eval/tuning.py`: parallel search (joblib), pooled log-loss selection, `results/dev/tuning/` and `results/dev/selected/`. `harness.run_dev` accepts multi-column predictions (one per configuration), recalibrating each. 10 new tests (88 in total). Requirements: `glum`, `joblib`.
+
+**Run (Claude's workspace, 2 cores):** 48 tasks in 19 min; ridge rerun after D-27 in 4 min. Expect well under 10 min on 8 cores.
+
+**Findings (development folds, pooled; descriptive).**
+* Clean ridge vs persistence, declarations, PR-AUC ÷ base rate: 17.4 / 9.3 / 6.9 / 3.6 vs 3.2 / 2.9 / 2.6 / 2.2 (*k* = 1/2/3/5); AP-ratio-difference intervals above 0 at every horizon; Brier skill 0.02–0.07 with intervals including 0.
+* Clean ridge ≈ EDI momentum for declarations (*k* = 1–3) but far below it for breakdowns at *k* = 1 (7.5 vs 22.6).
+* Full > clean everywhere. Ridge best or within 0.0007 log loss of the best linear class.
+* Populations: P1 never selected; P2 wins most clean-set declaration tasks; full-set and breakdown tasks choose P3.
+
+**Next.** Notebook 12: gradient boosting (LightGBM), theory-driven and kitchen-sink, same harness and budget.
+
+## 2026-11-16 · Check-in 4 notebook: self-contained pipeline, full lineup, linearity tests
+
+**Built.** `docs/Check in 4/check-in-4.ipynb`: runs on its own (no repository imports, no R). Downloads ERT/V-Dem v16 at commit `7fd51ce` (SHA-256 checked), ports `ERT::get_eps` to Python (D-28), rebuilds real-time status, episodes, states, labels and features, EDA, validation design, and tunes 10 classes at *k* = 1, 2 (clean set, declarations) with the pre-registered budget. Tuning results cached in `docs/Check in 4/cache/tuning/` (git-ignored).
+
+**Verified.** Port = shipped ERT coding (every cell) and = R truncated re-runs (all rows). Notebook labels (114,488 rows), states and all 19,857 x 115 feature cells identical to `data/processed/`; ridge search reproduces notebook 11 (config 24, P2, log loss 0.041652). Notebook executes top to bottom without errors from cache (about 40 s); full search about 2 h on 2 cores.
+
+**Findings (development folds, pooled; descriptive).**
+* Log loss, *k* = 1: EBM 0.0403 (winner, no interactions), LightGBM 0.0405, elastic net 0.0411, ridge 0.0417, random forest 0.0425. *k* = 2: LightGBM 0.0756 (winner), depth-1 LightGBM 0.0763, spline ridge 0.0765, EBM 0.0767, ridge 0.0808.
+* D2 curvature (spline ridge - ridge): *k* = 1 -0.9%, *k* = 2 +5.3% (intervals include 0). D3 interactions: +2.1% / +0.9% (include 0). D4 winner vs ridge: +3.2% / +6.4% (*k* = 2 interval -0.0001 to 0.0112).
+* Univariate restricted-spline screen: 8 of 54 (*k* = 1) and 16 of 54 (*k* = 2) features nonlinear at 0.05 vs 2.7 expected; legislative constraints and regime-support items. SHAP/EBM shapes are thresholds.
+* Random forest weakest nonlinear class (PR-AUC / base rate about 6).
+
+**Next.** *k* = 3, 5, full set, H1b, H5; GRU and stacking; leakage gate; lockbox (H1, H6).

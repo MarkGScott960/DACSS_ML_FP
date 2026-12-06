@@ -9,4 +9,8 @@
   lockbox.py        the only route to locked-window rows: needs tag prereg-v1, unchanged config/
                     and prereg/ (or a logged deviation), one scoring per model x task (ledger)
   power.py          power simulation with planted effects on synthetic labels (notebook 04)
+  harness.py        development loop shared by every model notebook: folds, populations,
+                    recalibration, out-of-fold prediction store, pooled scoring (notebooks 1x)
+  tuning.py         39-configuration searches per task, selection by pooled log loss, selected
+                    configurations in results/dev/selected (decisions D-21, D-26)
 """

@@ -18,10 +18,18 @@ execute:
   warning: false
 ---
 
+# Required Questions
+
+For the full code, data, decisions log, and more check out the [Full Github Repository](https://github.com/MarkGScott960/DACSS_ML_FP). If you do check out the repo, please note the code is note complete, and I did lock the design and hypothesis before I began fitting models. And before you ask, yes I tend to do things a little overkill, especially when its something I'm interested in.
+
+
+
+
 ```{python}
-#| label: setup
+#| label: Setup - load config, data, and pre-made tables and define some helpers
 #| code-summary: "Setup: load the configuration and the processed data"
-# All logic lives in the project package (src/flypredictor); this document only reads what the pipeline already produced (notebooks 01-04) and summarises it. Please see the Git REPO for the full code and data.
+# All logic lives in the project package (src/flypredictor); this document only reads what my pipeline already produced (notebooks 01-04) and summarises it. Please see the Git REPO for the full code and data.
+# Yes the package name has nothing to do with the actual functionality, I originally created it for a Neural Connectome ML project and I spent alot of time writting out the functions.
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -36,6 +44,7 @@ paths = Paths.from_root() # finds the repository root from this folder
 ROOT = paths.root
 cfg = load_config()
 
+# nab out the pre-made data tables and figures
 panel = pd.read_parquet(ROOT / "data/processed/panel.parquet")
 labels = pd.read_parquet(ROOT / "data/processed/labels.parquet")
 episodes = pd.read_parquet(ROOT / "data/processed/democratic_episodes.parquet")
@@ -43,6 +52,7 @@ label_counts = pd.read_csv(ROOT / "results/dev/audits/label_counts.csv")
 decl_timing = pd.read_csv(ROOT / "results/dev/audits/declaration_timing.csv")
 sim = pd.read_parquet(ROOT / "results/dev/power/sim_raw.parquet")
 
+# define periods for project package
 DEV_LAST = cfg["splits"]["dev_last_origin"] # 2004
 LOCK_FIRST = cfg["splits"]["locked"]["first_origin"] # 2005
 LOCK_LAST = cfg["splits"]["locked"]["last_origin"] # 2024
@@ -64,7 +74,7 @@ groups = cfg["features"]["groups"]
 clean_raw = [v for g in groups.values() if g["set"] == "clean" for v in g["vars"]]
 full_raw = [v for g in groups.values() if g["set"] in {"clean", "full"} for v in g["vars"]]
 
-# Palette (validated: CVD-safe categorical order); text stays in neutral ink.
+# Palette
 C = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e6e5e1"
 plt.rcParams.update({
@@ -74,6 +84,7 @@ plt.rcParams.update({
     "axes.axisbelow": True, "legend.frameon": False,
 })
 
+# sweep up after ourselves 
 def tidy(df, precision=None, fmt=None):
     """Styled table: text columns left-aligned, numbers right-aligned, no index."""
     st = df.style.hide(axis="index")
@@ -88,7 +99,11 @@ def tidy(df, precision=None, fmt=None):
     return st.set_table_styles([{"selector": "th", "props": [("text-align", "left")]}])
 ```
 
-# At a glance
+## At a glance
+
+
+
+
 
 ```{python}
 #| label: glance
@@ -98,18 +113,19 @@ dev_pos = int(k1.loc[k1.period == "development", "positives"].iloc[0])
 lock_pos = int(k1.loc[k1.period == "locked", "positives"].iloc[0])
 n_s1 = len(stage1)
 n_cty = stage1["country_id"].nunique()
+n_p1 = int(((labels["k"] == 1) & labels["observable"] & (labels["year"] <= LOCK_LAST) & (((labels["stage"] == 1) & (labels["event"] == "declaration")) | ((labels["stage"] == 0) & (labels["event"] == "declaration_any")))).sum())
 
 rows = [
-    ("Research question", "Can V-Dem warning signs forecast democratic backsliding, how quickly does that skill fade with the forecast horizon, and do Paxton's *leading* signs add anything beyond a democracy's own recent trajectory?"),
-    ("Dependent variable", "Binary: ERT recognises (in real time) that a democracy has entered an autocratization episode within *k* years, *k* ∈ {1, 2, 3, 5}"),
-    ("Unit of observation", "Country-year (forecast origin *t*)"),
-    ("Observations", f"{n_s1:,} democracy-years at risk ({n_cty} countries, 1900–2025), drawn from a {len(panel):,}-row country-year panel"),
-    ("Positive cases (*k* = 1)", f"{dev_pos} in development (≤ {DEV_LAST}), {lock_pos} in the locked test ({LOCK_FIRST}–{LOCK_LAST}); base rate 1–3%"),
-    ("Features", f"{len(clean_raw)} raw indicators $\rightarrow$ {len(clean_cols)} engineered columns (clean set); {len(full_raw)} $\rightarrow$ {len(full_cols)} (full set)"),
+    ("Research question", "Can V-Dem warning signs forecast democratic backsliding, how quickly does that power fade with the forecast horizon, and do Paxton's leading signs add anything beyond a democracy's own recent trajectory?"),
+    ("Dependent variable", "Binary: ERT recognises (in real time) that a democracy has entered an autocratization episode within *k* years, *k* $\\in$ {1, 2, 3, 5}"),
+    ("Unit of observation", "Country-year"),
+     ("Observations", f"{len(panel):,} country-years (1900–2025) in the modeling panel, built from V-Dem (28,092 rows) and ERT. Models train on up to {n_p1:,} of them (all regimes, *k* = 1) and are scored on the {n_s1:,} democracy-years at risk of backsliding ({n_cty} countries)"),
+    ("Positive cases (*k* = 1)", f"{dev_pos} in development ($\\leq$ {DEV_LAST}), {lock_pos} in the locked test ({LOCK_FIRST}–{LOCK_LAST}); base rate 1–3%"),
+    ("Features", f"{len(clean_raw)} raw indicators $\\rightarrow$ {len(clean_cols)} engineered columns (clean set); {len(full_raw)} $\\rightarrow$ {len(full_cols)} (full set)"),
     ("Key IVs", "Polarization (`v2cacamps`), judicial constraints (`v2x_jucon`, `v2juhcind`, `v2juhccomp`), legislative constraints (`v2xlg_legcon`), political violence (`v2caviol`), elite alignment (`v2regsupgroups*`)"),
     ("Data", "V-Dem Country-Year v16 (features) and Episodes of Regime Transformation v16 (labels)"),
 ]
-print("| | |\n|---|---|")
+print("| | |\n:--|:---------|")
 for a, b in rows:
     print(f"| **{a}** | {b} |")
 ```
@@ -118,24 +134,25 @@ for a, b in rows:
 <style>#tbl-hypotheses td, #tbl-hypotheses th, #tbl-models td, #tbl-models th { text-align: left; }</style>
 ```
 
+For more in depth code and review, please read on:
+
 # Project idea
 
-I want to find out whether the erosion of democracy can be forecast, and if so, how far in advance. Robert Paxton describes fascism as a *process* with recognisable stages, and Levitsky and Ziblatt describe modern backsliding the same way: polarization, tolerance of political violence, attacks on courts, and the transfer of power from legislatures to executives. These accounts are mostly built after the fact. I want to test the warning signs *as forecasts*: train machine-learning models on a country-year panel of the world's democracies, and ask whether the signs flag backsliding before it is recognised.
+I want to find out whether the erosion of democracy can be forecast, and if so, how far in advance. Robert Paxton describes fascism as a *process* with recognisable stages, and Levitsky and Ziblatt describe modern backsliding the same way: polarization, tolerance of political violence, attacks on courts, and the transfer of power from legislatures and courts to executives. These accounts are mostly built retroactively. I want to test the warning signs *proactively*: train machine-learning models on a country-year panel of the world's democracies, and ask whether the signs flag backsliding before it is recognized.
 
-Two things make this an ML problem rather than a replication. First, it is scored as a true forecast: every model is trained only on what was knowable at the forecast year and is tested once, on a locked set of years it has never seen. Second, it is a model comparison: persistence and momentum baselines, penalised logistic regressions, gradient boosting, a recurrent network (GRU) and a stacked ensemble all compete on the same rows, with the same metrics.
 
 ::: {.callout-note}
 ## What changed since Check-in 1
 
-* **Dependent variable.** Check-in 1 proposed predicting the *start* of an episode. An episode's start year is only known in hindsight: ERT confirms an episode once the democracy index has fallen 0.10, a median of 2 years (and up to 10) after it began. The outcome is now the **real-time declaration** of an episode, which is observable the year it happens. This is what an early-warning system would act on.
-* **V-Party dropped.** It covers only 1970–2019 and 16% of democracy-years, and it ends before the test window does.
-* **GDP dropped.** V-Dem's GDP series ends in 2019, so it is unavailable for most of the test window.
-* **Hypotheses settled.** All hypotheses, the primary model (ridge logistic regression) and the tests are fixed below, before any model is fit to real outcomes.
+* **Dependent variable.** Check-in 1 proposed predicting the *start* of an episode. An episode's start year is only known in hindsight: ERT confirms an episode once the democracy index has fallen 0.10, a median of 2 years (and up to 10) after it began. The outcome is now the **real-time declaration** of an episode, which is observable the year it happens. In this vein, I hope it will act closer to real warning systems.
+* **V-Party dropped.** It covers only 1970–2019 and 16% of democracy-years, and it ends before the test window does. While I would *love* to include it, the missingness is too severe to be useful.
+* **GDP dropped.** V-Dem's GDP series ends in 2019, so it is unavailable for most of the test window. I may still add GDP and other structural controls in an exploratory model, but they are not part of the pre-registered hypotheses. 
+* **Hypotheses settled.** All hypotheses, the primary model (ridge logistic regression) and the tests are fixed and tagged before any model was fit. The locked test has not yet been scored.
 :::
 
 ## Research question
 
-**Can V-Dem's warning signs forecast whether a democracy will enter a recognised backsliding episode within one to five years, and do Paxton's *leading* signs (polarization, violence, attacks on courts and legislatures, elite alignment) add forecasting skill beyond what the democracy's own recent decline already shows?** A secondary question is whether outright democratic breakdown is forecastable in the same way.
+**Can V-Dem's warning signs forecast whether a democracy will enter a recognized backsliding episode within one to five years, and do Paxton's *leading* signs (polarization, violence, attacks on courts and legislatures, elite alignment) add forecasting skill beyond what the democracy's own recent decline already shows?** A secondary question is whether outright democratic breakdown is forecastable in the same way.
 
 # Data
 
@@ -143,24 +160,24 @@ Two things make this an ML problem rather than a replication. First, it is score
 
 | Dataset | Role | Size | Notes |
 |---|---|---|---|
-| [V-Dem Country-Year v16](https://www.v-dem.net/data/the-v-dem-dataset/) (Full + Others) | Features | 28,092 rows × 4,618 columns (1789–2025) | Expert-coded indicators aggregated by a measurement model; measurement-model point estimates are used |
+| [V-Dem Country-Year v16](https://www.v-dem.net/data/the-v-dem-dataset/) (Full + Others) | Features | 28,092 rows $\times$ 4,618 columns (1789–2025) | Expert-coded indicators aggregated by a measurement model; measurement-model point estimates are used |
 | [Episodes of Regime Transformation (ERT) v16](https://github.com/vdeminstitute/ERT) | Labels | 19,857 country-years (1900–2025) | Built from V-Dem's Electoral Democracy Index (EDI). An episode is confirmed once the EDI has fallen a cumulative 0.10 |
 
-Both are pinned to a single commit of the ERT repository and checked against SHA-256 hashes, so a fresh download reproduces the same files byte for byte.
+Both are pinned to a single commit of the ERT repository and checked against SHA-256 hashes, so a fresh download reproduces the same files byte for byte. Overkill, yes, fun to set up, also yes.
 
-## From raw data to modelling rows
+## From raw data to modeling rows
 
-To label a row *in real time*, ERT's own episode-coding function was re-run on V-Dem cut off at every year from 1900 to 2025. Each country-year therefore carries the episode status ERT *would have assigned at that time*, not the status it assigned later with hindsight. A democracy is **at risk** (stage 1) if it is a democracy and is not already inside a recognised episode.
+To label a row in real time, ERT's own episode-coding function was re-run on V-Dem cut off at every year from 1900 to 2025. Each country-year therefore carries the episode status ERT *would have assigned at that time*, not the status it assigned later with hindsight. I spent too much time thinking about how to remove this circularity. A democracy is **at risk** (stage 1) if it is a democracy and is not already inside a recognized episode.
 
 ```{python}
 #| label: tbl-funnel
-#| tbl-cap: "From the raw file to the rows the models use."
+#| tbl-cap: "From the raw file to the observations the models use."
 funnel = pd.DataFrame([
     ("V-Dem v16 country-year file", 28_092, None),
     ("Country-years coded by ERT, 1900–2025 (the panel)", len(panel), panel["country_id"].nunique()),
-    ("… democracies (Regimes of the World ≥ 2 and ERT democracy)", int(panel["democracy"].sum()),
+    ("... democracies (Regimes of the World >= 2 and ERT democracy)", int(panel["democracy"].sum()),
      panel.loc[panel["democracy"], "country_id"].nunique()),
-    ("… at risk: not already in a recognised episode (stage 1)", n_s1, n_cty),
+    ("... at risk: not already in a recognized episode (stage 1)", n_s1, n_cty),
 ] + [
     (f"      {p}", int((stage1["period"] == p).sum()), stage1.loc[stage1["period"] == p, "country_id"].nunique())
     for p in ["development", "locked test", "2025 (forecast only)"]
@@ -170,11 +187,11 @@ funnel["Countries"] = funnel["Countries"].astype("Int64")
 tidy(funnel, fmt={"Rows": "{:,}", "Countries": lambda x: "" if pd.isna(x) else f"{x:,}"})
 ```
 
-The 2025 rows have no outcome window yet. They are used only for the present-day risk map.
+The 2025 rows have no outcome window yet. They are used only for the present-day risk forcasting as a fun (or not so fun) test.
 
 ## A look at the data
 
-**Features.** A random sample of six at-risk democracy-years, showing a few of the raw indicators. Most V-Dem indicators are on a latent (roughly standard-normal) scale; `v2x_` indices run from 0 to 1.
+**Features.** A random sample of six at-risk democracy-years, showing a few of the raw indicators. Most V-Dem indicators are on a latent (roughly standard-normal) scale; `v2x_*` indices run from 0 to 1.
 
 ```{python}
 #| label: tbl-sample-features
@@ -197,7 +214,7 @@ tidy(feats.loc[(feats["country_id"] == us) & feats["year"].between(2018, 2024), 
      fmt={c: "{:.3f}" for c in cols})
 ```
 
-**Labels.** Hungary shows how a real-time label works. ERT now dates Hungary's episode from 2006, but the decline only crossed the 0.10 confirmation threshold in 2013. A model forecasting from 2008 therefore counts as correct at *k* = 5 only if it flags the 2013 declaration. In the years 2006–2012 the slide is under way but not yet recognised, and these rows stay in the at-risk set.
+**Labels.** Hungary is a solid example of how a real time label works. ERT now dates Hungary's episode from 2006, but the decline only crossed the 0.10 confirmation threshold in 2013. A model forecasting from 2008 therefore counts as correct at *k* = 5 only if it flags the 2013 declaration. In the years 2006–2012 the slide is under way but not yet recognized, and these rows stay in the at-risk set.
 
 ```{python}
 #| label: tbl-sample-labels
@@ -212,7 +229,7 @@ lab = (labels.query("country_id == @hun and stage == 1 and event == 'declaration
 tidy(lab)
 ```
 
-Hungary leaves the at-risk set after 2012, once its episode has been recognised.
+Hungary leaves the at-risk set after 2012, once its episode has been recognized.
 
 # Dependent variable
 
@@ -226,7 +243,7 @@ $$
 
 * **Democratic episode**: an ERT autocratization episode that begins in a democracy (`aut_ep_prch == 1`). There are `{python} len(episodes)` such episodes since 1900.
 * **Declaration**: the first year ERT, run on data up to that year, codes the country as being in the episode.
-* **Horizons**: *k* ∈ {1, 2, 3, 5}; *k* = 10 is exploratory.
+* **Horizons**: $k \in \{1, 2, 3, 5\}$; $k = 10$ is exploratory as it removes large swaths of data.
 * **Two splits of the outcome** used by secondary hypotheses:
   * **Gradual** declarations, made while the country is still a democracy (executive aggrandizement), versus **abrupt** ones, made at or after a breakdown (coups and self-coups).
   * **Breakdown**: the democracy becomes an autocracy within *k* years.
@@ -236,8 +253,8 @@ $$
 ```{python}
 #| label: tbl-dv
 #| tbl-cap: "Positive rows / rows (base rate) by outcome, horizon and period."
-names = {"declaration": "Declaration (primary, H1)", "declaration_dem": "… gradual (H1b)",
-         "declaration_abrupt": "… abrupt", "breakdown": "Breakdown (H5)"}
+names = {"declaration": "Declaration (primary, H1)", "declaration_dem": "gradual (H1b)",
+         "declaration_abrupt": "abrupt", "breakdown": "Breakdown (H5)"}
 lc = label_counts.query("horizon_set == 'confirmatory' and event in @names")
 lc = lc.assign(cell=lambda d: d.apply(lambda r: f"{r.positives:,} / {r.rows:,} ({r.base_rate:.1%})", axis=1),
                Outcome=lambda d: d["event"].map(names),
@@ -247,11 +264,11 @@ tab = tab.reindex(pd.MultiIndex.from_product([list(names.values()), [1, 2, 3, 5]
 tab[["development", "locked test"]]
 ```
 
-Three features of the outcome shape the whole design:
+Three features of the outcome shape my whole design:
 
 1. **Severe class imbalance.** At *k* = 1 only 1–3% of rows are positive. Accuracy is meaningless here (predicting "no" for everything is 97–99% accurate), so the models are scored with PR-AUC relative to the base rate, Brier skill against a baseline, and log loss.
-2. **The base rate triples between the periods** (1.1% $\rightarrow$ 3.1% at *k* = 1). Models trained on the past will under-forecast the present unless they are recalibrated (see section 6).
-3. **The *kind* of event changes.** Before 2005 most recognised episodes are abrupt; after 2005 most are gradual (figure below). The models learn mostly from coups and are tested mostly on slow executive aggrandizement. Hypothesis H1b measures whether that transfer works.
+2. **The base rate triples between the periods** (1.1% $\rightarrow$ 3.1% at *k* = 1). Models trained on the past will under-forecast the present unless they are recalibrated (see @sec-machinery).
+3. **The *kind* of event changes.** Before 2005 most recognized episodes are abrupt; after 2005 most are gradual (figure below). The models learn mostly from coups and are tested mostly on slow executive aggrandizement. Hypothesis H1b measures whether that transfer works.
 
 ```{python}
 #| label: fig-declarations
@@ -282,18 +299,18 @@ plt.show()
 
 ```{python}
 #| label: tbl-outcomes
-#| tbl-cap: "How the 101 democratic episodes ended (ERT v16)."
+#| tbl-cap: "How the 101 democratic episodes ended (from ERT)."
 out = (episodes["outcome_label"].value_counts().rename_axis("Outcome").reset_index(name="Episodes"))
 tidy(out)
 ```
 
-Most recognised episodes end in breakdown. A related finding from the audits: **51 of the 71 breakdowns happen at or before the point where the episode could be recognised in real time**, 23 of them in the episode's first year. Many breakdowns arrive before the slide is visible, which is why breakdown is forecast from *all* democracies (H5) rather than only from those already in a recognised episode.
+Most recognized episodes end in breakdown. And I found a related figure in my data audits: *51 of the 71 breakdowns happen at or before the point where the episode could be recognized in real time*, 23 of them in the episode's first year. Many breakdowns arrive before the slide is visible, which is why breakdown is forecast from *all* democracies (H5) rather than only from those already in a recognized episode.
 
 # Features (independent variables)
 
 ## Paxton's warning signs, grouped
 
-Features come in theory-driven groups. The key split is whether an indicator feeds the Electoral Democracy Index, the index the outcome is built from. Indicators inside the index are mechanically tied to the outcome, so they go only in the **full** set. The **clean** set contains no component of the index and nothing derived from it.
+Features come in theory driven groups. The key split is whether an indicator feeds the Electoral Democracy Index, the index the outcome is built from. Indicators inside the index are mechanically tied to the outcome, so they go only in the ful set. The clean set contains no component of the index and nothing derived from it.
 
 ```{python}
 #| label: tbl-groups
@@ -315,10 +332,10 @@ tidy(gt)
 ```{python}
 #| label: feature-counts
 #| output: asis
-print(f"**Totals.** Clean set: {len(clean_raw)} raw indicators $\rightarrow$ **{len(clean_cols)} columns**. "
-      f"Full set: {len(full_raw)} raw indicators $\rightarrow$ **{len(full_cols)} columns**. "
+print(f"**Totals.** Clean set: {len(clean_raw)} raw indicators $\\rightarrow$ **{len(clean_cols)} columns**. "
+      f"Full set: {len(full_raw)} raw indicators $\\rightarrow$ **{len(full_cols)} columns**. "
       "At fit time each group also gets one missingness indicator, and every column is "
-      "median-imputed and standardised using training rows only.")
+      "median-imputed and standardized using training rows only.")
 ```
 
 ## Key independent variables and expectations
@@ -327,8 +344,8 @@ print(f"**Totals.** Clean set: {len(clean_raw)} raw indicators $\rightarrow$ **{
 * **Courts (`v2x_jucon`, `v2juhcind`, `v2juhccomp`, `v2jureview`, `v2exrescon`)**: judicial constraints on the executive and compliance with courts. Expected to fall before the electoral side of democracy declines. Court capture is a classic early step.
 * **Legislative constraints (`v2xlg_legcon` and components)**: the legislature's ability to question and investigate the executive. Expected to fall early: Paxton's transfer of power from the legislature to the executive.
 * **Political violence (`v2caviol`, `v2clkill`)**: expected to matter mainly for abrupt events (coups) and at short horizons.
-* **Elite alignment (`v2regsupgroups*`)**: the size of the regime's support coalition, and whether business, military and party elites are part of it. A proxy for Paxton's elite collusion.
-* **The outcome's own trajectory (full set only)**: the EDI level, its 1- and 3-year change, and its decline from its 10-year peak. Expected to be the strongest single predictor at short horizons, through momentum. This is why the clean-versus-full comparison matters.
+* **Elite alignment (`v2regsupgroups`)**: the size of the regime's support coalition, and whether business, military and party elites are part of it. A proxy for Paxton's elite collusion.
+* **The outcome's own trajectory (full set only)**: the EDI level, its 1- and 3-year change, and its decline from its 10-year peak. Expected to be the strongest single predictor at short horizons, through momentum. This is why I believe the clean-versus-full comparison matters.
 
 ## Univariate descriptives (clean indicators, at-risk rows)
 
@@ -355,39 +372,160 @@ desc = pd.DataFrame({
 
 Coverage is nearly complete apart from coups. The coup series (Powell and Thyne) starts in 1950, so earlier years get a "pre-coverage" flag rather than imputed values. Imputing them would let the missingness flag act as a stand-in for the era.
 
-::: {.callout-important}
-## Why there are no plots of features against the outcome
+# Visualizations
 
-The pre-registration is not frozen yet, so nothing in this document relates a predictor to the outcome: no IV-by-DV plots, no correlations with the labels, no group means by outcome. Looking first would let me choose features or hypotheses that fit the data I have seen, and the forecasting test would no longer be clean. Everything above describes one variable at a time.
-:::
+## Warning Signs in the Decades Before a Declaration
+
+```{python}
+#| label: fig-leadup
+#| fig-cap: "Average level of each indicator in the 10 years before ERT declared a democratic episode (40 declarations up to 2004), in standard deviations from the typical at-risk democracy of the development period (dashed line). Shaded: 95% interval. Forecasts are made from year -1 and earlier; year 0 (the declaration year) is shown for reference."
+SIGNS = {"v2cacamps": "Polarization", "v2caviol": "Political violence", "v2x_jucon": "Judicial constraints",
+         "v2xlg_legcon": "Legislative constraints", "v2regsupgroupssize": "Regime support coalition",
+         "v2x_polyarchy": "Electoral democracy (EDI)"}
+dev_rows = stage1[stage1["year"] <= DEV_LAST]
+mu, sd = dev_rows[list(SIGNS)].mean(), dev_rows[list(SIGNS)].std()
+
+ev = decl_timing[decl_timing["year"] <= DEV_LAST][["country_id", "year"]].rename(columns={"year": "decl_year"})
+lead = ev.merge(panel[["country_id", "year"] + list(SIGNS)], on="country_id")
+lead["rel"] = lead["year"] - lead["decl_year"]
+lead = lead[lead["rel"].between(-10, 0)]
+z = (lead[list(SIGNS)] - mu) / sd
+z["rel"] = lead["rel"].to_numpy()
+g = z.groupby("rel")
+m, se = g.mean(), g.std() / np.sqrt(g.count())
+
+fig, axes = plt.subplots(2, 3, figsize=(10, 5.6), sharex=True, sharey=True)
+for ax, (v, name) in zip(axes.ravel(), SIGNS.items()):
+    ax.fill_between(m.index, m[v] - 1.96 * se[v], m[v] + 1.96 * se[v], color=C[0], alpha=0.2, lw=0)
+    ax.plot(m.index, m[v], color=C[0], lw=2, marker="o", ms=3)
+    ax.axhline(0, color=MUTED, lw=0.8, ls="--")
+    ax.axvline(0, color=C[1], lw=1)
+    ax.set_title(name, loc="left", fontsize=10)
+for ax in axes[1]:
+    ax.set_xlabel("Years before the declaration")
+for ax in axes[:, 0]:
+    ax.set_ylabel("SD from typical at-risk democracy")
+plt.tight_layout()
+plt.show()
+```
+
+Ten years out, democracies that fo on to be declared are already ~0.6SD more polarized and ~0.6-0.9SD weaker on courts. The trends drift modestly until year -1. Most of the signal is in levels rather than a visible pre-declaration slide, and year-0 is the event itself.
+
+## Risk by Direction of Change
+
+```{python}
+#| label: fig-direction
+#| fig-cap: "Share of at-risk democracy-years (development period) with a declaration within 3 years, by the direction of each indicator's 3-year change. Falls and rises are split at their own medians; 'no change' is an exact zero, common because V-Dem coders often carry scores forward. Bar labels are event counts; the dashed line is the overall base rate."
+CHG = {"v2cacamps__d3": "Polarization", "v2caviol__d3": "Political violence", "v2x_jucon__d3": "Judicial constraints",
+       "v2xlg_legcon__d3": "Legislative constraints", "v2regsupgroupssize__d3": "Regime support coalition",
+       "v2x_polyarchy__d3": "Electoral democracy (EDI)"}
+y3 = labels.query("stage == 1 and event == 'declaration' and k == 3 and observable")[["country_id", "year", "y"]]
+q = y3[y3["year"] <= DEV_LAST].merge(feats[["country_id", "year"] + list(CHG)], on=["country_id", "year"], how="left")
+base = q["y"].mean()
+
+order = ["big fall", "fall", "no change", "rise", "big rise"]
+xpos = np.arange(len(order))
+
+fig, axes = plt.subplots(2, 3, figsize=(10, 5.6), sharey=True)
+for ax, (v, name) in zip(axes.ravel(), CHG.items()):
+    d = q.dropna(subset=[v]).copy()
+    neg, pos = d[v] < 0, d[v] > 0
+    d["bin"] = "no change"
+    d.loc[neg, "bin"] = np.where(d.loc[neg, v] <= d.loc[neg, v].median(), "big fall", "fall")
+    d.loc[pos, "bin"] = np.where(d.loc[pos, v] >= d.loc[pos, v].median(), "big rise", "rise")
+    r = d.groupby("bin")["y"].agg(["mean", "sum", "size"]).reindex(order).fillna(0)
+
+    ax.bar(xpos, r["mean"] * 100, color=C[0], width=0.7)
+    for x, p, s in zip(xpos, r["mean"], r["sum"]):
+        ax.annotate(f"{int(s)}", (x, p * 100), ha="center", va="bottom", fontsize=7, color=MUTED,
+                    xytext=(0, 2), textcoords="offset points")
+    ax.axhline(base * 100, color=C[1], lw=1, ls="--")
+    ax.set_title(name, loc="left", fontsize=10)
+    ax.set_xticks(xpos, ["big\nfall", "fall", "none", "rise", "big\nrise"])
+    ax.grid(axis="x", visible=False)
+for ax in axes[1]:
+    ax.set_xlabel("Direction of 3-year change")
+for ax in axes[:, 0]:
+    ax.set_ylabel("% declared within 3 years")
+plt.tight_layout()
+plt.show()
+```
+
+Here we can see three major patterns:
+
+1. Direction matters and it runs the way the theory would suggest. Democracies whose polarization rose were declared to have an event about 11% of the time, roughly three times teh base rate. Those whose polarization fell almost never saw an event (under 1%). Political violence shows the same pattern, albiet less clearly.
+2. The institutional signs are sharper than the outcomes own slide, but they flag fewer cases. A sharp decline in the EDI carches more events than any other bin, but at a lower rate than a shar fall in legislative constraints. Attacks on the legislature and courts are rarer and more pointed.
+3. Stability is reassuring, and the support coalition does not follow the pattern. In every panel the 'no change' bin sits at or below the base rate. The regimes support coalition is the exception: both moderate falls and moderate rises are elevated, while large moves in either direction are not, which points to a coalition churn rather than any one direction. This bin rests on very few events, so I read it overly cautiously. 
+
+
+## My Favorite, the Correlation Matrix
+
+```{python}
+#| label: fig-corr
+#| fig-cap: "Spearman correlations among the clean indicators and the outcome index (EDI), on the at-risk democracy-years. Values shown where |r| >= 0.5. Lines separate the feature groups: polarization and violence, courts, legislative constraints, elite alignment, coups, EDI."
+from matplotlib.colors import LinearSegmentedColormap
+
+order = [(name, v) for name, g in groups.items() if g["set"] == "clean" for v in g["vars"]]
+order += [("outcome_trajectory", "v2x_polyarchy")]
+cols = [v for _, v in order]
+corr = stage1[cols].corr(method="spearman")
+
+cmap = LinearSegmentedColormap.from_list("div", [C[0], "#f4f3f0", C[1]])
+cmap.set_bad("white")
+masked = np.where(np.triu(np.ones(corr.shape, dtype=bool)), np.nan, corr.to_numpy())
+fig, ax = plt.subplots(figsize=(9, 8))
+im = ax.imshow(masked, cmap=cmap, vmin=-1, vmax=1)
+ax.set_xticks(range(len(cols)), cols, rotation=90, fontsize=8)
+ax.set_yticks(range(len(cols)), cols, fontsize=8)
+ax.grid(False)
+for i in range(len(cols)):
+    for j in range(len(cols)):
+        r = corr.iloc[i, j]
+        if i > j and abs(r) >= 0.5:
+            ax.text(j, i, f"{r:.1f}", ha="center", va="center", fontsize=6,
+                    color="white" if abs(r) >= 0.75 else INK)
+bounds = np.cumsum([sum(1 for n, _ in order if n == g) for g in dict.fromkeys(n for n, _ in order)])[:-1]
+n = len(cols)
+for b in bounds:
+    ax.plot([-0.5, b - 0.5], [b - 0.5, b - 0.5], color=INK, lw=0.8)
+    ax.plot([b - 0.5, b - 0.5], [b - 0.5, n - 0.5], color=INK, lw=0.8)
+for side in ("top", "right"):
+    ax.spines[side].set_visible(False)
+cb = fig.colorbar(im, ax=ax, shrink=0.7)
+cb.set_label("Spearman correlation")
+plt.tight_layout()
+plt.show()
+```
+
+As we can see above, court and legislative indicators correlate 0.5-0.9 with each other and 0.5-0.7 with the EDI; elite alignment shares and coups are nearly orthogonal to everything, so they cary the most distinct information. 
 
 # Hypotheses and how they will be tested
 
 ## Confirmatory and estimation-only hypotheses
 
-**H1 is the only confirmatory hypothesis.** It gets a pass/fail verdict on the locked test. Every other hypothesis is **estimation only**: its effect is reported with a 95% interval and no verdict, because the power simulation (next section) shows the test set has too few events to give it a fair pass/fail test. Having a single confirmatory test also means no multiple-comparisons correction is needed.
+**H1 is the only confirmatory hypothesis.** It gets a pass/fail verdict on the locked test. Every other hypothesis is **estimation only**: its effect is reported with a 95% interval and no verdict, because the power simulation (next section) shows the test set has too few events to give it a fair pass/fail test. 
 
 | ID | Hypothesis | How it is tested | Status |
 |---|---|---|---|
-| **H1** | The **clean** model (no EDI components) forecasts declarations better than the persistence baseline at *k* = 1 and *k* = 2. | On the locked test, at **both** horizons: Brier skill vs persistence > 0 **and** PR-AUC ÷ base rate above persistence's, each with its 95% country-clustered bootstrap interval excluding the baseline. *k* = 3 and 5 are scored the same way and reported as the horizon-decay curve. | **Confirmatory** |
-| **H1b** | The H1 models also forecast **gradual** declarations (executive aggrandizement), despite being trained mostly on abrupt ones. | Same models, scored only on gradual events (rows whose only event is abrupt are removed). Brier skill and PR-AUC ÷ base rate with 95% intervals, *k* ∈ {1, 2, 3, 5}. | Estimation |
-| **H2a** | Paxton's **leading** signs add skill to the **full** model at long horizons, beyond the outcome's own trajectory. | **Drop-group refit:** remove every leading group from the full model, refit with the same hyperparameters, and measure the change in log loss on the locked test (paired bootstrap interval), at *k* = 3 and 5. A positive change means the leading signs help. | Estimation |
-| **H2b** | Lagging groups (components of the outcome index) matter relatively more at short horizons. | Lagging drop-group change ÷ the sum of all group changes, *k* = 1 vs *k* = 5. Stated caveat: persistence alone predicts this pattern. | Descriptive |
-| **H3** | The *share* of skill that is mechanical (from the outcome's own components) shrinks as *k* grows. | (full − clean) ÷ (full − persistence) in Brier skill, at *k* = 1 vs *k* = 5, with a bootstrap interval on the difference. | Estimation |
+| **H1** | The *clean* model (no EDI components) forecasts declarations better than the persistence baseline at *k* = 1 and *k* = 2. | On the locked test, at both horizons: Brier skill vs persistence > 0 and PR-AUC $\div$ base rate above persistence's, each with its 95% country-clustered bootstrap interval excluding the baseline. *k* = 3 and 5 are scored the same way and reported as the horizon-decay curve. | **Confirmatory** |
+| **H1b** | The H1 models also forecast *gradual* declarations (executive aggrandizement), despite being trained mostly on abrupt ones. | Same models, scored only on gradual events (rows whose only event is abrupt are removed). Brier skill and PR-AUC $\div$ base rate with 95% intervals, *k* $\in$ {1, 2, 3, 5]. | Estimation |
+| **H2a** | Paxton's *leading* signs add skill to the *full* model at long horizons, beyond the outcome's own trajectory. | **Drop-group refit:** remove every leading group from the full model, refit with the same hyperparameters, and measure the change in log loss on the locked test (paired bootstrap interval), at *k* = 3 and 5. A positive change means the leading signs help. | Estimation |
+| **H2b** | Lagging groups (components of the outcome index) matter relatively more at short horizons. | Lagging drop-group change $\div$ the sum of all group changes, *k* = 1 vs *k* = 5. One caveat: persistence alone predicts this pattern. | Descriptive |
+| **H3** | The *share* of skill that is mechanical (from the outcome's own components) shrinks as *k* grows. | (full - clean) $\div$ (full - persistence) in Brier skill, at *k* = 1 vs *k* = 5, with a bootstrap interval on the difference. | Estimation |
 | **H4** | The H2a result holds across model classes. | Sign of the H2a change in ridge, gradient boosting and the GRU (elastic net and lasso also shown), each with an interval. | Estimation |
-| **H5** | Democratic **breakdown** is forecastable from all at-risk democracies. | Clean model vs persistence: Brier skill and PR-AUC ÷ base rate with 95% intervals. Headline at *k* = 1; *k* = 2, 3, 5 also reported. | Estimation |
+| **H5** | Democratic *breakdown* is forecastable from all at-risk democracies. | Clean model vs persistence: Brier skill and PR-AUC $\div$ base rate with 95% intervals. Headline at *k* = 1; *k* = 2, 3, 5 also reported. | Estimation |
 
 : All hypotheses, with the test each one gets. {#tbl-hypotheses tbl-colwidths="[7,31,48,14]"}
 
-**Exploratory analyses** (reported, never confirmatory): onset vs breakdown drivers; severity regression (how far the index falls); survival models for breakdown; a "kitchen-sink" model using every V-Dem indicator; a stacked ensemble; *k* = 10; an **out-of-era test** (would a model trained after 1945 have flagged Weimar Germany, Austria, Estonia and Spain?); a **vintage test** (how much V-Dem's later revisions help, comparing v10 with v16); external breakdown codings (LIED, Boix–Miller–Rosato); a reproduction of V-Dem's own V-Forecast benchmark; and error disparities by region and era.
+**Exploratory analyses**: onset vs breakdown drivers; severity regression (how far the index falls); survival models for breakdown; a 'kitchen-sink' model using every V-Dem indicator; a stacked ensemble; *k* = 10; an **out-of-era test** (would a model trained after 1945 have flagged Weimar Germany, Austria, Estonia and Spain?); a **vintage test** (how much V-Dem's later revisions help, comparing v10 with v16); external breakdown codings (LIED, Boix–Miller–Rosato); a reproduction of V-Dem's own V-Forecast benchmark; and error disparities by region and era.
 
-## Power: what the test set can detect
+## Power Simulations 
 
-The test set is small. Before deciding which hypotheses get a verdict, I ran a power simulation: **synthetic** outcomes with a planted warning-sign effect of known size (β, in log-odds per standard deviation), on the real panel structure, pushed through the real pipeline 200 times per effect size. β = 2 corresponds to a perfect-knowledge AUC of about 0.82, close to V-Forecast's published test AUC of 0.85.
+Before deciding which hypotheses will receive a pass/fail verdict, I ran a power simulation: synthetic outcomes with a planted warning-sign effect ($\beta$, in log-odds per standard deviation), on the real panel structure, pushed through the full pipeline 200 times per effect size. $\beta$ = 2 corresponds to a perfect-knowledge AUC of about 0.82, close to V-Forecast's published test AUC of 0.85.
 
 ```{python}
 #| label: fig-power
-#| fig-cap: "Share of 200 simulated datasets in which each test passes, by planted effect size. The dashed line is the usual 80% power target. Panel 1 includes the confirmatory H1 rule (k = 1 and 2 must both pass)."
+#| fig-cap: "Share of 200 simulated datasets in which each test passes, by planted effect size. The dashed line is the 80% power target."
 s = sim[sim["beta_mech"] == 0.5]
 both = (s.query("task == 'H1' and k in [1, 2]")
          .pivot_table(index=["beta", "rep"], columns="k", values="pass", aggfunc="first")
@@ -412,7 +550,7 @@ for ax, (title, task) in zip(axes, panels):
     ax.set_title(title, fontsize=10, color=INK, loc="left")
     ax.set_xlim(-0.1, 3.1)
 for ax in axes[2:]:
-    ax.set_xlabel("Planted effect β (log-odds per SD)")
+    ax.set_xlabel("Planted effect $\\beta$ (log-odds per SD)")
 for ax in axes[::2]:
     ax.set_ylabel("Power")
 axes[0].set_ylim(-0.02, 1.05)
@@ -425,45 +563,38 @@ plt.show()
 ```{python}
 #| label: power-summary
 #| output: asis
-print(f"The confirmatory H1 rule (*k* = 1 **and** *k* = 2 must both pass) has **{both.loc[2.0]:.1%} power at β = 2** "
-      f"and {both.loc[3.0]:.1%} at β = 3. Requiring all four horizons to pass would have dropped this to about one in three at β = 2, "
+print(f"The confirmatory H1 rule (*k* = 1 **and** *k* = 2 must both pass) has *{both.loc[2.0]:.1%} power at $\\beta$ = 2* "
+      f"and {both.loc[3.0]:.1%} at $\\beta$ = 3. Requiring all four horizons to pass would have dropped this to about one in three at $\\beta$ = 2, "
       "so *k* = 3 and 5 are reported as a decay curve instead. H1b, H2a and H5 stay well below 80% at plausible effect sizes, which is why "
-      "they are estimation only. With no planted effect (β = 0) the tests pass in 0–3.5% of datasets, within simulation error of the "
-      "nominal 2.5%, so false positives are controlled. H1 is designed around an effect of about 0.06 Brier skill (β = 2), "
-      "where the rule has the power above; the strict 80% point falls between β = 2 and 3. If H1 fails, an effect that large "
+      "they are estimation only. With no planted effect ($\\beta$ = 0) the tests pass in 0–3.5% of datasets, within simulation error of the "
+      "nominal 2.5%, so false positives are controlled. H1 is designed around an effect of about 0.06 Brier skill ($\\beta$ = 2), "
+      "where the rule has the power above; the strict 80% point falls between $\\beta$ = 2 and 3. If H1 fails, an effect that large "
       "would have been caught about three times in four, so the result argues against effects of that size and says nothing "
       "about smaller ones.")
 ```
 
-## The machinery behind every test
+## The machinery {#sec-machinery}
 
-**Validation design.** Rows are split by **forecast year**, never at random. Random splits would let a model learn 2015 from 2016.
+**Validation design.** Rows are split by **forecast year**. Random splits would let a model learn 2015 from 2016, which in technical terms is 'no bueno'.
 
 * **Development (origins 1900–2004):** rolling-origin, expanding-window cross-validation. Seven 5-year validation blocks from 1970 to 2004, with a gap of *k* years between the last training label and the first validation year, so no training label overlaps the validation period. All tuning and model selection happen here.
-* **Locked test (origins 2005–2024):** scored **once**, after the code is frozen. For each test year the models are refit on every label known by then, with hyperparameters frozen from development. This mirrors how a warning system would run. A single model frozen at 2004 is reported as a sensitivity check. The code refuses to score the test set unless the pre-registration tag exists.
-* **Recalibration:** before each forecast, every model's predictions (the baseline's too) are shifted so their average matches the event rate of the last 10 known years. This corrects for the tripling of the base rate.
+* **Locked test (origins 2005–2024):** scored once after the code is frozen. For each test year the models are refit on every label known by then, with hyperparameters frozen from development. This mirrors how a warning system would run. A single model frozen at 2004 is reported as a sensitivity check. The code refuses to score the test set unless the pre-registration tag exists to ensure validity.
+* **Recalibration:** before each forecast, every model's predictions (the baseline's too) are shifted so their average matches the event rate of the last 10 known years. This should correct for the tripling of the base rate (from the data construction).
 
 **Models.**
 
 | Role | Models |
 |---|---|
-| Baselines | **Persistence** (the base rate within bins of regime subtype × recent EDI trend); **EDI-momentum logit** ("the slide predicts the slide") |
+| Baselines | **Persistence** (the base rate within bins of regime subtype $\times$ recent EDI trend); **EDI-momentum logit** ("the slide predicts the slide") |
 | Primary | **Ridge logistic regression** (chosen because the power simulation showed it has the most power) |
-| Lineup | Lasso and elastic-net logistic regression; gradient boosting; kitchen-sink gradient boosting (every V-Dem indicator); GRU over each country's history; stacked ensemble |
+| Full Lineup | Lasso and elastic-net logistic regression; gradient boosting; kitchen-sink gradient boosting (every V-Dem indicator); GRU over each country's history; stacked ensemble |
 
 : The model lineup. {#tbl-models tbl-colwidths="[18,82]"}
 
-Every model gets the same tuning budget: 40 configurations per model class per horizon, chosen by log loss on the development folds. The GRU's best configuration is re-run with 5 random seeds. No class reweighting is used. The training population is itself a tuned hyperparameter: democracies only (3,255 development rows, 36 events at *k* = 1), plus electoral autocracies (6,573 rows, 141 events), or all regimes (15,264 rows, 171 events). Autocracies are labelled by whether ERT recognises any autocratization episode. Scoring is always on democracies.
+Every model gets the same tuning budget: 39 configurations per model class per horizon (largest multiple of 3 in the pre-registration's 40, with 3 training populations), chosen by log loss on the development folds. The GRU's best configuration is re-run with 5 random seeds. No class reweighting is used. The training population is itself a tuned hyperparameter: democracies only (3,255 development rows, 36 events at *k* = 1), plus electoral autocracies (6,573 rows, 141 events), or all regimes (15,264 rows, 171 events). Autocracies are labelled by whether ERT recognises any autocratization episode. Scoring is always on democracies.
 
-**Metrics.** PR-AUC ÷ base rate (primary; robust to the base-rate shift), Brier skill against persistence, log loss, ROC-AUC, calibration (reliability) plots, precision, recall and F1 when the top 10% of risk scores raise an alert, and an event-level hit rate that counts each episode once. All intervals come from a **country-clustered bootstrap** (2,000 resamples, with whole countries resampled, because a country's years are not independent).
+**Metrics.** PR-AUC $\div$ base rate (primary; robust to the base-rate shift), Brier skill against persistence, log loss, ROC-AUC, calibration (reliability) plots, precision, recall and F1 when the top 10% of risk scores raise an alert, and an event-level hit rate that counts each episode once. All intervals come from a *country-clustered bootstrap* (2,000 resamples, with whole countries resampled, because a country's years are not independent).
 
 **Interpretation.** Drop-group refits (H2a–H4) rather than permutation importance, which understates correlated groups. SHAP values are used only for the demo.
 
-**Leakage gate before the code freeze.** A label-permutation placebo (models trained on shuffled outcomes must score no better than chance) and a planted-leak test (a deliberately leaked feature must be caught).
-
-# Next steps
-
-1. Freeze the pre-registration (git tag `prereg-v1`). The indicator codes have been checked against the V-Dem v16 codebook.
-2. Development runs: baselines $\rightarrow$ ridge, lasso and elastic net $\rightarrow$ gradient boosting $\rightarrow$ kitchen-sink $\rightarrow$ GRU $\rightarrow$ stacked ensemble.
-3. Leakage gate and code freeze; locked test scored once (planned for around November 20).
-4. Robustness suite, out-of-era panel (Weimar), present-day risk map, paper and talk.
+**Leakage gate before the code freeze.** A label-permutation placebo (models trained on shuffled outcomes must score no better than chance) and a planted-leak test (a deliberately leaked feature must be caught). 

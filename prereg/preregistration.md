@@ -110,4 +110,4 @@ E1 onset vs breakdown drivers · E2 severity regression · E3 survival family (c
 
 | Date | Section | Change | Reason |
 |---|---|---|---|
-| | | | |
+| 2026-11-16 | 2, 7 | Lineup adds XGBoost, CatBoost, random forest, EBM, spline ridge and depth-1 LightGBM (same budget, folds, objective); new estimation-only H6 (development-selected winner minus ridge on the locked test). H1 unchanged (ridge, *k* = 1, 2). | Check-in 3 feedback (Prof. Adler): test linearity and compare with high-performance boosting. Logged before any locked-test scoring (D-29). |
