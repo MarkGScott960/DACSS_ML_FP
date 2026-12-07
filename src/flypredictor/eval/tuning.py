@@ -58,10 +58,15 @@ def score_configs(preds: pd.DataFrame, design: pd.DataFrame) -> pd.DataFrame:
                      "ap_ratio": M.ap_ratio(y, p), "roc_auc": M.roc_auc(y, p),
                      "log_loss_raw": M.log_loss(y, g["p_raw"].to_numpy())})
     sc = design.merge(pd.DataFrame(rows), on="config_id", how="left")
+    if "params" in sc:
+        sc["params"] = sc["params"].map(lambda d: d if isinstance(d, str) else json.dumps(d, default=str))
     sc["_pop"] = sc["population"].map(POP_ORDER)
     sc["_ll"] = sc["log_loss"].round(9)
-    sc = sc.sort_values(["_ll", "alpha", "_pop"], ascending=[True, False, True]).drop(columns=["_pop", "_ll"])
-    return sc.reset_index(drop=True)
+    if "alpha" in sc:
+        sc = sc.sort_values(["_ll", "alpha", "_pop"], ascending=[True, False, True])
+    else:                                             # random designs: ties -> smaller population, then draw order
+        sc = sc.sort_values(["_ll", "_pop", "config_id"], ascending=[True, True, True])
+    return sc.drop(columns=["_pop", "_ll"]).reset_index(drop=True)
 
 
 def selected_name(model: str, feature_set: str, event: str, k: int) -> str:
@@ -89,3 +94,50 @@ def save_selection(paths: Paths, model: str, feature_set: str, event: str, k: in
 def load_selection(paths: Paths, model: str, feature_set: str, event: str, k: int) -> dict[str, Any]:
     f = paths.results / "dev" / "selected" / f"{selected_name(model, feature_set, event, k)}.json"
     return json.loads(f.read_text(encoding="utf-8"))
+
+
+def selected_params(record: dict[str, Any]) -> dict[str, Any]:
+    """Hyperparameters of a saved selection (random-search classes store them as JSON)."""
+    sel = record["selected"]
+    if "params" in sel and isinstance(sel["params"], str):
+        return json.loads(sel["params"])
+    return {k: sel[k] for k in ("alpha", "l1_ratio") if k in sel}
+
+
+def is_selected(paths: Paths, model: str, feature_set: str, event: str, k: int) -> bool:
+    return (paths.results / "dev" / "selected" / f"{selected_name(model, feature_set, event, k)}.json").is_file()
+
+
+def tune_task(model: str, feature_set: str, event: str, k: int, data: DevData, columns: list[str],
+              paths: Paths, n_jobs: int = -1, verbose: int = 0, save_all: bool = False,
+              model_threads: int = 1) -> pd.DataFrame:
+    """Search one model class on one task, save the table, the selection and the selected predictions.
+
+    Works for every class in ``models.registry.TUNED`` (linear classes share warm-started paths;
+    random-search classes run one job per configuration). With ``save_all`` the out-of-fold
+    predictions of every configuration are kept too (used by the stacked ensemble's diagnostics).
+    """
+    from ..models import grids
+    from ..models.registry import design_for, factory_for
+    from .harness import pred_name, save_preds
+
+    design = design_for(model, data.cfg, event)
+    groups = grids.path_groups(design) if "alpha" in design else grids.single_groups(design)
+    # Never start more workers than there are jobs: joblib gives each worker cpu_count // n_workers threads for
+    # the numerical libraries, so a linear class with 3 path groups gets 3 well-threaded workers instead of
+    # 3 single-threaded ones (spline ridge on P1 was otherwise ~5x slower than in the Check-in 4 notebook).
+    import os
+    cores = os.cpu_count() or 1
+    want = cores if n_jobs is None or n_jobs < 0 else int(n_jobs)
+    n_workers = max(1, min(want, len(groups)))
+    preds = run_design(design, groups, factory_for(model, data.cfg, columns, model_threads), data, event, k,
+                       n_jobs=n_workers, verbose=verbose)
+    scores = score_configs(preds, design)
+    best = scores.iloc[0]
+    save_selection(paths, model, feature_set, event, k, scores, n_features=len(columns))
+    meta = {"params": best["params"]} if "params" in best else {"alpha": best["alpha"], "l1_ratio": best["l1_ratio"]}
+    save_preds(preds[preds["config_id"] == best["config_id"]], paths,
+               pred_name(model, feature_set, event, k, best["population"]), **meta)
+    if save_all:
+        save_preds(preds, paths, pred_name(model, feature_set, event, k, "ALL"))
+    return scores

@@ -1,0 +1,24 @@
+{
+  "model": "enet",
+  "feature_set": "clean",
+  "event": "breakdown",
+  "k": 3,
+  "selected": {
+    "config_id": 5,
+    "model": "enet",
+    "population": "P3",
+    "alpha": 0.040296113202004,
+    "l1_ratio": 0.12105263157894737,
+    "rows": 1964,
+    "positives": 60,
+    "log_loss": 0.11275995323241318,
+    "brier": 0.027564058062372644,
+    "ap_ratio": 6.361915377287145,
+    "roc_auc": 0.8505952380952382,
+    "log_loss_raw": 0.11026594782182561
+  },
+  "n_configs": 39,
+  "objective": "pooled out-of-fold log loss (recalibrated)",
+  "time": "2026-12-06 19:06:31",
+  "n_features": 59
+}

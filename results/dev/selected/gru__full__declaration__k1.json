@@ -1,0 +1,24 @@
+{
+  "model": "gru",
+  "feature_set": "full",
+  "event": "declaration",
+  "k": 1,
+  "selected": {
+    "config_id": 17,
+    "model": "gru",
+    "population": "P2",
+    "draw": 4,
+    "params": "{\"hidden\": 32, \"layers\": 1, \"dropout\": 0.4, \"lr\": 0.006236868224626449, \"weight_decay\": 0.0025874279665087895, \"epochs\": 10, \"batch_size\": 256, \"window\": 5}",
+    "rows": 1964,
+    "positives": 17,
+    "log_loss": 0.036920644308060926,
+    "brier": 0.00790943385016746,
+    "ap_ratio": 28.228953671080934,
+    "roc_auc": 0.8094806489622043,
+    "log_loss_raw": 0.03560557520320583
+  },
+  "n_configs": 39,
+  "objective": "pooled out-of-fold log loss (recalibrated)",
+  "time": "2026-12-06 20:54:08",
+  "n_features": 115
+}

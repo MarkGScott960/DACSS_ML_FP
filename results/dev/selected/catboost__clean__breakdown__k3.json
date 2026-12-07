@@ -1,0 +1,24 @@
+{
+  "model": "catboost",
+  "feature_set": "clean",
+  "event": "breakdown",
+  "k": 3,
+  "selected": {
+    "config_id": 24,
+    "model": "catboost",
+    "population": "P3",
+    "draw": 24,
+    "params": "{\"iterations\": 700, \"learning_rate\": 0.011879169333960347, \"depth\": 2, \"l2_leaf_reg\": 2.741221315488744, \"random_strength\": 4.462454419581949, \"subsample\": 0.8504591062779896}",
+    "rows": 1964,
+    "positives": 60,
+    "log_loss": 0.10947454466365951,
+    "brier": 0.02764260391437582,
+    "ap_ratio": 6.60750599359435,
+    "roc_auc": 0.8743960084033614,
+    "log_loss_raw": 0.10815246719125536
+  },
+  "n_configs": 39,
+  "objective": "pooled out-of-fold log loss (recalibrated)",
+  "time": "2026-12-06 19:09:29",
+  "n_features": 59
+}

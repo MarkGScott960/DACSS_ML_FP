@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "time": "2026-12-06 22:34:30",
+  "checks": {
+    "placebo_ridge": {
+      "passed": true,
+      "real_ap_ratio": 17.369976586453824,
+      "placebo_median": 1.6890865043024565,
+      "placebo_mean": 2.025522695911401,
+      "placebo_q95": 4.419037608791035,
+      "real_log_loss": 0.04165215832193207,
+      "placebo_mean_log_loss": 0.05200697235069165,
+      "reps": 20,
+      "d35_rule_passed": false
+    },
+    "placebo_gru": {
+      "passed": true,
+      "real_ap_ratio": 17.962051019412822,
+      "placebo_median": 1.7765755479598324,
+      "placebo_mean": 3.261258929708275,
+      "placebo_q95": 8.470190487669564,
+      "real_log_loss": 0.038784817620775305,
+      "placebo_mean_log_loss": 0.05221026363100552,
+      "reps": 20,
+      "d35_rule_passed": false
+    },
+    "planted_leak": {
+      "passed": true,
+      "ap_ratio": 41.35163972817086,
+      "log_loss": 0.03285548405927404,
+      "real_ap_ratio": 17.369976586453824,
+      "d_log_loss_real_minus_leak": 0.008796674262658032,
+      "lo": 0.0013537214083389681,
+      "hi": 0.017176901045682494,
+      "d35_rule_passed": false
+    },
+    "truncation": {
+      "passed": true,
+      "theory_driven_diff_cells": {
+        "1950": 0,
+        "1980": 0,
+        "2004": 0
+      },
+      "kitchen_sink_diff_cells": {
+        "1950": 0,
+        "1980": 0,
+        "2004": 0
+      }
+    },
+    "split_arithmetic": {
+      "passed": true,
+      "violations": []
+    }
+  }
+}

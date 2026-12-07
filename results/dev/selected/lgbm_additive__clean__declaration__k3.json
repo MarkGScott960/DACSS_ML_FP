@@ -1,0 +1,24 @@
+{
+  "model": "lgbm_additive",
+  "feature_set": "clean",
+  "event": "declaration",
+  "k": 3,
+  "selected": {
+    "config_id": 25,
+    "model": "lgbm_additive",
+    "population": "P2",
+    "draw": 12,
+    "params": "{\"n_estimators\": 700, \"learning_rate\": 0.06168205962329613, \"num_leaves\": 2, \"max_depth\": 1, \"min_child_samples\": 100, \"subsample\": 0.7222617771592255, \"colsample_bytree\": 0.7858588415159581, \"reg_lambda\": 0.4962458485041279, \"reg_alpha\": 0.3908403656655538}",
+    "rows": 1964,
+    "positives": 60,
+    "log_loss": 0.11111281555670667,
+    "brier": 0.026927111511273513,
+    "ap_ratio": 6.732422452064415,
+    "roc_auc": 0.8362745098039217,
+    "log_loss_raw": 0.10639946794740524
+  },
+  "n_configs": 39,
+  "objective": "pooled out-of-fold log loss (recalibrated)",
+  "time": "2026-12-06 13:51:33",
+  "n_features": 59
+}

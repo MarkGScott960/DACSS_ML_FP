@@ -1,0 +1,24 @@
+{
+  "model": "ridge",
+  "feature_set": "full",
+  "event": "declaration",
+  "k": 2,
+  "selected": {
+    "config_id": 33,
+    "model": "ridge",
+    "population": "P3",
+    "alpha": 0.05623413251903491,
+    "l1_ratio": 0.0,
+    "rows": 1964,
+    "positives": 38,
+    "log_loss": 0.07168596026047853,
+    "brier": 0.017212568952454047,
+    "ap_ratio": 13.959562757508762,
+    "roc_auc": 0.8790785374651582,
+    "log_loss_raw": 0.0701407462523311
+  },
+  "n_configs": 39,
+  "objective": "pooled out-of-fold log loss (recalibrated)",
+  "time": "2026-12-06 15:47:07",
+  "n_features": 115
+}

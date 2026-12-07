@@ -1,0 +1,290 @@
+{
+  "clean__declaration__k1": {
+    "model": "gru",
+    "log_loss": 0.03886303445174613,
+    "ridge_log_loss": 0.04165215848610681,
+    "ranking": [
+      "gru",
+      "ebm",
+      "lgbm",
+      "enet",
+      "lgbm_additive",
+      "lasso",
+      "ridge",
+      "xgb",
+      "catboost",
+      "spline_ridge",
+      "rf"
+    ]
+  },
+  "clean__declaration__k2": {
+    "model": "gru",
+    "log_loss": 0.07137207135378677,
+    "ridge_log_loss": 0.0808268905617181,
+    "ranking": [
+      "gru",
+      "lgbm",
+      "lgbm_additive",
+      "ebm",
+      "spline_ridge",
+      "xgb",
+      "catboost",
+      "rf",
+      "enet",
+      "ridge",
+      "lasso"
+    ]
+  },
+  "clean__declaration__k3": {
+    "model": "gru",
+    "log_loss": 0.10006244121784486,
+    "ridge_log_loss": 0.11629421447801769,
+    "ranking": [
+      "gru",
+      "lgbm",
+      "rf",
+      "catboost",
+      "xgb",
+      "spline_ridge",
+      "lgbm_additive",
+      "ridge",
+      "enet",
+      "lasso",
+      "ebm"
+    ]
+  },
+  "clean__declaration__k5": {
+    "model": "gru",
+    "log_loss": 0.1547084399921241,
+    "ridge_log_loss": 0.1794939986935773,
+    "ranking": [
+      "gru",
+      "lgbm",
+      "rf",
+      "catboost",
+      "lgbm_additive",
+      "xgb",
+      "spline_ridge",
+      "ridge",
+      "enet",
+      "lasso",
+      "ebm"
+    ]
+  },
+  "full__declaration__k1": {
+    "model": "catboost",
+    "log_loss": 0.034911896182316875,
+    "ridge_log_loss": 0.035680403904533094,
+    "ranking": [
+      "catboost",
+      "lgbm",
+      "ridge",
+      "ebm",
+      "xgb",
+      "enet",
+      "lasso",
+      "gru",
+      "lgbm_additive",
+      "rf",
+      "spline_ridge"
+    ]
+  },
+  "full__declaration__k2": {
+    "model": "catboost",
+    "log_loss": 0.06820418413733334,
+    "ridge_log_loss": 0.07168596026047853,
+    "ranking": [
+      "catboost",
+      "xgb",
+      "lgbm_additive",
+      "lgbm",
+      "rf",
+      "enet",
+      "ridge",
+      "spline_ridge",
+      "lasso",
+      "ebm",
+      "gru"
+    ]
+  },
+  "full__declaration__k3": {
+    "model": "catboost",
+    "log_loss": 0.09763633822244798,
+    "ridge_log_loss": 0.1035390744388413,
+    "ranking": [
+      "catboost",
+      "xgb",
+      "rf",
+      "ridge",
+      "lgbm",
+      "enet",
+      "spline_ridge",
+      "lgbm_additive",
+      "lasso",
+      "ebm",
+      "gru"
+    ]
+  },
+  "full__declaration__k5": {
+    "model": "ridge",
+    "log_loss": 0.15404139714347162,
+    "ridge_log_loss": 0.15404139714347162,
+    "ranking": [
+      "ridge",
+      "rf",
+      "catboost",
+      "lgbm",
+      "enet",
+      "xgb",
+      "spline_ridge",
+      "lgbm_additive",
+      "lasso",
+      "ebm",
+      "gru"
+    ]
+  },
+  "clean__breakdown__k1": {
+    "model": "rf",
+    "log_loss": 0.04334809516075221,
+    "ridge_log_loss": 0.046999331732100795,
+    "ranking": [
+      "rf",
+      "lgbm",
+      "lgbm_additive",
+      "xgb",
+      "catboost",
+      "ebm",
+      "gru",
+      "ridge",
+      "enet",
+      "lasso",
+      "spline_ridge"
+    ]
+  },
+  "clean__breakdown__k2": {
+    "model": "rf",
+    "log_loss": 0.07596528620275979,
+    "ridge_log_loss": 0.07959130570427524,
+    "ranking": [
+      "rf",
+      "xgb",
+      "catboost",
+      "ridge",
+      "lgbm_additive",
+      "lgbm",
+      "gru",
+      "enet",
+      "spline_ridge",
+      "lasso",
+      "ebm"
+    ]
+  },
+  "clean__breakdown__k3": {
+    "model": "rf",
+    "log_loss": 0.10210062193320808,
+    "ridge_log_loss": 0.10771299942943484,
+    "ranking": [
+      "rf",
+      "xgb",
+      "ridge",
+      "catboost",
+      "lgbm_additive",
+      "spline_ridge",
+      "enet",
+      "gru",
+      "lgbm",
+      "lasso",
+      "ebm"
+    ]
+  },
+  "clean__breakdown__k5": {
+    "model": "rf",
+    "log_loss": 0.15034555983676498,
+    "ridge_log_loss": 0.1602037610783307,
+    "ranking": [
+      "rf",
+      "catboost",
+      "ridge",
+      "enet",
+      "spline_ridge",
+      "lgbm_additive",
+      "lgbm",
+      "xgb",
+      "gru",
+      "lasso",
+      "ebm"
+    ]
+  },
+  "full__breakdown__k1": {
+    "model": "xgb",
+    "log_loss": 0.036650713097523165,
+    "ridge_log_loss": 0.04250766781000312,
+    "ranking": [
+      "xgb",
+      "lgbm",
+      "lgbm_additive",
+      "rf",
+      "catboost",
+      "ebm",
+      "enet",
+      "ridge",
+      "gru",
+      "lasso",
+      "spline_ridge"
+    ]
+  },
+  "full__breakdown__k2": {
+    "model": "rf",
+    "log_loss": 0.07070171187770036,
+    "ridge_log_loss": 0.0718576861983144,
+    "ranking": [
+      "rf",
+      "ridge",
+      "lgbm",
+      "lgbm_additive",
+      "xgb",
+      "catboost",
+      "enet",
+      "lasso",
+      "spline_ridge",
+      "gru",
+      "ebm"
+    ]
+  },
+  "full__breakdown__k3": {
+    "model": "rf",
+    "log_loss": 0.09551203195147222,
+    "ridge_log_loss": 0.09714353724836768,
+    "ranking": [
+      "rf",
+      "ridge",
+      "catboost",
+      "xgb",
+      "enet",
+      "spline_ridge",
+      "lgbm_additive",
+      "lasso",
+      "lgbm",
+      "gru",
+      "ebm"
+    ]
+  },
+  "full__breakdown__k5": {
+    "model": "rf",
+    "log_loss": 0.14231122326368462,
+    "ridge_log_loss": 0.14298356898183176,
+    "ranking": [
+      "rf",
+      "ridge",
+      "catboost",
+      "enet",
+      "spline_ridge",
+      "lasso",
+      "xgb",
+      "lgbm",
+      "lgbm_additive",
+      "gru",
+      "ebm"
+    ]
+  }
+}

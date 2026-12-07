@@ -1,0 +1,24 @@
+{
+  "model": "kitchen_sink",
+  "feature_set": "kitchen",
+  "event": "declaration",
+  "k": 5,
+  "selected": {
+    "config_id": 30,
+    "model": "kitchen_sink",
+    "population": "P3",
+    "draw": 4,
+    "params": "{\"n_estimators\": 200, \"learning_rate\": 0.015528527020289222, \"num_leaves\": 16, \"max_depth\": 3, \"min_child_samples\": 100, \"subsample\": 0.5845277943395955, \"colsample_bytree\": 0.978185855680926, \"reg_lambda\": 0.4930464884272451, \"reg_alpha\": 0.11800843807123794}",
+    "rows": 1964,
+    "positives": 102,
+    "log_loss": 0.1452761946729778,
+    "brier": 0.041599662879859764,
+    "ap_ratio": 6.0654858185162,
+    "roc_auc": 0.9088161580421642,
+    "log_loss_raw": 0.13607050951629107
+  },
+  "n_configs": 39,
+  "objective": "pooled out-of-fold log loss (recalibrated)",
+  "time": "2026-12-06 22:05:33",
+  "n_features": 1176
+}

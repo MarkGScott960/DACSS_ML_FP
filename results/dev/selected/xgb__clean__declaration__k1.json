@@ -1,0 +1,24 @@
+{
+  "model": "xgb",
+  "feature_set": "clean",
+  "event": "declaration",
+  "k": 1,
+  "selected": {
+    "config_id": 24,
+    "model": "xgb",
+    "population": "P2",
+    "draw": 11,
+    "params": "{\"n_estimators\": 700, \"learning_rate\": 0.006412981109920633, \"max_depth\": 6, \"min_child_weight\": 6.606064373164919, \"subsample\": 0.5985578410552456, \"colsample_bytree\": 0.9935063124071901, \"reg_lambda\": 2.720528469405186, \"reg_alpha\": 0.0010649437465706135, \"gamma\": 0.5947491126630496}",
+    "rows": 1964,
+    "positives": 17,
+    "log_loss": 0.041761430048558035,
+    "brier": 0.008160962536277063,
+    "ap_ratio": 15.283520839173013,
+    "roc_auc": 0.8198737121967432,
+    "log_loss_raw": 0.04212583689043393
+  },
+  "n_configs": 39,
+  "objective": "pooled out-of-fold log loss (recalibrated)",
+  "time": "2026-12-06 13:10:23",
+  "n_features": 59
+}

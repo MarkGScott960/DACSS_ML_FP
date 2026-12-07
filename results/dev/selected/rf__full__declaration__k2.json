@@ -1,0 +1,24 @@
+{
+  "model": "rf",
+  "feature_set": "full",
+  "event": "declaration",
+  "k": 2,
+  "selected": {
+    "config_id": 28,
+    "model": "rf",
+    "population": "P3",
+    "draw": 2,
+    "params": "{\"min_samples_leaf\": 10, \"max_features\": 0.33, \"max_depth\": 8, \"max_samples\": null}",
+    "rows": 1964,
+    "positives": 38,
+    "log_loss": 0.07002301387374324,
+    "brier": 0.016773800378285006,
+    "ap_ratio": 12.474836715133929,
+    "roc_auc": 0.8986445865442422,
+    "log_loss_raw": 0.07059219608942108
+  },
+  "n_configs": 39,
+  "objective": "pooled out-of-fold log loss (recalibrated)",
+  "time": "2026-12-06 16:34:35",
+  "n_features": 115
+}

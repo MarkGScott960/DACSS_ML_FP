@@ -82,17 +82,39 @@ class GroupDesign:
     forecast uses the base coefficients only.
     """
 
-    def __init__(self, cfg: dict[str, Any], columns: list[str], interactions: bool = False):
-        self.cfg, self.columns, self.interactions = cfg, list(columns), interactions
+    def __init__(self, cfg: dict[str, Any], columns: list[str], interactions: bool = False, splines: bool = False):
+        self.cfg, self.columns, self.interactions, self.splines = cfg, list(columns), interactions, splines
 
     def fit(self, X: pd.DataFrame) -> "GroupDesign":
         self.pre_ = FeaturePreprocessor(self.columns, column_groups(self.cfg), coverage_rule_groups(self.cfg)).fit(X)
+        if self.splines:
+            # Spline ridge (curvature test D2, decision D-29): every standardised column with more than
+            # 10 distinct training values enters as a cubic B-spline basis (6 quantile knots = 4 interior),
+            # linear beyond the boundary knots; basis columns are standardised on training rows.
+            from sklearn.preprocessing import SplineTransformer
+
+            Z = self.pre_.transform(X)
+            self.spl_idx_ = [i for i in range(Z.shape[1]) if len(np.unique(Z[:, i])) > 10]
+            self.spl_idx_ = [i for i in self.spl_idx_ if i < len(self.columns)]
+            self.spl_ = SplineTransformer(n_knots=6, degree=3, knots="quantile", extrapolation="linear",
+                                          include_bias=False).fit(Z[:, self.spl_idx_])
+            Bm = self.spl_.transform(Z[:, self.spl_idx_])
+            self.bmu_, bsd = Bm.mean(0), Bm.std(0)
+            self.bsd_ = np.where(bsd > 0, bsd, 1.0)
         present = set(X["pop_group"].astype(str)) if "pop_group" in X else set()
         self.groups_ = [g for g in GROUPS if g in present] if self.interactions else []
         return self
 
-    def transform(self, X: pd.DataFrame) -> np.ndarray:
+    def _base(self, X: pd.DataFrame) -> np.ndarray:
         Z = self.pre_.transform(X)
+        if self.splines:
+            Bm = (self.spl_.transform(Z[:, self.spl_idx_]) - self.bmu_) / self.bsd_
+            drop = set(self.spl_idx_)
+            Z = np.hstack([Z[:, [i for i in range(Z.shape[1]) if i not in drop]], Bm])
+        return Z
+
+    def transform(self, X: pd.DataFrame) -> np.ndarray:
+        Z = self._base(X)
         if not self.groups_:
             return Z
         pg = X["pop_group"].astype(str).to_numpy()
@@ -102,6 +124,10 @@ class GroupDesign:
     @property
     def names(self) -> list[str]:
         base = self.pre_.output_names
+        if self.splines:
+            drop = set(self.spl_idx_)
+            spl = [f"{base[i]}__s{j}" for i in self.spl_idx_ for j in range(self.spl_.n_features_out_ // max(len(self.spl_idx_), 1))]
+            base = [c for i, c in enumerate(base) if i not in drop] + spl
         out = list(base) + [f"group__{g}" for g in self.groups_]
         for g in self.groups_:
             out += [f"{g}__x__{c}" for c in base]
@@ -120,16 +146,16 @@ class PenalizedLogit:
     """
 
     def __init__(self, cfg: dict[str, Any], columns: list[str], alphas, l1_ratio: float = 0.0,
-                 interactions: bool = False, gradient_tol: float = 1e-5, max_iter: int = 500):
+                 interactions: bool = False, gradient_tol: float = 1e-5, max_iter: int = 500, splines: bool = False):
         self.cfg, self.columns = cfg, list(columns)
         self.alphas = np.atleast_1d(np.asarray(alphas, float))
-        self.l1_ratio, self.interactions = float(l1_ratio), interactions
+        self.l1_ratio, self.interactions, self.splines = float(l1_ratio), interactions, splines
         self.gradient_tol, self.max_iter = gradient_tol, max_iter
 
     def fit(self, X: pd.DataFrame, y) -> "PenalizedLogit":
         from glum import GeneralizedLinearRegressor
 
-        self.design_ = GroupDesign(self.cfg, self.columns, self.interactions).fit(X)
+        self.design_ = GroupDesign(self.cfg, self.columns, self.interactions, self.splines).fit(X)
         Z = self.design_.transform(X)
         order = np.argsort(-self.alphas)                  # glum walks the path from strong to weak
         self.order_ = order
@@ -156,6 +182,7 @@ class PenalizedLogit:
         return pd.Series(self.coef_path_[i], index=self.design_.names)
 
 
-def make_penalized(cfg: dict[str, Any], columns: list[str], alphas, l1_ratio: float, interactions: bool) -> PenalizedLogit:
+def make_penalized(cfg: dict[str, Any], columns: list[str], alphas, l1_ratio: float, interactions: bool,
+                   splines: bool = False) -> PenalizedLogit:
     """Module-level factory (picklable for parallel workers)."""
-    return PenalizedLogit(cfg, columns, alphas, l1_ratio, interactions)
+    return PenalizedLogit(cfg, columns, alphas, l1_ratio, interactions, splines=splines)

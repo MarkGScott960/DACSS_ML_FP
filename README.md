@@ -9,7 +9,7 @@ Forecasting, for the world's democracies, whether a backsliding episode will beg
 * **Progress:** [`docs/progress_log.md`](docs/progress_log.md)
 * **Pre-registration (draft):** [`prereg/preregistration.md`](prereg/preregistration.md)
 
-**Current phase:** data layer built and audited (zip 1). Next: evaluation harness and power simulation (zip 2), then freeze the pre-registration. **No model code exists until the freeze.**
+**Current phase (2026-12-06):** pre-registration frozen (`prereg-v1`); full development search running (notebook 12). Then 13 -> 20 (leakage gate, code freeze) -> 21 (locked test, scored once) -> 22 -> 30-33.
 
 ---
 
@@ -69,6 +69,24 @@ If R cannot be set up, set `labels.state_source: rule` in `config/project.yaml`.
 | `notebooks/0x_data/03_audits.ipynb` | Pre-freeze audits → `results/dev/audits/*.csv` | seconds |
 | `notebooks/0x_data/04_power.ipynb` | Power simulation (synthetic labels only) → `results/dev/power/` | ~30–60 min on 8 cores |
 | `pytest` | fixture tests + real-data checks (`pytest -m realdata`) | seconds |
+
+### Development, locked test and post-lock analyses (after the freeze)
+
+| Step | What | Time (8 cores) |
+|---|---|---|
+| `notebooks/1x_development/10_baselines.ipynb` | Persistence and EDI momentum, every task | minutes |
+| `notebooks/1x_development/11_linear.ipynb` | Linear classes only (superseded by 12, kept for the record) | optional |
+| `notebooks/1x_development/12_full_search.ipynb` | **Every class x every task**, 39 configurations each; GRU 5 seeds; kitchen sink | 6-9 h, resumable |
+| `notebooks/1x_development/13_dev_comparison.ipynb` | Lineup vs baselines with intervals, linearity tests D2-D4, development winners, stacked ensemble | minutes |
+| `notebooks/2x_locked/20_leakage_gate.ipynb` | Placebo, planted leak, truncation, split arithmetic; then `pytest`, commit, `git tag code-freeze-v1` | ~30 min |
+| `notebooks/2x_locked/21_locked_test.ipynb` | **Locked test, scored once**: H1, decay, H1b, H5, H6, H3, lineup, calibration, refit sensitivity | 1-3 h, resumable |
+| `notebooks/2x_locked/22_drop_group.ipynb` | H2a, H2b, H4 drop-group refits; permutation importance; lasso stability | ~1 h |
+| `notebooks/3x_robustness/30_out_of_era.ipynb` | E7: interwar hindcast (stage 1 and in-episode stage 2) | minutes |
+| `notebooks/3x_robustness/31_risk_map.ipynb` | Present-day (origin 2025) risk with bootstrap intervals, interactive map, contributions / SHAP | 10-40 min |
+| `notebooks/3x_robustness/32_disparities_unsupervised.ipynb` | E11 error disparities, PCA of pre-declaration trajectories, error-profile clustering | minutes |
+| `notebooks/3x_robustness/33_robustness.ipynb` | Populations, RoW breakdown, hindsight, ERT thresholds (R), E9, E10, measurement bounds, E2, E3, ladder, three-class | ~1 h (+20 min R) |
+
+GPU: `pip install torch --index-url https://download.pytorch.org/whl/cu126`. The GRU search runs many small fits in parallel on the CPU; the GPU is used only where a notebook says so.
 
 ```text
 GitHub (ERT @ 7fd51ce) ──► data/raw/ert/  ──► data/interim/*.parquet ──┐

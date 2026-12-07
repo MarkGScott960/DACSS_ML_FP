@@ -1,0 +1,24 @@
+{
+  "model": "spline_ridge",
+  "feature_set": "clean",
+  "event": "declaration",
+  "k": 5,
+  "selected": {
+    "config_id": 19,
+    "model": "spline_ridge",
+    "population": "P2",
+    "alpha": 0.1,
+    "l1_ratio": 0.0,
+    "rows": 1964,
+    "positives": 102,
+    "log_loss": 0.1720960232566627,
+    "brier": 0.04530272744784558,
+    "ap_ratio": 4.162657941893237,
+    "roc_auc": 0.8171373812682968,
+    "log_loss_raw": 0.15953137933661168
+  },
+  "n_configs": 39,
+  "objective": "pooled out-of-fold log loss (recalibrated)",
+  "time": "2026-12-06 14:22:08",
+  "n_features": 59
+}

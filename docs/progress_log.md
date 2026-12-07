@@ -177,3 +177,18 @@ Files: `results/dev/power/mde.csv`, `power_table.csv`, `stand_in_check.csv`. β 
 * Random forest weakest nonlinear class (PR-AUC / base rate about 6).
 
 **Next.** *k* = 3, 5, full set, H1b, H5; GRU and stacking; leakage gate; lockbox (H1, H6).
+
+## 2026-12-06 - Full pipeline code: every model in the package, locked test, post-lock analyses
+
+**Built (code only; nothing outcome-dependent run by Claude).**
+* `models/trees.py` (random forest, LightGBM, depth-1 LightGBM, XGBoost, CatBoost, EBM), `models/gru.py` (GRU over country histories, 5-seed average), `models/registry.py` (one builder for every class), `models/stacking.py` (E5), spline option in `models/linear.py`, random designs in `models/grids.py` (D-30 to D-33).
+* `data/kitchen_sink.py` (E4 features, D-32).
+* `eval/tuning.tune_task` (any class, any task), `eval/locked.py` (annual and frozen locked refits through the lockbox; save-once, reload on re-run; crash-safe ledger), `eval/leakage.py` (placebo, planted leak, truncation, split arithmetic; D-35).
+* Notebooks: `1x_development/12_full_search` (every class x 16 tasks + GRU seeds + kitchen sink), `13_dev_comparison` (lineup, intervals, D2-D4 on every task, winners, stacking), `2x_locked/20_leakage_gate`, `21_locked_test` (H1, decay, H1b, H5, H6, H3, lineup with secondary metrics, calibration, refit sensitivity), `22_drop_group` (H2a, H2b, H4, per-group, permutation importance, lasso stability), `3x_robustness/30_out_of_era` (E7, stages 1 and 2), `31_risk_map` (origin 2025, bootstrap intervals, interactive map, contributions/SHAP), `32_disparities_unsupervised` (E11, PCA, clustering), `33_robustness` (populations, RoW breakdown, hindsight, ERT thresholds, E9, E10, measurement bounds, E2, E3 if lifelines is present, ladder, three-class).
+* Environment: `requirements.txt` gains xgboost, catboost, interpret, shap, plotly, scipy; torch is installed separately from the cu126 index (a plain `torch` line pulled the CPU build); `lifelines` dropped because it downgrades pandas 3.0.6 to 2.x.
+* Memory: the kitchen-sink columns live in a separate lean `DevData` (notebooks 12 and 21), so the ~1,200 extra columns are never pickled to the parallel workers of other classes (an 8 GB test machine ran out of memory before this change).
+* Tests: `test_models_port.py` (Check-in 4 reproduced exactly; GRU reads only the past), `test_locked.py` (locked cutoffs, frozen fit, breakdown lag, ledger/reload, stacking cross-fit, split arithmetic).
+
+**Verified (Claude's workspace, 2 cores).** Full test suite passes. Every notebook executed end to end on a scratch copy with reduced designs (1 configuration per population, *k* = 1 and 2, 2 GRU seeds), including a temporary `prereg-v1` tag so the lockbox opened; scratch results were discarded. These smoke runs check the code path only. They did score placeholder models on locked-window rows in the scratch copy, and Claude saw one set of those placeholder tables; see D-37 (recommended pre-registration section 10 note).
+
+**Next (Mark).** 12 -> 13 -> 20 -> `pytest` -> commit + tag `code-freeze-v1` -> 21 -> 22 -> 30-33.

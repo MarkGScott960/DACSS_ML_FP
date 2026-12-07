@@ -1,0 +1,24 @@
+{
+  "model": "ebm",
+  "feature_set": "full",
+  "event": "declaration",
+  "k": 5,
+  "selected": {
+    "config_id": 3,
+    "model": "ebm",
+    "population": "P1",
+    "draw": 3,
+    "params": "{\"interactions\": 3, \"max_bins\": 256, \"learning_rate\": 0.011607583097166363, \"max_rounds\": 5000, \"min_samples_leaf\": 8, \"max_leaves\": 3}",
+    "rows": 1964,
+    "positives": 102,
+    "log_loss": 0.20074533938444758,
+    "brier": 0.04620929784561669,
+    "ap_ratio": 5.612142368352828,
+    "roc_auc": 0.8687527642636002,
+    "log_loss_raw": 0.198026296107372
+  },
+  "n_configs": 39,
+  "objective": "pooled out-of-fold log loss (recalibrated)",
+  "time": "2026-12-06 18:54:41",
+  "n_features": 115
+}

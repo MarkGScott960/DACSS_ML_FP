@@ -1,0 +1,24 @@
+{
+  "model": "lasso",
+  "feature_set": "full",
+  "event": "breakdown",
+  "k": 5,
+  "selected": {
+    "config_id": 14,
+    "model": "lasso",
+    "population": "P3",
+    "alpha": 0.007847599703514615,
+    "l1_ratio": 1.0,
+    "rows": 1964,
+    "positives": 96,
+    "log_loss": 0.15244503423064207,
+    "brier": 0.04139304604330243,
+    "ap_ratio": 5.587754039668415,
+    "roc_auc": 0.8636799607423269,
+    "log_loss_raw": 0.14951558571494158
+  },
+  "n_configs": 39,
+  "objective": "pooled out-of-fold log loss (recalibrated)",
+  "time": "2026-12-06 19:58:33",
+  "n_features": 115
+}
