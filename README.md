@@ -9,7 +9,7 @@ Forecasting, for the world's democracies, whether a backsliding episode will beg
 * **Progress:** [`docs/progress_log.md`](docs/progress_log.md)
 * **Pre-registration (draft):** [`prereg/preregistration.md`](prereg/preregistration.md)
 
-**Current phase (2026-12-06):** pre-registration frozen (`prereg-v1`); full development search running (notebook 12). Then 13 -> 20 (leakage gate, code freeze) -> 21 (locked test, scored once) -> 22 -> 30-33.
+**Current phase (2026-12-08):** every model run and the locked test scored once (`locked-run`); robustness notebooks 30-33 run. Headline: the one confirmatory hypothesis (H1) is **not supported**. Clean ridge ranks onsets well above chance (PR-AUC / base rate 5.1 at *k* = 1), but its Brier skill over persistence has intervals that include 0 at *k* = 1 and 2. Now: present-day map with both ridge models (34), talk figures (40), then the paper.
 
 ---
 
@@ -85,6 +85,8 @@ If R cannot be set up, set `labels.state_source: rule` in `config/project.yaml`.
 | `notebooks/3x_robustness/31_risk_map.ipynb` | Present-day (origin 2025) risk with bootstrap intervals, interactive map, contributions / SHAP | 10-40 min |
 | `notebooks/3x_robustness/32_disparities_unsupervised.ipynb` | E11 error disparities, PCA of pre-declaration trajectories, error-profile clustering | minutes |
 | `notebooks/3x_robustness/33_robustness.ipynb` | Populations, RoW breakdown, hindsight, ERT thresholds (R), E9, E10, measurement bounds, E2, E3, ladder, three-class | ~1 h (+20 min R) |
+| `notebooks/3x_robustness/34_risk_map_both.ipynb` | Present-day risk from ridge clean **and** ridge full (D-39), bootstrap intervals for onset and in-episode countries, contributions for Ecuador / Suriname / U.S., static maps and an offline interactive map | 10-30 min |
+| `notebooks/4x_figures/40_talk_figures.ipynb` | Slide figures from saved tables (H1 verdict, interwar hindcast, "the slide predicts the slide", winner's curse, ML vs theory, maps) -> `reports/figures/talk/` | under 1 min |
 
 GPU: `pip install torch --index-url https://download.pytorch.org/whl/cu126`. The GRU search runs many small fits in parallel on the CPU; the GPU is used only where a notebook says so.
 
@@ -112,7 +114,7 @@ src/flypredictor/
   data/features.py  levels, 1- and 3-year changes, coverage rules; training-only preprocessor
   eval/          splits · metrics · bootstrap · lockbox · recalibration · power   (zip 2)
   models/        baselines (persistence, EDI momentum) · linear (elastic net, ridge)   (zip 2; rest after the freeze)
-  interpret/     empty until after the freeze
+  interpret/     maps.py (static + offline interactive world maps; bundled Natural Earth geometry in assets/) · talk_figures.py
 notebooks/       0x_data · 1x_development · 2x_locked · 3x_robustness · 4x_figures
 tests/           synthetic fixtures with hand-computed answers + real-data checks
 data/            raw/ interim/ processed/ (git-ignored) · manifests/ (committed)

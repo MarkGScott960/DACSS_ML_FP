@@ -192,3 +192,30 @@ Files: `results/dev/power/mde.csv`, `power_table.csv`, `stand_in_check.csv`. β 
 **Verified (AI coding assistant's workspace, 2 cores).** Full test suite passes. Every notebook executed end to end on a scratch copy with reduced designs (1 configuration per population, *k* = 1 and 2, 2 GRU seeds), including a temporary `prereg-v1` tag so the lockbox opened; scratch results were discarded. These smoke runs check the code path only. They did score placeholder models on locked-window rows in the scratch copy, and the AI coding assistant saw one set of those placeholder tables; see D-37 (recommended pre-registration section 10 note).
 
 **Next (Mark).** 12 -> 13 -> 20 -> `pytest` -> commit + tag `code-freeze-v1` -> 21 -> 22 -> 30-33.
+
+## 2026-12-07 / 08 · Locked test scored; robustness run; talk figures
+
+**Run (Mark).** 12 -> 13 -> 20 (gate passed under D-38) -> `pytest` -> `code-freeze-v1` -> 21 (locked test, once) -> 22 -> 31 -> committed and tagged `locked-run` -> 30, 32, 33.
+
+**Locked-test results (2005-2024).**
+* **H1 not supported.** Clean ridge vs persistence: Brier skill 0.018 [-0.037, 0.082] (*k* = 1) and 0.033 [-0.016, 0.086] (*k* = 2); PR-AUC / base-rate gain 2.36 [0.003, 5.60] and 1.33 [-0.03, 3.15]. Ranking beats chance (5.1x and 3.7x), calibration gain not shown.
+* **The slide predicts the slide.** EDI momentum beats clean ridge for declarations at *k* = 1 (7.9x vs 5.1x) and for breakdowns at every *k*; the full set beats the clean set everywhere (13.1x at *k* = 1). Drop-group refits: removing the leading-sign group barely moves log loss.
+* **Winner's curse (H6).** The GRU, development winner on every clean declaration task, was worse than ridge on the locked test (log-loss intervals exclude 0 at *k* = 1-5).
+* **Shift.** Development events are mostly abrupt (coups); locked events mostly gradual.
+
+**Robustness (notebooks 30, 32, 33).**
+* Interwar hindcast (stage 1, post-1945 training only): PR-AUC / base rate 4.0 [2.4, 10.9] at *k* = 1 (5.3 without the 1940 invasions). Germany 1932 at 11% (about 11x the interwar median), Austria 1930 at 11%, Spain 1934 at 19%. The in-episode model stays flat for Weimar 1923-1932 (16-23% at *k* = 1): a miss.
+* RoW-breakdown sensitivity: clean ridge passes both H1 contrasts at *k* = 1 (Brier skill 0.040 [0.003, 0.087]). Exploratory only.
+* V-Forecast reproduction (E10): AUC-PR 0.10-0.17 vs the published 0.45. Not reproduced; check the task definition before reporting.
+* Error disparities (clean ridge, *k* = 1, development + locked): PR-AUC / base rate lowest for low-income democracies (2.8 vs 34.5 high-income) and in the Middle East & North Africa (2.1), Sub-Saharan Africa (3.4) and Eastern Europe & Central Asia (4.1); highest in Western Europe & North America (46, 4 events). PCA of pre-declaration trajectories: PC1 (29%) is legislative and judicial constraint.
+
+**Built (2026-12-08, post-lock display code; nothing confirmatory).**
+* `interpret/maps.py`: static two-panel world map (matplotlib, bundled Natural Earth 1:110m geometry recoded to V-Dem codes; small states as dots), interval plot, interactive map (plotly; horizon buttons; hover shows estimate and interval; renders offline).
+* `interpret/talk_figures.py` and notebook `4x_figures/40_talk_figures.ipynb`: H1 verdict, interwar paths, momentum vs clean vs full, winner's curse, ML vs theory, maps.
+* Notebook `3x_robustness/34_risk_map_both.ipynb` (D-39): ridge clean and ridge full at origin 2025 with bootstrap intervals for onset and in-episode countries; contributions for Ecuador, Suriname and the U.S.
+* Figure code checked on the saved locked tables and on a mock risk table (notebook 34 itself must run on Mark's machine).
+
+**Outlier check (notebook 31's clean ridge, *k* = 1).** Ecuador (75%): driven by real 2024-2025 V-Dem codings (legislative oversight `v2lgqstexp` 1.78 -> 0.33, executive respect for the constitution `v2exrescon` 1.06 in 2023 -> -0.16, more killings and violence, polarization up) while the EDI barely moves (0.64 -> 0.61). Suriname (28%, interval 6-68%): one-year changes in regime-support and opposition-oversight items around the 2025 election; likely a false alarm from a normal change of government.
+
+**Next.** Mark: run 34 -> 40, commit. Then the 5-minute deck, the 60-minute talk, the paper.
+
