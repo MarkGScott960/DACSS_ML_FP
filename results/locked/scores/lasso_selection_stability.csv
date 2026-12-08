@@ -1,0 +1,12 @@
+group,1,2,3,5
+association_opposition,1.0,0.8571428571428571,1.0,1.0
+courts,1.0,1.0,1.0,1.0
+elections,1.0,0.5714285714285714,0.5714285714285714,1.0
+elite_alignment,1.0,1.0,1.0,1.0
+legislative_constraints,1.0,1.0,1.0,1.0
+media,1.0,1.0,1.0,1.0
+outcome_trajectory,1.0,1.0,1.0,1.0
+polarization,1.0,1.0,1.0,1.0
+political_violence,1.0,1.0,0.42857142857142855,0.42857142857142855
+regime_subtype,0.7142857142857143,0.0,0.0,0.0
+structural,1.0,1.0,1.0,1.0

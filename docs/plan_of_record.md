@@ -1,7 +1,7 @@
 # FlyPredictor: Forecasting Democratic Backsliding
 ### DACSS 756 Final Project: plan of record, version 2 (revised October 9, 2026)
 
-Mark Scott, UMass Amherst DACSS. This file is the plan of record for the backsliding study. It supersedes version 1 (morning of October 9). The live companion doc ([FlyPredictor Project Plan](https://claude.ai/code/artifact/347c360f-aa81-4e8f-b84d-999293f76c3f)) is behind this file until synced.
+Mark Scott, UMass Amherst DACSS. This file is the plan of record for the backsliding study. It supersedes version 1 (morning of October 9). The live companion doc (FlyPredictor Project Plan) is behind this file until synced.
 
 **How to read this file.**
 - Part A is the plan: what will be built and why.
@@ -512,7 +512,7 @@ This was not decided in the version 2 review. It affects the paper outline only,
 
 **B7. Network-layer repair (G1)** gates the optional reservoir row only. It is a side thread and not on the critical path.
 
-**B8. The live companion doc** ([FlyPredictor Project Plan](https://claude.ai/code/artifact/347c360f-aa81-4e8f-b84d-999293f76c3f)) and the older `Final Project Guide.md` and `Project Plan.md` still describe the blind screen and the fly-first design. Mark them superseded by this file.
+**B8. The live companion doc** (FlyPredictor Project Plan) and the older `Final Project Guide.md` and `Project Plan.md` still describe the blind screen and the fly-first design. Mark them superseded by this file.
 
 ---
 

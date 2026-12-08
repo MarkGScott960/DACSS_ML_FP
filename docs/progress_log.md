@@ -154,7 +154,7 @@ Files: `results/dev/power/mde.csv`, `power_table.csv`, `stand_in_check.csv`. β 
 
 **Built.** `models/linear.py`: `GroupDesign` (training-only preprocessing + regime-group indicators × features for P1/P2) and `PenalizedLogit` (`glum`; one warm-started path per population and l1_ratio). `models/grids.py`: 39-configuration designs (D-26), class-specific alpha ranges and the edge rule (D-27). `eval/tuning.py`: parallel search (joblib), pooled log-loss selection, `results/dev/tuning/` and `results/dev/selected/`. `harness.run_dev` accepts multi-column predictions (one per configuration), recalibrating each. 10 new tests (88 in total). Requirements: `glum`, `joblib`.
 
-**Run (Claude's workspace, 2 cores):** 48 tasks in 19 min; ridge rerun after D-27 in 4 min. Expect well under 10 min on 8 cores.
+**Run (AI coding assistant's workspace, 2 cores):** 48 tasks in 19 min; ridge rerun after D-27 in 4 min. Expect well under 10 min on 8 cores.
 
 **Findings (development folds, pooled; descriptive).**
 * Clean ridge vs persistence, declarations, PR-AUC ÷ base rate: 17.4 / 9.3 / 6.9 / 3.6 vs 3.2 / 2.9 / 2.6 / 2.2 (*k* = 1/2/3/5); AP-ratio-difference intervals above 0 at every horizon; Brier skill 0.02–0.07 with intervals including 0.
@@ -180,7 +180,7 @@ Files: `results/dev/power/mde.csv`, `power_table.csv`, `stand_in_check.csv`. β 
 
 ## 2026-12-06 - Full pipeline code: every model in the package, locked test, post-lock analyses
 
-**Built (code only; nothing outcome-dependent run by Claude).**
+**Built (code only; nothing outcome-dependent run by the AI coding assistant).**
 * `models/trees.py` (random forest, LightGBM, depth-1 LightGBM, XGBoost, CatBoost, EBM), `models/gru.py` (GRU over country histories, 5-seed average), `models/registry.py` (one builder for every class), `models/stacking.py` (E5), spline option in `models/linear.py`, random designs in `models/grids.py` (D-30 to D-33).
 * `data/kitchen_sink.py` (E4 features, D-32).
 * `eval/tuning.tune_task` (any class, any task), `eval/locked.py` (annual and frozen locked refits through the lockbox; save-once, reload on re-run; crash-safe ledger), `eval/leakage.py` (placebo, planted leak, truncation, split arithmetic; D-35).
@@ -189,6 +189,6 @@ Files: `results/dev/power/mde.csv`, `power_table.csv`, `stand_in_check.csv`. β 
 * Memory: the kitchen-sink columns live in a separate lean `DevData` (notebooks 12 and 21), so the ~1,200 extra columns are never pickled to the parallel workers of other classes (an 8 GB test machine ran out of memory before this change).
 * Tests: `test_models_port.py` (Check-in 4 reproduced exactly; GRU reads only the past), `test_locked.py` (locked cutoffs, frozen fit, breakdown lag, ledger/reload, stacking cross-fit, split arithmetic).
 
-**Verified (Claude's workspace, 2 cores).** Full test suite passes. Every notebook executed end to end on a scratch copy with reduced designs (1 configuration per population, *k* = 1 and 2, 2 GRU seeds), including a temporary `prereg-v1` tag so the lockbox opened; scratch results were discarded. These smoke runs check the code path only. They did score placeholder models on locked-window rows in the scratch copy, and Claude saw one set of those placeholder tables; see D-37 (recommended pre-registration section 10 note).
+**Verified (AI coding assistant's workspace, 2 cores).** Full test suite passes. Every notebook executed end to end on a scratch copy with reduced designs (1 configuration per population, *k* = 1 and 2, 2 GRU seeds), including a temporary `prereg-v1` tag so the lockbox opened; scratch results were discarded. These smoke runs check the code path only. They did score placeholder models on locked-window rows in the scratch copy, and the AI coding assistant saw one set of those placeholder tables; see D-37 (recommended pre-registration section 10 note).
 
 **Next (Mark).** 12 -> 13 -> 20 -> `pytest` -> commit + tag `code-freeze-v1` -> 21 -> 22 -> 30-33.

@@ -1,0 +1,4153 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>checkin5_markscott</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="Checkin5_MarkScott_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Checkin5_MarkScott_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Checkin5_MarkScott_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Checkin5_MarkScott_files/libs/quarto-html/popper.min.js"></script>
+<script src="Checkin5_MarkScott_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Checkin5_MarkScott_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Checkin5_MarkScott_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Checkin5_MarkScott_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Checkin5_MarkScott_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Checkin5_MarkScott_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Checkin5_MarkScott_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<p><strong>Divining democratic decline deploying V-Dem: results</strong> | Mark Scott | DACSS 756, Machine Learning | Check-in 5</p>
+<p>Note: I apologize, this notebook depends on my own package. The entire project repo can be found at: <a href="https://github.com/MarkGScott960/DACSS_ML_FP">My github repo</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 90%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>What changed since Check-in 4</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>The entire pipeline</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>All tunned models</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Test-set results for the hypotheses specific models</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Hypothesis verdicts (Spoiler; its not good)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Visualizations: feature importance, forecast decay, calibration, SHAP</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Summary</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Limitations and next steps</td>
+</tr>
+<tr class="odd">
+<td>A</td>
+<td>Appendix: every model on the test set</td>
+</tr>
+</tbody>
+</table>
+<p>All numbers below are read from files saved by the project pipeline (Pipeline takes over a day to run in full). Nothing is refit here (time, time, time)</p>
+<div id="2c90fda5" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json, glob</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> display, Markdown, Image</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> flypredictor <span class="im">import</span> load_config, Paths</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> flypredictor.<span class="bu">eval</span> <span class="im">import</span> tuning <span class="im">as</span> T</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> flypredictor.models <span class="im">import</span> registry <span class="im">as</span> R</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>cfg <span class="op">=</span> load_config()</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>paths <span class="op">=</span> Paths.from_root()</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>DEV <span class="op">=</span> paths.results <span class="op">/</span> <span class="st">"dev"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>LOCK <span class="op">=</span> paths.results <span class="op">/</span> <span class="st">"locked"</span> <span class="op">/</span> <span class="st">"scores"</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>FIG <span class="op">=</span> paths.figures</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>winners <span class="op">=</span> json.loads((DEV <span class="op">/</span> <span class="st">"selected"</span> <span class="op">/</span> <span class="st">"winners.json"</span>).read_text())</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>gate <span class="op">=</span> json.loads((DEV <span class="op">/</span> <span class="st">"leakage_gate.json"</span>).read_text())</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>ledger <span class="op">=</span> json.loads((paths.results <span class="op">/</span> <span class="st">"locked"</span> <span class="op">/</span> <span class="st">"ledger.json"</span>).read_text())</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ci(est, lo, hi, d<span class="op">=</span><span class="dv">2</span>):</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># "estimate [lo, hi]" for tables</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>est<span class="sc">:.</span>{d}f<span class="sc">}</span><span class="ss"> [</span><span class="sc">{</span>lo<span class="sc">:.</span>{d}f<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>hi<span class="sc">:.</span>{d}f<span class="sc">}</span><span class="ss">]"</span> <span class="cf">if</span> pd.notna(est) <span class="cf">else</span> <span class="st">""</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> label(name):</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="co"># return a readable label for a model name</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> fs <span class="kw">in</span> (<span class="st">"_clean"</span>, <span class="st">"_full"</span>):</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> name.endswith(fs):</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>            base <span class="op">=</span> name[: <span class="op">-</span><span class="bu">len</span>(fs)]</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>R<span class="sc">.</span>LABEL<span class="sc">.</span>get(base, base)<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>fs[<span class="dv">1</span>:]<span class="sc">}</span><span class="ss">)"</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> R.LABEL.get(name, name)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"leakage gate passed:"</span>, gate[<span class="st">"passed"</span>], <span class="st">"| locked runs in the ledger:"</span>, <span class="bu">len</span>(ledger))</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"development winners (clean declarations):"</span>, {k: winners[<span class="ss">f"clean__declaration__k</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">"</span>][<span class="st">"model"</span>] <span class="cf">for</span> k <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>)})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>leakage gate passed: True | locked runs in the ledger: 536
+development winners (clean declarations): {1: 'gru', 2: 'gru', 3: 'gru', 5: 'gru'}</code></pre>
+</div>
+</div>
+<section id="what-changed-since-check-in-4" class="level1">
+<h1>1. What changed since Check-in 4</h1>
+<p>In Check-in 4 I tuned ten model classes on two putcomes (clean features, declarations, <span class="math inline">\(k = 1, 2\)</span>) inside a self-contained notebook. Since then:</p>
+<ul>
+<li><strong>The whole search moved into the primary project pipeline documents</strong> and was extended to all models: declarations and breakdowns, clean and full features, <span class="math inline">\(k = 1, 2, 3, 5\)</span>.</li>
+<li><strong>Three contestant models were added:</strong> a GRU over each country’s recent history, a kitchen-sink LightGBM on every V-Dem indicator, and a stacked ensemble of the tuned models.</li>
+<li><strong>The leakage gate passed</strong> (label-permutation placebo, planted leak, feature truncation, split arithmetic), the code was frozen (<code>code-freeze-v1</code>), and the locked test (2005-2024) was scored once.</li>
+</ul>
+</section>
+<section id="the-pipeline" class="level1">
+<h1>2. The pipeline</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 46%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What happens</th>
+<th>Guards against:</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data</td>
+<td>V-Dem v16 and ERT v16, SHA-256 checked</td>
+<td>silent data changes</td>
+</tr>
+<tr class="even">
+<td>Labels</td>
+<td>ERT re-run on data truncated at every year 1900-2025: what a forecaster could have known at <span class="math inline">\(t\)</span> (This is being spun off into its own project)</td>
+<td>hindsight in the outcome</td>
+</tr>
+<tr class="odd">
+<td>Features</td>
+<td>59 clean (no EDI component), 115 full; levels, 1- and 3-year changes; preprocessing fit on training rows only</td>
+<td>circularity, leakage</td>
+</tr>
+<tr class="even">
+<td>Tuning</td>
+<td>39 configurations per model per task, rolling-origin folds over 1970-2004, log loss</td>
+<td>overfitting the test set</td>
+</tr>
+<tr class="odd">
+<td>Leakage gate</td>
+<td>placebo, planted leak, truncation, split checks</td>
+<td>leaks the folds cannot see</td>
+</tr>
+<tr class="even">
+<td>Locked test</td>
+<td>every model refit each year 2005-2024 on labels known at that year, hyperparameters frozen, intercept updating, one final score</td>
+<td>peeking, tuning on the test</td>
+</tr>
+<tr class="odd">
+<td>Inference</td>
+<td>country-clustered bootstrap, 2,000 resamples, paired across models</td>
+<td>overconfident intervals</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Metrics.</strong> Primary: PR-AUC divided by the base rate and Brier skill against persistence. Secondary: ROC-AUC, log loss, precision / recall / F1 at a top-10% alert, and the share of events caught in their leading years.</p>
+</section>
+<section id="all-tunned-models" class="level1">
+<h1>3. All tunned models</h1>
+<p>The table shows the selected configuration of every class on the confirmatory task (clean features, declarations, <span class="math inline">\(k = 1\)</span> and <span class="math inline">\(2\)</span>), ranked by pooled development log loss. Every other task was tuned the same way.</p>
+<div id="18e90cde" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>):</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> m <span class="kw">in</span> [x <span class="cf">for</span> x <span class="kw">in</span> R.TUNED <span class="cf">if</span> x <span class="op">!=</span> <span class="st">"kitchen_sink"</span>]:</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        rec <span class="op">=</span> T.load_selection(paths, m, <span class="st">"clean"</span>, <span class="st">"declaration"</span>, k)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        s <span class="op">=</span> rec[<span class="st">"selected"</span>]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        hp <span class="op">=</span> (<span class="ss">f"alpha = </span><span class="sc">{</span>s[<span class="st">'alpha'</span>]<span class="sc">:.2g}</span><span class="ss">"</span> <span class="op">+</span> (<span class="ss">f", l1 = </span><span class="sc">{</span>s[<span class="st">'l1_ratio'</span>]<span class="sc">:.2f}</span><span class="ss">"</span> <span class="cf">if</span> m <span class="op">==</span> <span class="st">"enet"</span> <span class="cf">else</span> <span class="st">""</span>)) <span class="cf">if</span> <span class="st">"alpha"</span> <span class="kw">in</span> s <span class="cf">else</span> <span class="op">\</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>             <span class="st">", "</span>.join(<span class="ss">f"</span><span class="sc">{</span>a<span class="sc">}</span><span class="ss"> = </span><span class="sc">{</span>(<span class="ss">f'</span><span class="sc">{</span>v<span class="sc">:.3g}</span><span class="ss">'</span> <span class="cf">if</span> <span class="bu">isinstance</span>(v, <span class="bu">float</span>) <span class="cf">else</span> v)<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> a, v <span class="kw">in</span> <span class="bu">list</span>(json.loads(s[<span class="st">"params"</span>]).items())[:<span class="dv">4</span>])</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"k"</span>: k, <span class="st">"model"</span>: R.LABEL[m], <span class="st">"population"</span>: s[<span class="st">"population"</span>], <span class="st">"dev log loss"</span>: s[<span class="st">"log_loss"</span>],</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"dev PR-AUC / base"</span>: s[<span class="st">"ap_ratio"</span>], <span class="st">"key hyperparameters"</span>: hp})</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>tuned <span class="op">=</span> pd.DataFrame(rows).sort_values([<span class="st">"k"</span>, <span class="st">"dev log loss"</span>])</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>tuned[<span class="st">"dev rank"</span>] <span class="op">=</span> tuned.groupby(<span class="st">"k"</span>).cumcount() <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pd.option_context(<span class="st">"display.max_colwidth"</span>, <span class="dv">90</span>):</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    display(tuned.<span class="bu">round</span>(<span class="dv">4</span>).set_index([<span class="st">"k"</span>, <span class="st">"dev rank"</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th">population</th>
+<th data-quarto-table-cell-role="th">dev log loss</th>
+<th data-quarto-table-cell-role="th">dev PR-AUC / base</th>
+<th data-quarto-table-cell-role="th">key hyperparameters</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">k</th>
+<th data-quarto-table-cell-role="th">dev rank</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="11" data-quarto-table-cell-role="th" data-valign="top">1</th>
+<th data-quarto-table-cell-role="th">1</th>
+<td>GRU</td>
+<td>P2</td>
+<td>0.0388</td>
+<td>17.9574</td>
+<td>hidden = 16, layers = 1, dropout = 0, lr = 0.00176</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>EBM</td>
+<td>P2</td>
+<td>0.0403</td>
+<td>22.5340</td>
+<td>interactions = 0, max_bins = 64, learning_rate = 0.00807, max_rounds = 5000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">3</th>
+<td>LightGBM</td>
+<td>P2</td>
+<td>0.0405</td>
+<td>22.1210</td>
+<td>n_estimators = 400, learning_rate = 0.0433, num_leaves = 8, max_depth = 2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Elastic net</td>
+<td>P2</td>
+<td>0.0411</td>
+<td>14.9439</td>
+<td>alpha = 0.001, l1 = 0.58</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>LightGBM (depth 1)</td>
+<td>P2</td>
+<td>0.0414</td>
+<td>20.6158</td>
+<td>n_estimators = 700, learning_rate = 0.0617, num_leaves = 2, max_depth = 1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">6</th>
+<td>Lasso</td>
+<td>P2</td>
+<td>0.0416</td>
+<td>15.1752</td>
+<td>alpha = 0.00056</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">7</th>
+<td>Ridge</td>
+<td>P2</td>
+<td>0.0417</td>
+<td>17.3700</td>
+<td>alpha = 0.0056</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">8</th>
+<td>XGBoost</td>
+<td>P2</td>
+<td>0.0418</td>
+<td>15.2835</td>
+<td>n_estimators = 700, learning_rate = 0.00641, max_depth = 6, min_child_weight = 6.61</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">9</th>
+<td>CatBoost</td>
+<td>P2</td>
+<td>0.0419</td>
+<td>19.5857</td>
+<td>iterations = 1000, learning_rate = 0.0187, depth = 3, l2_leaf_reg = 1.37</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">10</th>
+<td>Spline ridge</td>
+<td>P2</td>
+<td>0.0420</td>
+<td>18.2975</td>
+<td>alpha = 0.032</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">11</th>
+<td>Random forest</td>
+<td>P3</td>
+<td>0.0425</td>
+<td>5.7989</td>
+<td>min_samples_leaf = 10, max_features = 0.2, max_depth = None, max_samples = None</td>
+</tr>
+<tr class="even">
+<th rowspan="11" data-quarto-table-cell-role="th" data-valign="top">2</th>
+<th data-quarto-table-cell-role="th">1</th>
+<td>GRU</td>
+<td>P2</td>
+<td>0.0712</td>
+<td>13.4639</td>
+<td>hidden = 16, layers = 1, dropout = 0, lr = 0.00176</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>LightGBM</td>
+<td>P2</td>
+<td>0.0756</td>
+<td>10.5188</td>
+<td>n_estimators = 400, learning_rate = 0.0386, num_leaves = 31, max_depth = 2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>LightGBM (depth 1)</td>
+<td>P2</td>
+<td>0.0763</td>
+<td>9.4373</td>
+<td>n_estimators = 1000, learning_rate = 0.0687, num_leaves = 2, max_depth = 1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>EBM</td>
+<td>P2</td>
+<td>0.0764</td>
+<td>11.3154</td>
+<td>interactions = 3, max_bins = 64, learning_rate = 0.0285, max_rounds = 2500</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Spline ridge</td>
+<td>P2</td>
+<td>0.0765</td>
+<td>10.0755</td>
+<td>alpha = 0.032</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>XGBoost</td>
+<td>P2</td>
+<td>0.0767</td>
+<td>10.5716</td>
+<td>n_estimators = 400, learning_rate = 0.0172, max_depth = 4, min_child_weight = 5.64</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>CatBoost</td>
+<td>P2</td>
+<td>0.0777</td>
+<td>10.0906</td>
+<td>iterations = 1000, learning_rate = 0.049, depth = 2, l2_leaf_reg = 38.1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Random forest</td>
+<td>P3</td>
+<td>0.0790</td>
+<td>5.7097</td>
+<td>min_samples_leaf = 10, max_features = 0.2, max_depth = None, max_samples = None</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>Elastic net</td>
+<td>P2</td>
+<td>0.0801</td>
+<td>9.4804</td>
+<td>alpha = 0.0032, l1 = 0.27</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>Ridge</td>
+<td>P2</td>
+<td>0.0808</td>
+<td>9.3253</td>
+<td>alpha = 0.01</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>Lasso</td>
+<td>P2</td>
+<td>0.0809</td>
+<td>8.9840</td>
+<td>alpha = 0.001</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="test-set-results-for-the-hypotheses-specific-models" class="level1">
+<h1>4. Test-set results for the hypotheses specific models</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Persistence</td>
+<td><strong>H1 reference</strong>: the “nothing changes” forecast</td>
+</tr>
+<tr class="even">
+<td>EDI momentum</td>
+<td>Very skeptical baseline: does the slide predict the slide? (Inertia)</td>
+</tr>
+<tr class="odd">
+<td>Ridge (clean)</td>
+<td><strong>H1 confirmatory model</strong></td>
+</tr>
+<tr class="even">
+<td>Development winner (clean)</td>
+<td><strong>H6</strong>: the best development model, used for the forecasts</td>
+</tr>
+<tr class="odd">
+<td>LightGBM, GRU (clean)</td>
+<td>H4: gradient boosting and the neural model</td>
+</tr>
+<tr class="even">
+<td>Ridge (full)</td>
+<td>H3: what the outcome’s own trajectory adds</td>
+</tr>
+<tr class="odd">
+<td>Stacked ensemble (clean)</td>
+<td>E5: does combining models help?</td>
+</tr>
+</tbody>
+</table>
+<div id="22fa4a2a" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>lineup <span class="op">=</span> pd.read_csv(LOCK <span class="op">/</span> <span class="st">"lineup.csv"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main_table(event, k):</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    win <span class="op">=</span> winners[<span class="ss">f"clean__</span><span class="sc">{</span>event<span class="sc">}</span><span class="ss">__k</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">"</span>][<span class="st">"model"</span>]</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    keep <span class="op">=</span> [<span class="st">"persistence"</span>, <span class="st">"edi_momentum"</span>, <span class="st">"ridge_clean"</span>, <span class="ss">f"</span><span class="sc">{</span>win<span class="sc">}</span><span class="ss">_clean"</span>, <span class="st">"lgbm_clean"</span>, <span class="st">"gru_clean"</span>, <span class="st">"ridge_full"</span>, <span class="st">"stack_clean"</span>]</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> lineup[(lineup.event <span class="op">==</span> event) <span class="op">&amp;</span> (lineup.k <span class="op">==</span> k) <span class="op">&amp;</span> lineup.model.isin(keep)].copy()</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    d[<span class="st">"order"</span>] <span class="op">=</span> d.model.<span class="bu">map</span>({m: i <span class="cf">for</span> i, m <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">dict</span>.fromkeys(keep))})</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> d.sort_values(<span class="st">"order"</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    out <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"model"</span>: [label(m) <span class="op">+</span> (<span class="st">" [winner]"</span> <span class="cf">if</span> m <span class="op">==</span> <span class="ss">f"</span><span class="sc">{</span>win<span class="sc">}</span><span class="ss">_clean"</span> <span class="cf">else</span> <span class="st">""</span>) <span class="cf">for</span> m <span class="kw">in</span> d.model],</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">"PR-AUC / base [95% CI]"</span>: [ci(a, b, c) <span class="cf">for</span> a, b, c <span class="kw">in</span> <span class="bu">zip</span>(d.ap_ratio, d.ap_ratio_lo, d.ap_ratio_hi)],</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Brier skill [95% CI]"</span>: [ci(a, b, c, <span class="dv">3</span>) <span class="cf">for</span> a, b, c <span class="kw">in</span> <span class="bu">zip</span>(d.brier_skill, d.brier_skill_lo, d.brier_skill_hi)],</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ROC-AUC"</span>: d.roc_auc.<span class="bu">round</span>(<span class="dv">3</span>).values, <span class="st">"log loss"</span>: d.log_loss.<span class="bu">round</span>(<span class="dv">4</span>).values,</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"precision@10%"</span>: d.alert_precision.<span class="bu">round</span>(<span class="dv">3</span>).values, <span class="st">"recall@10%"</span>: d.alert_recall.<span class="bu">round</span>(<span class="dv">3</span>).values,</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"F1@10%"</span>: d.alert_f1.<span class="bu">round</span>(<span class="dv">3</span>).values, <span class="st">"events caught"</span>: [<span class="ss">f"</span><span class="sc">{</span>c<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> c, e <span class="kw">in</span> <span class="bu">zip</span>(d.event_caught, d.event_events)],</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    n, pos <span class="op">=</span> <span class="bu">int</span>(d.rows.iloc[<span class="dv">0</span>]), <span class="bu">int</span>(d.positives.iloc[<span class="dv">0</span>])</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    display(Markdown(<span class="ss">f"**</span><span class="sc">{</span>event<span class="sc">.</span>capitalize()<span class="sc">}</span><span class="ss">s, k = </span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">** (</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss"> democracy-years, </span><span class="sc">{</span>pos<span class="sc">}</span><span class="ss"> positive, base rate </span><span class="sc">{</span>pos <span class="op">/</span> n<span class="sc">:.1%}</span><span class="ss">)"</span>))</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    display(out.set_index(<span class="st">"model"</span>))</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>):</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    main_table(<span class="st">"declaration"</span>, k)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown">
+<p><strong>Declarations, k = 1</strong> (1707 democracy-years, 53 positive, base rate 3.1%)</p>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">PR-AUC / base</th>
+<th data-quarto-table-cell-role="th">Brier skill [95% CI]</th>
+<th data-quarto-table-cell-role="th">ROC-AUC</th>
+<th data-quarto-table-cell-role="th">log loss</th>
+<th data-quarto-table-cell-role="th">precision@10%</th>
+<th data-quarto-table-cell-role="th">recall@10%</th>
+<th data-quarto-table-cell-role="th">F1@10%</th>
+<th data-quarto-table-cell-role="th">events caught</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Persistence</th>
+<td>2.76 [2.08, 4.20]</td>
+<td></td>
+<td>0.768</td>
+<td>0.1299</td>
+<td>0.114</td>
+<td>0.396</td>
+<td>0.177</td>
+<td>21/53</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EDI momentum</th>
+<td>7.87 [5.08, 12.83]</td>
+<td>0.079 [0.024, 0.134]</td>
+<td>0.867</td>
+<td>0.1097</td>
+<td>0.158</td>
+<td>0.509</td>
+<td>0.241</td>
+<td>27/53</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ridge (clean)</th>
+<td>5.12 [2.88, 8.94]</td>
+<td>0.018 [-0.037, 0.082]</td>
+<td>0.801</td>
+<td>0.1240</td>
+<td>0.123</td>
+<td>0.396</td>
+<td>0.187</td>
+<td>21/53</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">GRU (clean) [winner]</th>
+<td>3.23 [2.36, 5.52]</td>
+<td>-0.102 [-0.244, 0.005]</td>
+<td>0.783</td>
+<td>0.1401</td>
+<td>0.111</td>
+<td>0.358</td>
+<td>0.170</td>
+<td>19/53</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (clean)</th>
+<td>4.90 [3.14, 9.25]</td>
+<td>0.017 [-0.048, 0.089]</td>
+<td>0.805</td>
+<td>0.1233</td>
+<td>0.123</td>
+<td>0.396</td>
+<td>0.187</td>
+<td>21/53</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Ridge (full)</th>
+<td>13.13 [9.49, 18.85]</td>
+<td>0.157 [0.102, 0.213]</td>
+<td>0.905</td>
+<td>0.0962</td>
+<td>0.211</td>
+<td>0.679</td>
+<td>0.321</td>
+<td>36/53</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Stacked ensemble (clean)</th>
+<td>4.18 [2.86, 7.35]</td>
+<td>-0.035 [-0.144, 0.061]</td>
+<td>0.809</td>
+<td>0.1276</td>
+<td>0.129</td>
+<td>0.415</td>
+<td>0.196</td>
+<td>22/53</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display cell-output-markdown">
+<p><strong>Declarations, k = 2</strong> (1634 democracy-years, 100 positive, base rate 6.1%)</p>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">PR-AUC / base</th>
+<th data-quarto-table-cell-role="th">Brier skill [95% CI]</th>
+<th data-quarto-table-cell-role="th">ROC-AUC</th>
+<th data-quarto-table-cell-role="th">log loss</th>
+<th data-quarto-table-cell-role="th">precision@10%</th>
+<th data-quarto-table-cell-role="th">recall@10%</th>
+<th data-quarto-table-cell-role="th">F1@10%</th>
+<th data-quarto-table-cell-role="th">events caught</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Persistence</th>
+<td>2.41 [1.84, 3.42]</td>
+<td></td>
+<td>0.754</td>
+<td>0.2176</td>
+<td>0.188</td>
+<td>0.31</td>
+<td>0.234</td>
+<td>20/53</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EDI momentum</th>
+<td>3.16 [2.30, 4.82]</td>
+<td>0.016 [-0.017, 0.047]</td>
+<td>0.777</td>
+<td>0.2143</td>
+<td>0.232</td>
+<td>0.38</td>
+<td>0.288</td>
+<td>28/53</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ridge (clean)</th>
+<td>3.74 [2.59, 5.76]</td>
+<td>0.033 [-0.016, 0.086]</td>
+<td>0.779</td>
+<td>0.2067</td>
+<td>0.213</td>
+<td>0.35</td>
+<td>0.265</td>
+<td>23/53</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">GRU (clean) [winner]</th>
+<td>2.71 [2.05, 4.07]</td>
+<td>-0.098 [-0.250, 0.014]</td>
+<td>0.766</td>
+<td>0.2484</td>
+<td>0.207</td>
+<td>0.34</td>
+<td>0.258</td>
+<td>22/53</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (clean)</th>
+<td>3.77 [2.70, 5.68]</td>
+<td>0.042 [-0.022, 0.101]</td>
+<td>0.793</td>
+<td>0.2025</td>
+<td>0.226</td>
+<td>0.37</td>
+<td>0.280</td>
+<td>26/53</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Ridge (full)</th>
+<td>6.30 [4.70, 8.87]</td>
+<td>0.128 [0.085, 0.176]</td>
+<td>0.854</td>
+<td>0.1786</td>
+<td>0.305</td>
+<td>0.50</td>
+<td>0.379</td>
+<td>34/53</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Stacked ensemble (clean)</th>
+<td>3.09 [2.29, 4.64]</td>
+<td>-0.052 [-0.191, 0.055]</td>
+<td>0.790</td>
+<td>0.2186</td>
+<td>0.226</td>
+<td>0.37</td>
+<td>0.280</td>
+<td>26/53</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="hypothesis-verdicts" class="level1">
+<h1>5. Hypothesis verdicts</h1>
+<p>Only <strong>H1</strong> is confirmatory and the primary focus. Everything else is reported as an estimate. To see the H3 &amp; H4 estimates see the appendix. We can see clearly that H1 fails to reject the null hypothesis.</p>
+<div id="f370c300" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> pd.read_csv(LOCK <span class="op">/</span> <span class="st">"h1.csv"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>h1b <span class="op">=</span> pd.read_csv(LOCK <span class="op">/</span> <span class="st">"h1b.csv"</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>h5 <span class="op">=</span> pd.read_csv(LOCK <span class="op">/</span> <span class="st">"h5.csv"</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>h6 <span class="op">=</span> pd.read_csv(LOCK <span class="op">/</span> <span class="st">"h6.csv"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>h3 <span class="op">=</span> pd.read_csv(LOCK <span class="op">/</span> <span class="st">"h3.csv"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>dg <span class="op">=</span> pd.read_csv(LOCK <span class="op">/</span> <span class="st">"drop_group.csv"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> h1.itertuples():</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"hypothesis"</span>: <span class="st">"H1 (confirmatory)"</span>, <span class="st">"k"</span>: r.k, <span class="st">"estimate"</span>: <span class="ss">f"Brier skill </span><span class="sc">{</span>ci(r.brier_skill_estimate, r.brier_skill_lo, r.brier_skill_hi, <span class="dv">3</span>)<span class="sc">}</span><span class="ss">; "</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>                 <span class="ss">f"PR-AUC/base gain </span><span class="sc">{</span>ci(r.ap_ratio_diff_estimate, r.ap_ratio_diff_lo, r.ap_ratio_diff_hi, <span class="dv">3</span>)<span class="sc">}</span><span class="ss">"</span>,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"verdict"</span>: <span class="st">"passes at this k"</span> <span class="cf">if</span> r.passes_at_k <span class="cf">else</span> <span class="st">"fails at this k"</span>})</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>rows.append({<span class="st">"hypothesis"</span>: <span class="st">"H1 overall"</span>, <span class="st">"k"</span>: <span class="st">"1 and 2"</span>, <span class="st">"estimate"</span>: <span class="st">""</span>, <span class="st">"verdict"</span>: <span class="st">"PASS"</span> <span class="cf">if</span> h1.passes_at_k.<span class="bu">all</span>() <span class="cf">else</span> <span class="st">"DOES NOT PASS"</span>})</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, t <span class="kw">in</span> [(<span class="st">"H1b gradual only"</span>, h1b), (<span class="st">"H5 breakdowns"</span>, h5)]:</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> r <span class="kw">in</span> t.itertuples():</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"hypothesis"</span>: name, <span class="st">"k"</span>: r.k, <span class="st">"estimate"</span>: <span class="ss">f"Brier skill </span><span class="sc">{</span>ci(r.brier_skill_estimate, r.brier_skill_lo, r.brier_skill_hi, <span class="dv">3</span>)<span class="sc">}</span><span class="ss">; "</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>                     <span class="ss">f"PR-AUC/base </span><span class="sc">{</span>ci(r.ap_ratio_estimate, r.ap_ratio_lo, r.ap_ratio_hi)<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>r<span class="sc">.</span>events<span class="sc">}</span><span class="ss"> events)"</span>, <span class="st">"verdict"</span>: <span class="st">"estimate"</span>})</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> h6[h6.event <span class="op">==</span> <span class="st">"declaration"</span>].itertuples():</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> r.winner <span class="op">==</span> <span class="st">"ridge"</span>:</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"hypothesis"</span>: <span class="ss">f"H6 </span><span class="sc">{</span>R<span class="sc">.</span>LABEL[r.winner]<span class="sc">}</span><span class="ss"> minus ridge"</span>, <span class="st">"k"</span>: r.k,</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"estimate"</span>: <span class="ss">f"log-loss gain </span><span class="sc">{</span>ci(r.d_log_loss, r.dll_lo, r.dll_hi, <span class="dv">4</span>)<span class="sc">}</span><span class="ss">; PR-AUC/base gain </span><span class="sc">{</span>ci(r.d_ap_ratio, r.dap_lo, r.dap_hi)<span class="sc">}</span><span class="ss">"</span>, <span class="st">"verdict"</span>: <span class="st">"estimate"</span>})</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pd.option_context(<span class="st">"display.max_colwidth"</span>, <span class="dv">120</span>):</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    display(pd.DataFrame(rows).set_index([<span class="st">"hypothesis"</span>, <span class="st">"k"</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">estimate</th>
+<th data-quarto-table-cell-role="th">verdict</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">hypothesis</th>
+<th data-quarto-table-cell-role="th">k</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="2" data-quarto-table-cell-role="th" data-valign="top">H1 (confirmatory)</th>
+<th data-quarto-table-cell-role="th">1</th>
+<td>Brier skill 0.018 [-0.037, 0.082]; PR-AUC/base gain 2.357 [0.003, 5.600]</td>
+<td>fails at this k</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Brier skill 0.033 [-0.016, 0.086]; PR-AUC/base gain 1.332 [-0.026, 3.151]</td>
+<td>fails at this k</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">H1 overall</th>
+<th data-quarto-table-cell-role="th">1 and 2</th>
+<td></td>
+<td>DOES NOT PASS</td>
+</tr>
+<tr class="even">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">H1b gradual only</th>
+<th data-quarto-table-cell-role="th">1</th>
+<td>Brier skill -0.002 [-0.065, 0.065]; PR-AUC/base 5.65 [2.87, 10.63] (40 events)</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Brier skill 0.021 [-0.037, 0.086]; PR-AUC/base 4.01 [2.48, 6.99] (75 events)</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Brier skill 0.026 [-0.045, 0.106]; PR-AUC/base 3.17 [2.13, 5.33] (108 events)</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Brier skill 0.007 [-0.050, 0.066]; PR-AUC/base 2.34 [1.65, 3.39] (158 events)</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">H5 breakdowns</th>
+<th data-quarto-table-cell-role="th">1</th>
+<td>Brier skill 0.054 [-0.001, 0.135]; PR-AUC/base 16.83 [4.04, 51.35] (13 events)</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Brier skill 0.038 [-0.019, 0.117]; PR-AUC/base 5.15 [2.57, 12.11] (26 events)</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Brier skill 0.041 [-0.031, 0.130]; PR-AUC/base 3.62 [2.35, 7.82] (38 events)</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Brier skill 0.046 [-0.023, 0.125]; PR-AUC/base 2.93 [1.94, 5.32] (56 events)</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">H6 GRU minus ridge</th>
+<th data-quarto-table-cell-role="th">1</th>
+<td>log-loss gain -0.0161 [-0.0283, -0.0048]; PR-AUC/base gain -1.89 [-4.53, 0.19]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>log-loss gain -0.0417 [-0.0680, -0.0184]; PR-AUC/base gain -1.03 [-2.22, -0.09]</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>log-loss gain -0.0741 [-0.1195, -0.0342]; PR-AUC/base gain -0.55 [-1.32, 0.02]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>log-loss gain -0.0996 [-0.1710, -0.0388]; PR-AUC/base gain 0.06 [-0.42, 0.49]</td>
+<td>estimate</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="my-favorite-part-of-any-project-visualizations" class="level1">
+<h1>6. My favorite part of any project: Visualizations</h1>
+<section id="feature-importance" class="level2">
+<h2 class="anchored" data-anchor-id="feature-importance">6.1 Feature importance</h2>
+<p>Here, each group of features is removed from the full model, the model is refit every year with frozen hyperparameters, and the change in test-set log loss is measured. I believe that this is stronger than a plain importance ranking: it is out-of-sample, and correlated groups cannot hide behind each other the way they do in permutation importance.</p>
+<div id="5e5caf3c" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="bu">str</span>(FIG <span class="op">/</span> <span class="st">"locked_drop_group.png"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Checkin5_MarkScott_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="how-far-ahead-can-it-see-forecast-decay" class="level2">
+<h2 class="anchored" data-anchor-id="how-far-ahead-can-it-see-forecast-decay">6.2 How far ahead can it see? (forecast decay)</h2>
+<p>Test-set PR-AUC / base rate at horizons <span class="math inline">\(k = 1, 2, 3, 5\)</span>, with 95% intervals. The dashed line at 1 is chance.</p>
+<div id="8d60f285" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="bu">str</span>(FIG <span class="op">/</span> <span class="st">"locked_decay.png"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Checkin5_MarkScott_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="are-the-probabilities-honest-calibration" class="level2">
+<h2 class="anchored" data-anchor-id="are-the-probabilities-honest-calibration">6.3 Are the probabilities honest? (calibration)</h2>
+<p>And here we see mean predicted risk against the observed rate, by decile of predicted risk, on the test set: as forecast (intercept-updated) and after recalibration fit on the development rows only.</p>
+<div id="3a0e8783" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>display(Image(filename<span class="op">=</span><span class="bu">str</span>(FIG <span class="op">/</span> <span class="st">"locked_reliability.png"</span>)))</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>display(pd.read_csv(LOCK <span class="op">/</span> <span class="st">"calibration.csv"</span>).<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Checkin5_MarkScott_files/figure-html/cell-8-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">k</th>
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th">kind</th>
+<th data-quarto-table-cell-role="th">mean_pred</th>
+<th data-quarto-table-cell-role="th">mean_obs</th>
+<th data-quarto-table-cell-role="th">brier</th>
+<th data-quarto-table-cell-role="th">log_loss</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1</td>
+<td>ridge</td>
+<td>intercept-updated</td>
+<td>0.0207</td>
+<td>0.0310</td>
+<td>0.0288</td>
+<td>0.1240</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>1</td>
+<td>ridge</td>
+<td>Platt</td>
+<td>0.0248</td>
+<td>0.0310</td>
+<td>0.0293</td>
+<td>0.1240</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>1</td>
+<td>gru</td>
+<td>intercept-updated</td>
+<td>0.0277</td>
+<td>0.0310</td>
+<td>0.0323</td>
+<td>0.1401</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>1</td>
+<td>gru</td>
+<td>Platt</td>
+<td>0.0237</td>
+<td>0.0310</td>
+<td>0.0315</td>
+<td>0.1393</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>2</td>
+<td>ridge</td>
+<td>intercept-updated</td>
+<td>0.0371</td>
+<td>0.0612</td>
+<td>0.0536</td>
+<td>0.2067</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>2</td>
+<td>ridge</td>
+<td>Platt</td>
+<td>0.0466</td>
+<td>0.0612</td>
+<td>0.0531</td>
+<td>0.2021</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>2</td>
+<td>gru</td>
+<td>intercept-updated</td>
+<td>0.0487</td>
+<td>0.0612</td>
+<td>0.0609</td>
+<td>0.2484</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>2</td>
+<td>gru</td>
+<td>Platt</td>
+<td>0.0445</td>
+<td>0.0612</td>
+<td>0.0584</td>
+<td>0.2346</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="which-warning-signs-fired" class="level2">
+<h2 class="anchored" data-anchor-id="which-warning-signs-fired">6.4 Which warning signs fired?</h2>
+<p>And finally, lets look at what warning signs contributed or didnt to our prediction on real countries. Shown for ridge, the H1 model; the development winner (GRU) has no exact attribution. This is simply for exploration</p>
+<div id="18f0b8b1" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> <span class="bu">sorted</span>(glob.glob(<span class="bu">str</span>(FIG <span class="op">/</span> <span class="st">"shap_*_k1.png"</span>))):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    display(Markdown(<span class="ss">f"`</span><span class="sc">{</span>Path(f)<span class="sc">.</span>name<span class="sc">}</span><span class="ss">`"</span>))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    display(Image(filename<span class="op">=</span>f))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown">
+<p><code>shap_ridge_k1.png</code></p>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Checkin5_MarkScott_files/figure-html/cell-9-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="summary" class="level1">
+<h1>7. Summary</h1>
+<p>My one confirmatory hypothesis did not pass: clean ridge ranked onsets of democratic backsliding well above chance and above inertia, but its Brier skill over persistence had intervals that include zero at both horizons (0.018 [-0.037, 0.082] and 0.033 [-0.016, 0.086]), and at two years its ranking gain did too (1.33 [-0.03, 3.15]). This will be my main report in my presentation and final paper. Nearly all other work (re-creating EDI in Python, modeling and predicting) will be moving into other projects.</p>
+<p>The biggest surprise to me was that the best development models did not hold up: the GRU, which won every clean declaration task in development, was clearly worse than ridge on the test set (log loss higher by 0.016 [0.005, 0.028] at one year and 0.042 [0.018, 0.068] at two), and the random forest, which won every clean breakdown task, was also worse at one year (0.007 [0.001, 0.012]). This is consistent with the distribution shift previously discussed from mostly abrupt pre-2005 coups to mostly gradual post-2005 executive aggrandizement, which the simpler models survived better; XGBoost was the only clean model with a Brier-skill interval above zero at one year (0.044 [0.001, 0.087]). Models trained mostly on coups still ranked gradual declarations well (H1b: 5.7 [2.9, 10.6] times the base rate at one year). What stands out most is how much of the forecastable signal is the slide itself: the skeptic’s EDI-momentum baseline beat clean ridge at one year (7.9 vs 5.1 times the base rate), and full ridge, which sees the democracy index, reached 13.1 times the base rate with Brier skill 0.157 [0.102, 0.213]; the mechanical share of that gain fell from 0.89 at one year to 0.76 at five (H3), but the difference is far from resolved (0.13 [-1.45, 0.93]). Paxton’s leading signs added test-set information at longer horizons with a consistent sign across ridge, LightGBM and the GRU at k = 3 and 5 (H2a, H4; intervals above zero for lasso and elastic net, but not for ridge: 0.008 [-0.001, 0.017] at k = 3), though not at k = 1, where removing them improved the GRU. Breakdown forecasts (H5) show high ratios with wide intervals (16.8 [4.0, 51.4] times the base rate at one year) because the test window holds only 13 breakdowns.</p>
+<p><strong>The long short</strong>: Turns out inertia is a hard predictor to bear, if a state become more or less democratic the year before, its a pretty solid bet that the continued sans all other data.</p>
+</section>
+<section id="limitations-and-next-steps-most-likely-beyond-this-semester" class="level1">
+<h1>8. Limitations and next steps (Most likely beyond this semester)</h1>
+<ul>
+<li><strong>Distribution shift is built into the test:</strong> most development events are abrupt (coups), most test events are gradual (executive aggrandizement). I want to isolate this effect.</li>
+<li><strong>“Real time” covers ERT’s episode dating, not revisions to V-Dem’s own scores:</strong> every re-run reads V-Dem v16.</li>
+<li><strong>Not run:</strong> the vintage test, the Boese et al.&nbsp;stage-2 model, the survival forests and the Fly brain Connectome reservoir due to the simple laws of time, and not having enough of it.</li>
+<li>What will likely come immediatley next: the out-of-era (interwar) hindecast, the present day risk map with intervals, error disparities by region and era, and the robustness suite, then the final paper and talk.</li>
+<li><strong>The development winner did not hold up:</strong> the GRU won every clean declaration task in development but was worse than ridge on the test set at every horizon (H6). Two explanations fit and I cannot yet separate them: a winner’s curse (its configuration was chosen on one seed, which beat its other four seeds in development, so part of its lead is noise), and distribution shift. I have recently come into a large amount of compute for cheap, and will be running several more advanced models to delineate this.</li>
+</ul>
+<p>When implemented, they will be showcased on <a href="https://markgscott960.github.io/Website/projects.html">My personal repository</a> and <a href="https://two-tail-technologies.github.io/Website/">My joint repository</a></p>
+</section>
+<section id="appendix-a." class="level1">
+<h1>Appendix A.</h1>
+<p>H3 and H4 estimation hypothesis:</p>
+<div id="f6f95757" class="cell" data-execution_count="31">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>h2b <span class="op">=</span> pd.read_csv(LOCK <span class="op">/</span> <span class="st">"h2b.csv"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> h3.itertuples():</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"hypothesis"</span>: <span class="st">"H3 mechanical share"</span>, <span class="st">"k"</span>: r.k,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"estimate"</span>: <span class="ss">f"share </span><span class="sc">{</span>ci(r.share, r.lo, r.hi)<span class="sc">}</span><span class="ss">"</span>, <span class="st">"verdict"</span>: <span class="st">"estimate"</span>})</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> dg[dg[<span class="st">"drop"</span>] <span class="op">==</span> <span class="st">"leading"</span>].sort_values([<span class="st">"model"</span>, <span class="st">"k"</span>]).itertuples():</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"hypothesis"</span>: <span class="ss">f"H2a / H4 leading groups, </span><span class="sc">{</span>R<span class="sc">.</span>LABEL[r.model]<span class="sc">}</span><span class="ss">"</span>, <span class="st">"k"</span>: r.k,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"estimate"</span>: <span class="ss">f"delta log loss when dropped </span><span class="sc">{</span>ci(r.d_log_loss, r.lo, r.hi, <span class="dv">4</span>)<span class="sc">}</span><span class="ss">"</span>, <span class="st">"verdict"</span>: <span class="st">"estimate"</span>})</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> h2b.itertuples():</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"hypothesis"</span>: <span class="ss">f"H2b lagging share, </span><span class="sc">{</span>R<span class="sc">.</span>LABEL[r.model]<span class="sc">}</span><span class="ss">"</span>, <span class="st">"k"</span>: <span class="st">"1 minus 5"</span>,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"estimate"</span>: <span class="ss">f"</span><span class="sc">{</span>r<span class="sc">.</span>share_k1<span class="sc">:.2f}</span><span class="ss"> vs </span><span class="sc">{</span>r<span class="sc">.</span>share_k5<span class="sc">:.2f}</span><span class="ss">; difference </span><span class="sc">{</span>ci(r.diff_k1_minus_k5, r.lo, r.hi)<span class="sc">}</span><span class="ss">"</span>,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"verdict"</span>: <span class="st">"estimate"</span>})</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pd.option_context(<span class="st">"display.max_colwidth"</span>, <span class="dv">120</span>):</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    display(pd.DataFrame(rows).set_index([<span class="st">"hypothesis"</span>, <span class="st">"k"</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">estimate</th>
+<th data-quarto-table-cell-role="th">verdict</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">hypothesis</th>
+<th data-quarto-table-cell-role="th">k</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">H3 mechanical share</th>
+<th data-quarto-table-cell-role="th">1</th>
+<td>share 0.88 [0.57, 1.32]</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>share 0.74 [0.41, 1.17]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">3</th>
+<td>share 0.57 [0.07, 1.30]</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>share 0.76 [-0.03, 2.37]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1 minus 5</th>
+<td>share 0.13 [-1.45, 0.93]</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">H2a / H4 leading groups, Elastic net</th>
+<th data-quarto-table-cell-role="th">1</th>
+<td>delta log loss when dropped 0.0004 [-0.0055, 0.0062]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>delta log loss when dropped 0.0102 [0.0025, 0.0183]</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>delta log loss when dropped 0.0118 [0.0025, 0.0217]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>delta log loss when dropped 0.0156 [0.0005, 0.0308]</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">H2a / H4 leading groups, GRU</th>
+<th data-quarto-table-cell-role="th">1</th>
+<td>delta log loss when dropped -0.0155 [-0.0297, -0.0021]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>delta log loss when dropped -0.0194 [-0.0471, 0.0067]</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>delta log loss when dropped 0.0172 [-0.0097, 0.0447]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>delta log loss when dropped 0.0046 [-0.0141, 0.0229]</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">H2a / H4 leading groups, Lasso</th>
+<th data-quarto-table-cell-role="th">1</th>
+<td>delta log loss when dropped 0.0006 [-0.0045, 0.0059]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>delta log loss when dropped 0.0107 [0.0032, 0.0186]</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>delta log loss when dropped 0.0120 [0.0035, 0.0209]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>delta log loss when dropped 0.0216 [0.0046, 0.0401]</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">H2a / H4 leading groups, LightGBM</th>
+<th data-quarto-table-cell-role="th">1</th>
+<td>delta log loss when dropped 0.0030 [-0.0013, 0.0073]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>delta log loss when dropped 0.0125 [0.0001, 0.0256]</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>delta log loss when dropped 0.0178 [-0.0015, 0.0382]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>delta log loss when dropped 0.0264 [-0.0026, 0.0568]</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th rowspan="4" data-quarto-table-cell-role="th" data-valign="top">H2a / H4 leading groups, Ridge</th>
+<th data-quarto-table-cell-role="th">1</th>
+<td>delta log loss when dropped 0.0012 [-0.0026, 0.0050]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>delta log loss when dropped 0.0050 [-0.0017, 0.0119]</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>delta log loss when dropped 0.0077 [-0.0012, 0.0166]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>delta log loss when dropped 0.0095 [-0.0031, 0.0218]</td>
+<td>estimate</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">H2b lagging share, Ridge</th>
+<th data-quarto-table-cell-role="th">1 minus 5</th>
+<td>0.35 vs -0.80; difference 1.15 [0.07, 7.35]</td>
+<td>estimate</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">H2b lagging share, LightGBM</th>
+<th data-quarto-table-cell-role="th">1 minus 5</th>
+<td>0.03 vs -0.19; difference 0.22 [-2.99, 3.44]</td>
+<td>estimate</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>All models build so far, gor your enjoyment</p>
+<div id="14dfb1ec" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>app <span class="op">=</span> lineup.copy()</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>app[<span class="st">"model"</span>] <span class="op">=</span> app.model.<span class="bu">map</span>(label)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>app[<span class="st">"PR-AUC / base [95% CI]"</span>] <span class="op">=</span> [ci(a, b, c) <span class="cf">for</span> a, b, c <span class="kw">in</span> <span class="bu">zip</span>(app.ap_ratio, app.ap_ratio_lo, app.ap_ratio_hi)]</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>app[<span class="st">"Brier skill [95% CI]"</span>] <span class="op">=</span> [ci(a, b, c, <span class="dv">3</span>) <span class="cf">for</span> a, b, c <span class="kw">in</span> <span class="bu">zip</span>(app.brier_skill, app.brier_skill_lo, app.brier_skill_hi)]</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>cols <span class="op">=</span> [<span class="st">"PR-AUC / base [95% CI]"</span>, <span class="st">"Brier skill [95% CI]"</span>, <span class="st">"roc_auc"</span>, <span class="st">"log_loss"</span>, <span class="st">"alert_precision"</span>, <span class="st">"alert_recall"</span>, <span class="st">"alert_f1"</span>, <span class="st">"event_hit_rate"</span>]</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pd.option_context(<span class="st">"display.max_rows"</span>, <span class="dv">500</span>):</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ev <span class="kw">in</span> [<span class="st">"declaration"</span>, <span class="st">"breakdown"</span>]:</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>        display(Markdown(<span class="ss">f"**</span><span class="sc">{</span>ev<span class="sc">.</span>capitalize()<span class="sc">}</span><span class="ss">s**"</span>))</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>        display(app[app.event <span class="op">==</span> ev].set_index([<span class="st">"k"</span>, <span class="st">"model"</span>])[cols].<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown">
+<p><strong>Declarations</strong></p>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">PR-AUC / base [95% CI]</th>
+<th data-quarto-table-cell-role="th">Brier skill [95% CI]</th>
+<th data-quarto-table-cell-role="th">roc_auc</th>
+<th data-quarto-table-cell-role="th">log_loss</th>
+<th data-quarto-table-cell-role="th">alert_precision</th>
+<th data-quarto-table-cell-role="th">alert_recall</th>
+<th data-quarto-table-cell-role="th">alert_f1</th>
+<th data-quarto-table-cell-role="th">event_hit_rate</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">k</th>
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="27" data-quarto-table-cell-role="th" data-valign="top">1</th>
+<th data-quarto-table-cell-role="th">Persistence</th>
+<td>2.76 [2.08, 4.20]</td>
+<td></td>
+<td>0.768</td>
+<td>0.130</td>
+<td>0.114</td>
+<td>0.396</td>
+<td>0.177</td>
+<td>0.396</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EDI momentum</th>
+<td>7.87 [5.08, 12.83]</td>
+<td>0.079 [0.024, 0.134]</td>
+<td>0.867</td>
+<td>0.110</td>
+<td>0.158</td>
+<td>0.509</td>
+<td>0.241</td>
+<td>0.509</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ridge (clean)</th>
+<td>5.12 [2.88, 8.94]</td>
+<td>0.018 [-0.037, 0.082]</td>
+<td>0.801</td>
+<td>0.124</td>
+<td>0.123</td>
+<td>0.396</td>
+<td>0.187</td>
+<td>0.396</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Lasso (clean)</th>
+<td>5.11 [3.08, 8.92]</td>
+<td>0.021 [-0.047, 0.090]</td>
+<td>0.805</td>
+<td>0.122</td>
+<td>0.135</td>
+<td>0.434</td>
+<td>0.205</td>
+<td>0.434</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Elastic net (clean)</th>
+<td>5.16 [3.10, 9.06]</td>
+<td>0.023 [-0.041, 0.087]</td>
+<td>0.808</td>
+<td>0.122</td>
+<td>0.146</td>
+<td>0.472</td>
+<td>0.223</td>
+<td>0.472</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Spline ridge (clean)</th>
+<td>4.61 [2.94, 8.20]</td>
+<td>0.001 [-0.063, 0.064]</td>
+<td>0.830</td>
+<td>0.121</td>
+<td>0.105</td>
+<td>0.340</td>
+<td>0.161</td>
+<td>0.340</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random forest (clean)</th>
+<td>4.70 [2.99, 8.29]</td>
+<td>0.027 [-0.013, 0.065]</td>
+<td>0.815</td>
+<td>0.118</td>
+<td>0.135</td>
+<td>0.434</td>
+<td>0.205</td>
+<td>0.434</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (clean)</th>
+<td>4.90 [3.14, 9.25]</td>
+<td>0.017 [-0.048, 0.089]</td>
+<td>0.805</td>
+<td>0.123</td>
+<td>0.123</td>
+<td>0.396</td>
+<td>0.187</td>
+<td>0.396</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (clean)</th>
+<td>4.72 [3.11, 8.72]</td>
+<td>-0.001 [-0.076, 0.072]</td>
+<td>0.810</td>
+<td>0.124</td>
+<td>0.123</td>
+<td>0.396</td>
+<td>0.187</td>
+<td>0.396</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">XGBoost (clean)</th>
+<td>5.33 [3.66, 9.16]</td>
+<td>0.044 [0.001, 0.087]</td>
+<td>0.841</td>
+<td>0.114</td>
+<td>0.129</td>
+<td>0.415</td>
+<td>0.196</td>
+<td>0.415</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CatBoost (clean)</th>
+<td>5.63 [3.66, 10.17]</td>
+<td>0.041 [-0.016, 0.104]</td>
+<td>0.830</td>
+<td>0.117</td>
+<td>0.135</td>
+<td>0.434</td>
+<td>0.205</td>
+<td>0.434</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EBM (clean)</th>
+<td>5.71 [3.63, 9.54]</td>
+<td>0.038 [-0.009, 0.088]</td>
+<td>0.840</td>
+<td>0.115</td>
+<td>0.129</td>
+<td>0.415</td>
+<td>0.196</td>
+<td>0.415</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">GRU (clean)</th>
+<td>3.23 [2.36, 5.52]</td>
+<td>-0.102 [-0.244, 0.005]</td>
+<td>0.783</td>
+<td>0.140</td>
+<td>0.111</td>
+<td>0.358</td>
+<td>0.170</td>
+<td>0.358</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Stacked ensemble (clean)</th>
+<td>4.18 [2.86, 7.35]</td>
+<td>-0.035 [-0.144, 0.061]</td>
+<td>0.809</td>
+<td>0.128</td>
+<td>0.129</td>
+<td>0.415</td>
+<td>0.196</td>
+<td>0.415</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ridge (full)</th>
+<td>13.13 [9.49, 18.85]</td>
+<td>0.157 [0.102, 0.213]</td>
+<td>0.905</td>
+<td>0.096</td>
+<td>0.211</td>
+<td>0.679</td>
+<td>0.321</td>
+<td>0.679</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Lasso (full)</th>
+<td>12.23 [8.54, 17.95]</td>
+<td>0.173 [0.108, 0.241]</td>
+<td>0.903</td>
+<td>0.095</td>
+<td>0.211</td>
+<td>0.679</td>
+<td>0.321</td>
+<td>0.679</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Elastic net (full)</th>
+<td>12.07 [8.37, 17.44]</td>
+<td>0.174 [0.106, 0.247]</td>
+<td>0.902</td>
+<td>0.095</td>
+<td>0.211</td>
+<td>0.679</td>
+<td>0.321</td>
+<td>0.679</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Spline ridge (full)</th>
+<td>9.50 [6.57, 14.67]</td>
+<td>0.123 [0.055, 0.190]</td>
+<td>0.888</td>
+<td>0.101</td>
+<td>0.199</td>
+<td>0.642</td>
+<td>0.304</td>
+<td>0.642</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random forest (full)</th>
+<td>12.07 [8.32, 18.16]</td>
+<td>0.161 [0.101, 0.223]</td>
+<td>0.897</td>
+<td>0.096</td>
+<td>0.205</td>
+<td>0.660</td>
+<td>0.312</td>
+<td>0.660</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (full)</th>
+<td>13.48 [9.41, 19.99]</td>
+<td>0.185 [0.117, 0.256]</td>
+<td>0.906</td>
+<td>0.095</td>
+<td>0.205</td>
+<td>0.660</td>
+<td>0.312</td>
+<td>0.660</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (full)</th>
+<td>13.21 [9.35, 19.28]</td>
+<td>0.204 [0.118, 0.291]</td>
+<td>0.893</td>
+<td>0.095</td>
+<td>0.205</td>
+<td>0.660</td>
+<td>0.312</td>
+<td>0.660</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">XGBoost (full)</th>
+<td>10.61 [7.54, 16.07]</td>
+<td>0.130 [0.071, 0.193]</td>
+<td>0.893</td>
+<td>0.104</td>
+<td>0.170</td>
+<td>0.547</td>
+<td>0.259</td>
+<td>0.547</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CatBoost (full)</th>
+<td>11.34 [8.15, 16.83]</td>
+<td>0.166 [0.075, 0.254]</td>
+<td>0.909</td>
+<td>0.096</td>
+<td>0.228</td>
+<td>0.736</td>
+<td>0.348</td>
+<td>0.736</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EBM (full)</th>
+<td>12.58 [8.78, 18.66]</td>
+<td>0.143 [0.086, 0.202]</td>
+<td>0.893</td>
+<td>0.100</td>
+<td>0.181</td>
+<td>0.585</td>
+<td>0.277</td>
+<td>0.585</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">GRU (full)</th>
+<td>7.03 [4.91, 12.08]</td>
+<td>0.036 [-0.092, 0.150]</td>
+<td>0.873</td>
+<td>0.116</td>
+<td>0.181</td>
+<td>0.585</td>
+<td>0.277</td>
+<td>0.585</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Stacked ensemble (full)</th>
+<td>12.76 [9.04, 19.18]</td>
+<td>0.184 [0.038, 0.308]</td>
+<td>0.931</td>
+<td>0.090</td>
+<td>0.234</td>
+<td>0.755</td>
+<td>0.357</td>
+<td>0.755</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Kitchen-sink LightGBM</th>
+<td>10.08 [7.08, 15.90]</td>
+<td>0.136 [0.074, 0.199]</td>
+<td>0.918</td>
+<td>0.098</td>
+<td>0.205</td>
+<td>0.660</td>
+<td>0.312</td>
+<td>0.660</td>
+</tr>
+<tr class="even">
+<th rowspan="27" data-quarto-table-cell-role="th" data-valign="top">2</th>
+<th data-quarto-table-cell-role="th">Persistence</th>
+<td>2.41 [1.84, 3.42]</td>
+<td></td>
+<td>0.754</td>
+<td>0.218</td>
+<td>0.188</td>
+<td>0.310</td>
+<td>0.234</td>
+<td>0.377</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">EDI momentum</th>
+<td>3.16 [2.30, 4.82]</td>
+<td>0.016 [-0.017, 0.047]</td>
+<td>0.777</td>
+<td>0.214</td>
+<td>0.232</td>
+<td>0.380</td>
+<td>0.288</td>
+<td>0.528</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Ridge (clean)</th>
+<td>3.74 [2.59, 5.76]</td>
+<td>0.033 [-0.016, 0.086]</td>
+<td>0.779</td>
+<td>0.207</td>
+<td>0.213</td>
+<td>0.350</td>
+<td>0.265</td>
+<td>0.434</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Lasso (clean)</th>
+<td>3.80 [2.62, 5.90]</td>
+<td>0.039 [-0.017, 0.096]</td>
+<td>0.789</td>
+<td>0.204</td>
+<td>0.207</td>
+<td>0.340</td>
+<td>0.258</td>
+<td>0.434</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Elastic net (clean)</th>
+<td>3.85 [2.65, 6.01]</td>
+<td>0.038 [-0.012, 0.091]</td>
+<td>0.789</td>
+<td>0.204</td>
+<td>0.220</td>
+<td>0.360</td>
+<td>0.273</td>
+<td>0.434</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Spline ridge (clean)</th>
+<td>3.11 [2.29, 4.93]</td>
+<td>0.000 [-0.084, 0.075]</td>
+<td>0.785</td>
+<td>0.209</td>
+<td>0.195</td>
+<td>0.320</td>
+<td>0.242</td>
+<td>0.472</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Random forest (clean)</th>
+<td>3.39 [2.44, 5.18]</td>
+<td>0.040 [-0.017, 0.093]</td>
+<td>0.799</td>
+<td>0.202</td>
+<td>0.220</td>
+<td>0.360</td>
+<td>0.273</td>
+<td>0.453</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (clean)</th>
+<td>3.77 [2.70, 5.68]</td>
+<td>0.042 [-0.022, 0.101]</td>
+<td>0.793</td>
+<td>0.202</td>
+<td>0.226</td>
+<td>0.370</td>
+<td>0.280</td>
+<td>0.491</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (clean)</th>
+<td>3.40 [2.38, 5.21]</td>
+<td>0.021 [-0.048, 0.084]</td>
+<td>0.776</td>
+<td>0.212</td>
+<td>0.226</td>
+<td>0.370</td>
+<td>0.280</td>
+<td>0.415</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">XGBoost (clean)</th>
+<td>3.65 [2.65, 5.44]</td>
+<td>0.034 [-0.020, 0.087]</td>
+<td>0.797</td>
+<td>0.203</td>
+<td>0.220</td>
+<td>0.360</td>
+<td>0.273</td>
+<td>0.472</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">CatBoost (clean)</th>
+<td>3.83 [2.68, 5.82]</td>
+<td>0.044 [-0.014, 0.103]</td>
+<td>0.793</td>
+<td>0.202</td>
+<td>0.220</td>
+<td>0.360</td>
+<td>0.273</td>
+<td>0.509</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">EBM (clean)</th>
+<td>3.14 [2.32, 4.74]</td>
+<td>0.000 [-0.063, 0.059]</td>
+<td>0.771</td>
+<td>0.218</td>
+<td>0.195</td>
+<td>0.320</td>
+<td>0.242</td>
+<td>0.472</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">GRU (clean)</th>
+<td>2.71 [2.05, 4.07]</td>
+<td>-0.098 [-0.250, 0.014]</td>
+<td>0.766</td>
+<td>0.248</td>
+<td>0.207</td>
+<td>0.340</td>
+<td>0.258</td>
+<td>0.415</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Stacked ensemble (clean)</th>
+<td>3.09 [2.29, 4.64]</td>
+<td>-0.052 [-0.191, 0.055]</td>
+<td>0.790</td>
+<td>0.219</td>
+<td>0.226</td>
+<td>0.370</td>
+<td>0.280</td>
+<td>0.491</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Ridge (full)</th>
+<td>6.30 [4.70, 8.87]</td>
+<td>0.128 [0.085, 0.176]</td>
+<td>0.854</td>
+<td>0.179</td>
+<td>0.305</td>
+<td>0.500</td>
+<td>0.379</td>
+<td>0.642</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Lasso (full)</th>
+<td>6.51 [4.88, 9.33]</td>
+<td>0.154 [0.101, 0.210]</td>
+<td>0.863</td>
+<td>0.173</td>
+<td>0.287</td>
+<td>0.470</td>
+<td>0.356</td>
+<td>0.585</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Elastic net (full)</th>
+<td>6.48 [4.82, 9.18]</td>
+<td>0.154 [0.100, 0.214]</td>
+<td>0.864</td>
+<td>0.173</td>
+<td>0.280</td>
+<td>0.460</td>
+<td>0.348</td>
+<td>0.585</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Spline ridge (full)</th>
+<td>5.02 [3.69, 7.37]</td>
+<td>0.100 [0.035, 0.163]</td>
+<td>0.845</td>
+<td>0.182</td>
+<td>0.287</td>
+<td>0.470</td>
+<td>0.356</td>
+<td>0.660</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Random forest (full)</th>
+<td>6.25 [4.66, 8.73]</td>
+<td>0.140 [0.080, 0.196]</td>
+<td>0.864</td>
+<td>0.172</td>
+<td>0.305</td>
+<td>0.500</td>
+<td>0.379</td>
+<td>0.642</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (full)</th>
+<td>6.46 [4.72, 9.19]</td>
+<td>0.153 [0.085, 0.223]</td>
+<td>0.852</td>
+<td>0.178</td>
+<td>0.299</td>
+<td>0.490</td>
+<td>0.371</td>
+<td>0.660</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (full)</th>
+<td>5.08 [3.70, 7.36]</td>
+<td>0.092 [0.021, 0.163]</td>
+<td>0.840</td>
+<td>0.188</td>
+<td>0.274</td>
+<td>0.450</td>
+<td>0.341</td>
+<td>0.642</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">XGBoost (full)</th>
+<td>5.46 [4.00, 7.99]</td>
+<td>0.109 [0.032, 0.184]</td>
+<td>0.852</td>
+<td>0.183</td>
+<td>0.305</td>
+<td>0.500</td>
+<td>0.379</td>
+<td>0.698</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">CatBoost (full)</th>
+<td>6.52 [4.85, 9.12]</td>
+<td>0.158 [0.089, 0.231]</td>
+<td>0.839</td>
+<td>0.181</td>
+<td>0.311</td>
+<td>0.510</td>
+<td>0.386</td>
+<td>0.717</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">EBM (full)</th>
+<td>4.72 [3.33, 7.00]</td>
+<td>0.073 [-0.002, 0.146]</td>
+<td>0.798</td>
+<td>0.220</td>
+<td>0.256</td>
+<td>0.420</td>
+<td>0.318</td>
+<td>0.547</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">GRU (full)</th>
+<td>4.15 [3.07, 6.23]</td>
+<td>-0.034 [-0.185, 0.098]</td>
+<td>0.838</td>
+<td>0.226</td>
+<td>0.250</td>
+<td>0.410</td>
+<td>0.311</td>
+<td>0.528</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Stacked ensemble (full)</th>
+<td>6.74 [5.10, 9.41]</td>
+<td>0.148 [0.040, 0.241]</td>
+<td>0.884</td>
+<td>0.170</td>
+<td>0.335</td>
+<td>0.550</td>
+<td>0.417</td>
+<td>0.736</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Kitchen-sink LightGBM</th>
+<td>5.54 [4.13, 7.85]</td>
+<td>0.111 [0.053, 0.163]</td>
+<td>0.880</td>
+<td>0.178</td>
+<td>0.323</td>
+<td>0.530</td>
+<td>0.402</td>
+<td>0.660</td>
+</tr>
+<tr class="odd">
+<th rowspan="27" data-quarto-table-cell-role="th" data-valign="top">3</th>
+<th data-quarto-table-cell-role="th">Persistence</th>
+<td>2.15 [1.69, 2.94]</td>
+<td></td>
+<td>0.746</td>
+<td>0.293</td>
+<td>0.231</td>
+<td>0.273</td>
+<td>0.250</td>
+<td>0.377</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EDI momentum</th>
+<td>2.35 [1.78, 3.33]</td>
+<td>-0.003 [-0.040, 0.031]</td>
+<td>0.737</td>
+<td>0.307</td>
+<td>0.242</td>
+<td>0.266</td>
+<td>0.253</td>
+<td>0.453</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ridge (clean)</th>
+<td>3.08 [2.25, 4.58]</td>
+<td>0.040 [-0.018, 0.102]</td>
+<td>0.767</td>
+<td>0.279</td>
+<td>0.287</td>
+<td>0.315</td>
+<td>0.300</td>
+<td>0.491</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Lasso (clean)</th>
+<td>3.18 [2.30, 4.74]</td>
+<td>0.040 [-0.016, 0.099]</td>
+<td>0.772</td>
+<td>0.277</td>
+<td>0.318</td>
+<td>0.350</td>
+<td>0.333</td>
+<td>0.472</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Elastic net (clean)</th>
+<td>3.10 [2.25, 4.64]</td>
+<td>0.043 [-0.018, 0.107]</td>
+<td>0.769</td>
+<td>0.279</td>
+<td>0.299</td>
+<td>0.329</td>
+<td>0.313</td>
+<td>0.491</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Spline ridge (clean)</th>
+<td>3.04 [2.28, 4.50]</td>
+<td>0.037 [-0.038, 0.108]</td>
+<td>0.785</td>
+<td>0.272</td>
+<td>0.287</td>
+<td>0.315</td>
+<td>0.300</td>
+<td>0.509</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random forest (clean)</th>
+<td>3.30 [2.43, 4.88]</td>
+<td>0.065 [-0.015, 0.143]</td>
+<td>0.796</td>
+<td>0.265</td>
+<td>0.318</td>
+<td>0.350</td>
+<td>0.333</td>
+<td>0.528</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (clean)</th>
+<td>3.25 [2.40, 4.71]</td>
+<td>0.050 [-0.012, 0.113]</td>
+<td>0.791</td>
+<td>0.271</td>
+<td>0.293</td>
+<td>0.322</td>
+<td>0.307</td>
+<td>0.528</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (clean)</th>
+<td>3.40 [2.51, 4.91]</td>
+<td>0.057 [-0.008, 0.124]</td>
+<td>0.781</td>
+<td>0.276</td>
+<td>0.287</td>
+<td>0.315</td>
+<td>0.300</td>
+<td>0.491</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">XGBoost (clean)</th>
+<td>3.34 [2.43, 4.93]</td>
+<td>0.056 [-0.022, 0.132]</td>
+<td>0.792</td>
+<td>0.271</td>
+<td>0.325</td>
+<td>0.357</td>
+<td>0.340</td>
+<td>0.566</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CatBoost (clean)</th>
+<td>3.30 [2.39, 4.86]</td>
+<td>0.052 [-0.017, 0.121]</td>
+<td>0.785</td>
+<td>0.277</td>
+<td>0.312</td>
+<td>0.343</td>
+<td>0.327</td>
+<td>0.585</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EBM (clean)</th>
+<td>2.97 [2.16, 4.38]</td>
+<td>0.023 [-0.053, 0.095]</td>
+<td>0.757</td>
+<td>0.318</td>
+<td>0.261</td>
+<td>0.287</td>
+<td>0.273</td>
+<td>0.472</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">GRU (clean)</th>
+<td>2.52 [1.96, 3.68]</td>
+<td>-0.072 [-0.215, 0.046]</td>
+<td>0.770</td>
+<td>0.353</td>
+<td>0.287</td>
+<td>0.315</td>
+<td>0.300</td>
+<td>0.472</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Stacked ensemble (clean)</th>
+<td>3.08 [2.28, 4.52]</td>
+<td>-0.042 [-0.201, 0.084]</td>
+<td>0.792</td>
+<td>0.299</td>
+<td>0.299</td>
+<td>0.329</td>
+<td>0.313</td>
+<td>0.585</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ridge (full)</th>
+<td>4.08 [3.15, 5.60]</td>
+<td>0.093 [0.054, 0.135]</td>
+<td>0.812</td>
+<td>0.259</td>
+<td>0.344</td>
+<td>0.378</td>
+<td>0.360</td>
+<td>0.623</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Lasso (full)</th>
+<td>4.08 [3.24, 5.65]</td>
+<td>0.114 [0.069, 0.161]</td>
+<td>0.836</td>
+<td>0.247</td>
+<td>0.363</td>
+<td>0.399</td>
+<td>0.380</td>
+<td>0.623</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Elastic net (full)</th>
+<td>4.21 [3.27, 5.75]</td>
+<td>0.112 [0.069, 0.158]</td>
+<td>0.828</td>
+<td>0.251</td>
+<td>0.344</td>
+<td>0.378</td>
+<td>0.360</td>
+<td>0.642</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Spline ridge (full)</th>
+<td>3.92 [3.04, 5.38]</td>
+<td>0.107 [0.046, 0.163]</td>
+<td>0.815</td>
+<td>0.253</td>
+<td>0.363</td>
+<td>0.399</td>
+<td>0.380</td>
+<td>0.660</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random forest (full)</th>
+<td>4.17 [3.32, 5.62]</td>
+<td>0.136 [0.080, 0.184]</td>
+<td>0.846</td>
+<td>0.234</td>
+<td>0.382</td>
+<td>0.420</td>
+<td>0.400</td>
+<td>0.679</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (full)</th>
+<td>4.25 [3.28, 5.80]</td>
+<td>0.118 [0.062, 0.175]</td>
+<td>0.822</td>
+<td>0.254</td>
+<td>0.357</td>
+<td>0.392</td>
+<td>0.373</td>
+<td>0.660</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (full)</th>
+<td>3.70 [2.88, 5.11]</td>
+<td>0.083 [0.025, 0.140]</td>
+<td>0.816</td>
+<td>0.261</td>
+<td>0.318</td>
+<td>0.350</td>
+<td>0.333</td>
+<td>0.604</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">XGBoost (full)</th>
+<td>3.99 [3.11, 5.51]</td>
+<td>0.104 [0.045, 0.162]</td>
+<td>0.825</td>
+<td>0.255</td>
+<td>0.338</td>
+<td>0.371</td>
+<td>0.353</td>
+<td>0.642</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CatBoost (full)</th>
+<td>4.18 [3.28, 5.59]</td>
+<td>0.114 [0.065, 0.166]</td>
+<td>0.820</td>
+<td>0.259</td>
+<td>0.382</td>
+<td>0.420</td>
+<td>0.400</td>
+<td>0.679</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EBM (full)</th>
+<td>3.50 [2.63, 4.88]</td>
+<td>0.031 [-0.044, 0.107]</td>
+<td>0.779</td>
+<td>0.343</td>
+<td>0.331</td>
+<td>0.364</td>
+<td>0.347</td>
+<td>0.585</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">GRU (full)</th>
+<td>3.11 [2.41, 4.36]</td>
+<td>0.032 [-0.053, 0.110]</td>
+<td>0.824</td>
+<td>0.281</td>
+<td>0.325</td>
+<td>0.357</td>
+<td>0.340</td>
+<td>0.509</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Stacked ensemble (full)</th>
+<td>5.07 [4.05, 6.66]</td>
+<td>0.164 [0.084, 0.232]</td>
+<td>0.869</td>
+<td>0.231</td>
+<td>0.439</td>
+<td>0.483</td>
+<td>0.460</td>
+<td>0.736</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Kitchen-sink LightGBM</th>
+<td>4.84 [3.80, 6.41]</td>
+<td>0.126 [0.080, 0.173]</td>
+<td>0.875</td>
+<td>0.245</td>
+<td>0.420</td>
+<td>0.462</td>
+<td>0.440</td>
+<td>0.698</td>
+</tr>
+<tr class="even">
+<th rowspan="27" data-quarto-table-cell-role="th" data-valign="top">5</th>
+<th data-quarto-table-cell-role="th">Persistence</th>
+<td>1.82 [1.45, 2.34]</td>
+<td></td>
+<td>0.717</td>
+<td>0.417</td>
+<td>0.306</td>
+<td>0.217</td>
+<td>0.254</td>
+<td>0.423</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">EDI momentum</th>
+<td>1.67 [1.36, 2.29]</td>
+<td>-0.041 [-0.095, 0.007]</td>
+<td>0.711</td>
+<td>0.441</td>
+<td>0.220</td>
+<td>0.150</td>
+<td>0.178</td>
+<td>0.288</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Ridge (clean)</th>
+<td>2.38 [1.82, 3.29]</td>
+<td>0.016 [-0.037, 0.070]</td>
+<td>0.759</td>
+<td>0.400</td>
+<td>0.376</td>
+<td>0.256</td>
+<td>0.305</td>
+<td>0.404</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Lasso (clean)</th>
+<td>2.42 [1.84, 3.34]</td>
+<td>0.026 [-0.027, 0.082]</td>
+<td>0.762</td>
+<td>0.394</td>
+<td>0.404</td>
+<td>0.275</td>
+<td>0.328</td>
+<td>0.462</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Elastic net (clean)</th>
+<td>2.37 [1.80, 3.29]</td>
+<td>0.020 [-0.039, 0.079]</td>
+<td>0.760</td>
+<td>0.401</td>
+<td>0.404</td>
+<td>0.275</td>
+<td>0.328</td>
+<td>0.423</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Spline ridge (clean)</th>
+<td>2.47 [1.97, 3.27]</td>
+<td>0.054 [-0.015, 0.116]</td>
+<td>0.785</td>
+<td>0.376</td>
+<td>0.369</td>
+<td>0.251</td>
+<td>0.299</td>
+<td>0.500</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Random forest (clean)</th>
+<td>2.61 [2.08, 3.51]</td>
+<td>0.080 [0.009, 0.142]</td>
+<td>0.801</td>
+<td>0.367</td>
+<td>0.383</td>
+<td>0.261</td>
+<td>0.310</td>
+<td>0.519</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (clean)</th>
+<td>2.50 [1.93, 3.35]</td>
+<td>0.047 [-0.016, 0.112]</td>
+<td>0.777</td>
+<td>0.400</td>
+<td>0.411</td>
+<td>0.280</td>
+<td>0.333</td>
+<td>0.500</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (clean)</th>
+<td>2.53 [1.98, 3.36]</td>
+<td>0.041 [-0.027, 0.106]</td>
+<td>0.772</td>
+<td>0.405</td>
+<td>0.376</td>
+<td>0.256</td>
+<td>0.305</td>
+<td>0.423</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">XGBoost (clean)</th>
+<td>2.53 [2.00, 3.37]</td>
+<td>0.049 [-0.008, 0.109]</td>
+<td>0.791</td>
+<td>0.391</td>
+<td>0.440</td>
+<td>0.300</td>
+<td>0.356</td>
+<td>0.519</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">CatBoost (clean)</th>
+<td>2.65 [2.05, 3.54]</td>
+<td>0.057 [-0.008, 0.126]</td>
+<td>0.782</td>
+<td>0.388</td>
+<td>0.433</td>
+<td>0.295</td>
+<td>0.351</td>
+<td>0.538</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">EBM (clean)</th>
+<td>2.09 [1.64, 2.82]</td>
+<td>-0.065 [-0.150, 0.019]</td>
+<td>0.711</td>
+<td>0.622</td>
+<td>0.333</td>
+<td>0.227</td>
+<td>0.270</td>
+<td>0.462</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">GRU (clean)</th>
+<td>2.44 [1.94, 3.20]</td>
+<td>-0.017 [-0.134, 0.090]</td>
+<td>0.789</td>
+<td>0.500</td>
+<td>0.426</td>
+<td>0.290</td>
+<td>0.345</td>
+<td>0.500</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Stacked ensemble (clean)</th>
+<td>2.48 [1.94, 3.28]</td>
+<td>0.031 [-0.069, 0.118]</td>
+<td>0.790</td>
+<td>0.403</td>
+<td>0.369</td>
+<td>0.251</td>
+<td>0.299</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Ridge (full)</th>
+<td>2.72 [2.17, 3.59]</td>
+<td>0.066 [0.020, 0.112]</td>
+<td>0.782</td>
+<td>0.384</td>
+<td>0.426</td>
+<td>0.290</td>
+<td>0.345</td>
+<td>0.615</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Lasso (full)</th>
+<td>2.73 [2.17, 3.67]</td>
+<td>0.077 [0.018, 0.138]</td>
+<td>0.801</td>
+<td>0.368</td>
+<td>0.404</td>
+<td>0.275</td>
+<td>0.328</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Elastic net (full)</th>
+<td>2.66 [2.12, 3.55]</td>
+<td>0.066 [0.013, 0.119]</td>
+<td>0.790</td>
+<td>0.380</td>
+<td>0.433</td>
+<td>0.295</td>
+<td>0.351</td>
+<td>0.577</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Spline ridge (full)</th>
+<td>2.61 [2.14, 3.33]</td>
+<td>0.075 [0.012, 0.129]</td>
+<td>0.791</td>
+<td>0.373</td>
+<td>0.440</td>
+<td>0.300</td>
+<td>0.356</td>
+<td>0.596</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Random forest (full)</th>
+<td>2.91 [2.38, 3.73]</td>
+<td>0.128 [0.062, 0.187]</td>
+<td>0.820</td>
+<td>0.345</td>
+<td>0.482</td>
+<td>0.329</td>
+<td>0.391</td>
+<td>0.712</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (full)</th>
+<td>2.76 [2.23, 3.62]</td>
+<td>0.087 [0.028, 0.144]</td>
+<td>0.802</td>
+<td>0.376</td>
+<td>0.461</td>
+<td>0.314</td>
+<td>0.374</td>
+<td>0.635</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (full)</th>
+<td>2.66 [2.14, 3.45]</td>
+<td>0.078 [0.031, 0.122]</td>
+<td>0.795</td>
+<td>0.368</td>
+<td>0.447</td>
+<td>0.304</td>
+<td>0.362</td>
+<td>0.558</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">XGBoost (full)</th>
+<td>2.68 [2.18, 3.51]</td>
+<td>0.078 [0.025, 0.128]</td>
+<td>0.803</td>
+<td>0.370</td>
+<td>0.404</td>
+<td>0.275</td>
+<td>0.328</td>
+<td>0.558</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">CatBoost (full)</th>
+<td>2.83 [2.27, 3.73]</td>
+<td>0.077 [0.017, 0.137]</td>
+<td>0.807</td>
+<td>0.372</td>
+<td>0.418</td>
+<td>0.285</td>
+<td>0.339</td>
+<td>0.635</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">EBM (full)</th>
+<td>2.43 [1.91, 3.23]</td>
+<td>-0.043 [-0.134, 0.044]</td>
+<td>0.753</td>
+<td>0.682</td>
+<td>0.426</td>
+<td>0.290</td>
+<td>0.345</td>
+<td>0.577</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">GRU (full)</th>
+<td>2.68 [2.09, 3.66]</td>
+<td>0.013 [-0.042, 0.074]</td>
+<td>0.794</td>
+<td>0.404</td>
+<td>0.426</td>
+<td>0.290</td>
+<td>0.345</td>
+<td>0.423</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Stacked ensemble (full)</th>
+<td>2.68 [2.14, 3.56]</td>
+<td>0.032 [-0.054, 0.108]</td>
+<td>0.785</td>
+<td>0.447</td>
+<td>0.461</td>
+<td>0.314</td>
+<td>0.374</td>
+<td>0.615</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Kitchen-sink LightGBM</th>
+<td>3.26 [2.56, 4.33]</td>
+<td>0.110 [0.038, 0.175]</td>
+<td>0.850</td>
+<td>0.362</td>
+<td>0.532</td>
+<td>0.362</td>
+<td>0.431</td>
+<td>0.635</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display cell-output-markdown">
+<p><strong>Breakdowns</strong></p>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">PR-AUC / base [95% CI]</th>
+<th data-quarto-table-cell-role="th">Brier skill [95% CI]</th>
+<th data-quarto-table-cell-role="th">roc_auc</th>
+<th data-quarto-table-cell-role="th">log_loss</th>
+<th data-quarto-table-cell-role="th">alert_precision</th>
+<th data-quarto-table-cell-role="th">alert_recall</th>
+<th data-quarto-table-cell-role="th">alert_f1</th>
+<th data-quarto-table-cell-role="th">event_hit_rate</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">k</th>
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="26" data-quarto-table-cell-role="th" data-valign="top">1</th>
+<th data-quarto-table-cell-role="th">Persistence</th>
+<td>3.47 [2.27, 8.61]</td>
+<td></td>
+<td>0.826</td>
+<td>0.049</td>
+<td>0.026</td>
+<td>0.308</td>
+<td>0.049</td>
+<td>0.308</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EDI momentum</th>
+<td>19.62 [10.07, 54.71]</td>
+<td>0.078 [0.045, 0.116]</td>
+<td>0.950</td>
+<td>0.038</td>
+<td>0.075</td>
+<td>0.769</td>
+<td>0.137</td>
+<td>0.769</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ridge (clean)</th>
+<td>16.83 [4.04, 51.35]</td>
+<td>0.054 [-0.001, 0.135]</td>
+<td>0.895</td>
+<td>0.045</td>
+<td>0.053</td>
+<td>0.538</td>
+<td>0.096</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Lasso (clean)</th>
+<td>5.75 [2.83, 29.41]</td>
+<td>0.016 [-0.014, 0.057]</td>
+<td>0.858</td>
+<td>0.048</td>
+<td>0.045</td>
+<td>0.462</td>
+<td>0.082</td>
+<td>0.462</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Elastic net (clean)</th>
+<td>18.86 [4.97, 56.71]</td>
+<td>0.068 [0.001, 0.177]</td>
+<td>0.893</td>
+<td>0.044</td>
+<td>0.053</td>
+<td>0.538</td>
+<td>0.096</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Spline ridge (clean)</th>
+<td>5.81 [2.29, 25.51]</td>
+<td>0.007 [-0.021, 0.049]</td>
+<td>0.815</td>
+<td>0.052</td>
+<td>0.038</td>
+<td>0.385</td>
+<td>0.068</td>
+<td>0.385</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random forest (clean)</th>
+<td>4.98 [2.60, 16.76]</td>
+<td>-0.066 [-0.215, 0.031]</td>
+<td>0.834</td>
+<td>0.052</td>
+<td>0.038</td>
+<td>0.385</td>
+<td>0.068</td>
+<td>0.385</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (clean)</th>
+<td>6.76 [2.77, 24.60]</td>
+<td>-0.007 [-0.112, 0.085]</td>
+<td>0.831</td>
+<td>0.048</td>
+<td>0.045</td>
+<td>0.462</td>
+<td>0.082</td>
+<td>0.462</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (clean)</th>
+<td>6.22 [2.39, 22.71]</td>
+<td>-0.040 [-0.194, 0.062]</td>
+<td>0.799</td>
+<td>0.050</td>
+<td>0.038</td>
+<td>0.385</td>
+<td>0.068</td>
+<td>0.385</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">XGBoost (clean)</th>
+<td>6.68 [2.39, 26.80]</td>
+<td>-0.020 [-0.124, 0.066]</td>
+<td>0.807</td>
+<td>0.050</td>
+<td>0.030</td>
+<td>0.308</td>
+<td>0.055</td>
+<td>0.308</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CatBoost (clean)</th>
+<td>12.74 [3.74, 45.71]</td>
+<td>0.039 [-0.008, 0.105]</td>
+<td>0.874</td>
+<td>0.045</td>
+<td>0.060</td>
+<td>0.615</td>
+<td>0.110</td>
+<td>0.615</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EBM (clean)</th>
+<td>12.68 [2.67, 46.82]</td>
+<td>0.030 [-0.059, 0.128]</td>
+<td>0.824</td>
+<td>0.048</td>
+<td>0.045</td>
+<td>0.462</td>
+<td>0.082</td>
+<td>0.462</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">GRU (clean)</th>
+<td>4.72 [3.10, 12.05]</td>
+<td>-0.286 [-0.710, -0.029]</td>
+<td>0.875</td>
+<td>0.055</td>
+<td>0.060</td>
+<td>0.615</td>
+<td>0.110</td>
+<td>0.615</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Stacked ensemble (clean)</th>
+<td>5.60 [3.09, 18.53]</td>
+<td>-0.241 [-0.652, 0.002]</td>
+<td>0.873</td>
+<td>0.053</td>
+<td>0.045</td>
+<td>0.462</td>
+<td>0.082</td>
+<td>0.462</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ridge (full)</th>
+<td>17.85 [4.80, 54.14]</td>
+<td>0.080 [0.003, 0.204]</td>
+<td>0.910</td>
+<td>0.043</td>
+<td>0.053</td>
+<td>0.538</td>
+<td>0.096</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Lasso (full)</th>
+<td>13.67 [3.43, 45.24]</td>
+<td>0.029 [-0.118, 0.182]</td>
+<td>0.875</td>
+<td>0.046</td>
+<td>0.053</td>
+<td>0.538</td>
+<td>0.096</td>
+<td>0.538</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Elastic net (full)</th>
+<td>14.97 [4.15, 47.48]</td>
+<td>0.066 [-0.050, 0.223]</td>
+<td>0.896</td>
+<td>0.044</td>
+<td>0.053</td>
+<td>0.538</td>
+<td>0.096</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Spline ridge (full)</th>
+<td>8.92 [3.03, 34.18]</td>
+<td>0.016 [-0.029, 0.072]</td>
+<td>0.857</td>
+<td>0.050</td>
+<td>0.045</td>
+<td>0.462</td>
+<td>0.082</td>
+<td>0.462</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random forest (full)</th>
+<td>14.87 [3.81, 47.79]</td>
+<td>0.016 [-0.090, 0.099]</td>
+<td>0.851</td>
+<td>0.048</td>
+<td>0.053</td>
+<td>0.538</td>
+<td>0.096</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (full)</th>
+<td>21.02 [6.57, 59.27]</td>
+<td>0.088 [-0.037, 0.237]</td>
+<td>0.917</td>
+<td>0.041</td>
+<td>0.060</td>
+<td>0.615</td>
+<td>0.110</td>
+<td>0.615</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (full)</th>
+<td>12.23 [4.48, 42.91]</td>
+<td>0.006 [-0.191, 0.166]</td>
+<td>0.897</td>
+<td>0.044</td>
+<td>0.053</td>
+<td>0.538</td>
+<td>0.096</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">XGBoost (full)</th>
+<td>20.09 [6.25, 57.29]</td>
+<td>0.077 [-0.068, 0.235]</td>
+<td>0.911</td>
+<td>0.041</td>
+<td>0.060</td>
+<td>0.615</td>
+<td>0.110</td>
+<td>0.615</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CatBoost (full)</th>
+<td>21.21 [6.70, 59.60]</td>
+<td>0.090 [-0.026, 0.252]</td>
+<td>0.924</td>
+<td>0.040</td>
+<td>0.075</td>
+<td>0.769</td>
+<td>0.137</td>
+<td>0.769</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EBM (full)</th>
+<td>18.28 [5.39, 54.05]</td>
+<td>0.074 [-0.013, 0.186]</td>
+<td>0.902</td>
+<td>0.041</td>
+<td>0.060</td>
+<td>0.615</td>
+<td>0.110</td>
+<td>0.615</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">GRU (full)</th>
+<td>4.89 [2.87, 14.54]</td>
+<td>-0.044 [-0.141, 0.028]</td>
+<td>0.862</td>
+<td>0.052</td>
+<td>0.038</td>
+<td>0.385</td>
+<td>0.068</td>
+<td>0.385</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Stacked ensemble (full)</th>
+<td>15.64 [5.27, 51.73]</td>
+<td>-0.025 [-0.346, 0.220]</td>
+<td>0.910</td>
+<td>0.045</td>
+<td>0.053</td>
+<td>0.538</td>
+<td>0.096</td>
+<td>0.538</td>
+</tr>
+<tr class="odd">
+<th rowspan="26" data-quarto-table-cell-role="th" data-valign="top">2</th>
+<th data-quarto-table-cell-role="th">Persistence</th>
+<td>2.57 [1.69, 5.13]</td>
+<td></td>
+<td>0.766</td>
+<td>0.094</td>
+<td>0.063</td>
+<td>0.346</td>
+<td>0.107</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EDI momentum</th>
+<td>11.24 [5.87, 25.03]</td>
+<td>0.086 [0.049, 0.126]</td>
+<td>0.908</td>
+<td>0.075</td>
+<td>0.121</td>
+<td>0.577</td>
+<td>0.200</td>
+<td>0.769</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ridge (clean)</th>
+<td>5.15 [2.57, 12.11]</td>
+<td>0.038 [-0.019, 0.117]</td>
+<td>0.850</td>
+<td>0.087</td>
+<td>0.081</td>
+<td>0.385</td>
+<td>0.133</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Lasso (clean)</th>
+<td>4.57 [2.09, 11.51]</td>
+<td>0.018 [-0.034, 0.083]</td>
+<td>0.813</td>
+<td>0.090</td>
+<td>0.073</td>
+<td>0.346</td>
+<td>0.120</td>
+<td>0.615</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Elastic net (clean)</th>
+<td>4.97 [2.39, 12.02]</td>
+<td>0.028 [-0.042, 0.120]</td>
+<td>0.836</td>
+<td>0.087</td>
+<td>0.073</td>
+<td>0.346</td>
+<td>0.120</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Spline ridge (clean)</th>
+<td>3.74 [2.17, 9.91]</td>
+<td>-0.024 [-0.146, 0.073]</td>
+<td>0.809</td>
+<td>0.094</td>
+<td>0.073</td>
+<td>0.346</td>
+<td>0.120</td>
+<td>0.385</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random forest (clean)</th>
+<td>3.79 [2.39, 9.02]</td>
+<td>-0.029 [-0.145, 0.059]</td>
+<td>0.829</td>
+<td>0.090</td>
+<td>0.089</td>
+<td>0.423</td>
+<td>0.147</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (clean)</th>
+<td>4.15 [2.25, 12.15]</td>
+<td>0.007 [-0.074, 0.085]</td>
+<td>0.813</td>
+<td>0.089</td>
+<td>0.081</td>
+<td>0.385</td>
+<td>0.133</td>
+<td>0.615</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (clean)</th>
+<td>3.70 [1.98, 10.57]</td>
+<td>-0.047 [-0.208, 0.061]</td>
+<td>0.789</td>
+<td>0.093</td>
+<td>0.056</td>
+<td>0.269</td>
+<td>0.093</td>
+<td>0.385</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">XGBoost (clean)</th>
+<td>4.58 [2.30, 13.54]</td>
+<td>-0.014 [-0.157, 0.094]</td>
+<td>0.813</td>
+<td>0.090</td>
+<td>0.065</td>
+<td>0.308</td>
+<td>0.107</td>
+<td>0.462</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CatBoost (clean)</th>
+<td>5.39 [3.15, 14.80]</td>
+<td>0.032 [-0.038, 0.107]</td>
+<td>0.870</td>
+<td>0.084</td>
+<td>0.089</td>
+<td>0.423</td>
+<td>0.147</td>
+<td>0.615</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EBM (clean)</th>
+<td>3.39 [1.73, 9.86]</td>
+<td>-0.123 [-0.390, 0.035]</td>
+<td>0.733</td>
+<td>0.110</td>
+<td>0.073</td>
+<td>0.346</td>
+<td>0.120</td>
+<td>0.538</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">GRU (clean)</th>
+<td>4.28 [2.88, 8.77]</td>
+<td>-0.059 [-0.172, 0.039]</td>
+<td>0.859</td>
+<td>0.094</td>
+<td>0.113</td>
+<td>0.538</td>
+<td>0.187</td>
+<td>0.692</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Stacked ensemble (clean)</th>
+<td>4.92 [3.19, 11.33]</td>
+<td>-0.096 [-0.363, 0.070]</td>
+<td>0.883</td>
+<td>0.088</td>
+<td>0.105</td>
+<td>0.500</td>
+<td>0.173</td>
+<td>0.615</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ridge (full)</th>
+<td>7.98 [3.26, 20.19]</td>
+<td>0.065 [-0.014, 0.162]</td>
+<td>0.863</td>
+<td>0.082</td>
+<td>0.081</td>
+<td>0.385</td>
+<td>0.133</td>
+<td>0.462</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Lasso (full)</th>
+<td>6.05 [2.31, 16.49]</td>
+<td>0.016 [-0.113, 0.130]</td>
+<td>0.831</td>
+<td>0.088</td>
+<td>0.089</td>
+<td>0.423</td>
+<td>0.147</td>
+<td>0.462</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Elastic net (full)</th>
+<td>7.30 [2.80, 19.79]</td>
+<td>0.046 [-0.057, 0.154]</td>
+<td>0.848</td>
+<td>0.084</td>
+<td>0.097</td>
+<td>0.462</td>
+<td>0.160</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Spline ridge (full)</th>
+<td>5.20 [2.68, 15.33]</td>
+<td>-0.040 [-0.242, 0.095]</td>
+<td>0.850</td>
+<td>0.092</td>
+<td>0.073</td>
+<td>0.346</td>
+<td>0.120</td>
+<td>0.462</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random forest (full)</th>
+<td>6.28 [3.67, 14.73]</td>
+<td>0.033 [-0.069, 0.105]</td>
+<td>0.867</td>
+<td>0.084</td>
+<td>0.121</td>
+<td>0.577</td>
+<td>0.200</td>
+<td>0.692</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (full)</th>
+<td>7.55 [3.84, 20.00]</td>
+<td>0.045 [-0.059, 0.150]</td>
+<td>0.857</td>
+<td>0.084</td>
+<td>0.097</td>
+<td>0.462</td>
+<td>0.160</td>
+<td>0.615</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (full)</th>
+<td>6.79 [3.18, 16.74]</td>
+<td>0.022 [-0.099, 0.131]</td>
+<td>0.839</td>
+<td>0.087</td>
+<td>0.105</td>
+<td>0.500</td>
+<td>0.173</td>
+<td>0.615</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">XGBoost (full)</th>
+<td>9.68 [4.16, 25.36]</td>
+<td>0.072 [-0.038, 0.190]</td>
+<td>0.858</td>
+<td>0.082</td>
+<td>0.089</td>
+<td>0.423</td>
+<td>0.147</td>
+<td>0.615</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CatBoost (full)</th>
+<td>7.64 [3.89, 17.32]</td>
+<td>0.053 [-0.045, 0.148]</td>
+<td>0.887</td>
+<td>0.081</td>
+<td>0.129</td>
+<td>0.615</td>
+<td>0.213</td>
+<td>0.846</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EBM (full)</th>
+<td>7.39 [2.23, 19.40]</td>
+<td>0.004 [-0.122, 0.125]</td>
+<td>0.797</td>
+<td>0.096</td>
+<td>0.065</td>
+<td>0.308</td>
+<td>0.107</td>
+<td>0.462</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">GRU (full)</th>
+<td>3.57 [2.47, 6.43]</td>
+<td>-0.064 [-0.142, 0.002]</td>
+<td>0.860</td>
+<td>0.097</td>
+<td>0.081</td>
+<td>0.385</td>
+<td>0.133</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Stacked ensemble (full)</th>
+<td>7.20 [3.43, 17.26]</td>
+<td>-0.267 [-0.808, 0.019]</td>
+<td>0.884</td>
+<td>0.095</td>
+<td>0.097</td>
+<td>0.462</td>
+<td>0.160</td>
+<td>0.615</td>
+</tr>
+<tr class="odd">
+<th rowspan="26" data-quarto-table-cell-role="th" data-valign="top">3</th>
+<th data-quarto-table-cell-role="th">Persistence</th>
+<td>2.12 [1.40, 3.87]</td>
+<td></td>
+<td>0.734</td>
+<td>0.135</td>
+<td>0.083</td>
+<td>0.263</td>
+<td>0.126</td>
+<td>0.462</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EDI momentum</th>
+<td>7.37 [4.17, 16.15]</td>
+<td>0.113 [0.060, 0.167]</td>
+<td>0.895</td>
+<td>0.108</td>
+<td>0.172</td>
+<td>0.526</td>
+<td>0.260</td>
+<td>0.846</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ridge (clean)</th>
+<td>3.62 [2.35, 7.82]</td>
+<td>0.041 [-0.031, 0.130]</td>
+<td>0.838</td>
+<td>0.123</td>
+<td>0.121</td>
+<td>0.368</td>
+<td>0.182</td>
+<td>0.692</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Lasso (clean)</th>
+<td>2.92 [1.92, 6.35]</td>
+<td>0.022 [-0.042, 0.103]</td>
+<td>0.806</td>
+<td>0.128</td>
+<td>0.095</td>
+<td>0.289</td>
+<td>0.143</td>
+<td>0.615</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Elastic net (clean)</th>
+<td>3.45 [2.19, 7.66]</td>
+<td>0.045 [-0.015, 0.129]</td>
+<td>0.831</td>
+<td>0.125</td>
+<td>0.103</td>
+<td>0.316</td>
+<td>0.156</td>
+<td>0.692</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Spline ridge (clean)</th>
+<td>3.24 [1.98, 8.28]</td>
+<td>-0.056 [-0.275, 0.090]</td>
+<td>0.799</td>
+<td>0.137</td>
+<td>0.103</td>
+<td>0.316</td>
+<td>0.156</td>
+<td>0.462</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random forest (clean)</th>
+<td>3.08 [2.05, 6.49]</td>
+<td>-0.024 [-0.148, 0.079]</td>
+<td>0.813</td>
+<td>0.129</td>
+<td>0.129</td>
+<td>0.395</td>
+<td>0.195</td>
+<td>0.615</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (clean)</th>
+<td>3.40 [2.12, 7.97]</td>
+<td>0.010 [-0.095, 0.120]</td>
+<td>0.822</td>
+<td>0.128</td>
+<td>0.112</td>
+<td>0.342</td>
+<td>0.169</td>
+<td>0.692</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (clean)</th>
+<td>3.46 [2.02, 9.02]</td>
+<td>-0.018 [-0.200, 0.126]</td>
+<td>0.794</td>
+<td>0.131</td>
+<td>0.121</td>
+<td>0.368</td>
+<td>0.182</td>
+<td>0.615</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">XGBoost (clean)</th>
+<td>3.51 [2.20, 9.00]</td>
+<td>-0.027 [-0.211, 0.111]</td>
+<td>0.821</td>
+<td>0.129</td>
+<td>0.129</td>
+<td>0.395</td>
+<td>0.195</td>
+<td>0.692</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CatBoost (clean)</th>
+<td>3.91 [2.59, 8.14]</td>
+<td>0.036 [-0.040, 0.120]</td>
+<td>0.857</td>
+<td>0.121</td>
+<td>0.129</td>
+<td>0.395</td>
+<td>0.195</td>
+<td>0.692</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EBM (clean)</th>
+<td>2.39 [1.41, 6.28]</td>
+<td>-0.288 [-0.640, -0.080]</td>
+<td>0.698</td>
+<td>0.192</td>
+<td>0.103</td>
+<td>0.316</td>
+<td>0.156</td>
+<td>0.538</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">GRU (clean)</th>
+<td>3.33 [2.18, 6.25]</td>
+<td>-0.066 [-0.190, 0.054]</td>
+<td>0.821</td>
+<td>0.142</td>
+<td>0.147</td>
+<td>0.447</td>
+<td>0.221</td>
+<td>0.692</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Stacked ensemble (clean)</th>
+<td>3.60 [2.46, 6.97]</td>
+<td>-0.172 [-0.471, 0.025]</td>
+<td>0.851</td>
+<td>0.138</td>
+<td>0.138</td>
+<td>0.421</td>
+<td>0.208</td>
+<td>0.692</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ridge (full)</th>
+<td>5.39 [2.61, 13.89]</td>
+<td>0.062 [-0.023, 0.152]</td>
+<td>0.845</td>
+<td>0.119</td>
+<td>0.129</td>
+<td>0.395</td>
+<td>0.195</td>
+<td>0.615</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Lasso (full)</th>
+<td>4.41 [2.14, 10.73]</td>
+<td>0.033 [-0.079, 0.134]</td>
+<td>0.830</td>
+<td>0.123</td>
+<td>0.129</td>
+<td>0.395</td>
+<td>0.195</td>
+<td>0.538</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Elastic net (full)</th>
+<td>4.68 [2.36, 11.50]</td>
+<td>0.053 [-0.026, 0.136]</td>
+<td>0.843</td>
+<td>0.120</td>
+<td>0.112</td>
+<td>0.342</td>
+<td>0.169</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Spline ridge (full)</th>
+<td>3.69 [2.23, 9.12]</td>
+<td>-0.067 [-0.335, 0.096]</td>
+<td>0.829</td>
+<td>0.135</td>
+<td>0.095</td>
+<td>0.289</td>
+<td>0.143</td>
+<td>0.462</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random forest (full)</th>
+<td>4.34 [2.78, 9.01]</td>
+<td>0.003 [-0.178, 0.117]</td>
+<td>0.867</td>
+<td>0.120</td>
+<td>0.155</td>
+<td>0.474</td>
+<td>0.234</td>
+<td>0.692</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (full)</th>
+<td>5.36 [2.72, 14.22]</td>
+<td>0.055 [-0.073, 0.172]</td>
+<td>0.852</td>
+<td>0.119</td>
+<td>0.112</td>
+<td>0.342</td>
+<td>0.169</td>
+<td>0.615</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (full)</th>
+<td>4.14 [2.34, 10.51]</td>
+<td>-0.000 [-0.166, 0.123]</td>
+<td>0.834</td>
+<td>0.124</td>
+<td>0.121</td>
+<td>0.368</td>
+<td>0.182</td>
+<td>0.538</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">XGBoost (full)</th>
+<td>5.40 [2.77, 14.36]</td>
+<td>0.054 [-0.103, 0.182]</td>
+<td>0.854</td>
+<td>0.118</td>
+<td>0.129</td>
+<td>0.395</td>
+<td>0.195</td>
+<td>0.615</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CatBoost (full)</th>
+<td>4.86 [2.84, 10.75]</td>
+<td>0.065 [-0.018, 0.142]</td>
+<td>0.865</td>
+<td>0.115</td>
+<td>0.129</td>
+<td>0.395</td>
+<td>0.195</td>
+<td>0.692</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EBM (full)</th>
+<td>3.84 [1.73, 10.93]</td>
+<td>-0.308 [-0.741, -0.048]</td>
+<td>0.762</td>
+<td>0.197</td>
+<td>0.086</td>
+<td>0.263</td>
+<td>0.130</td>
+<td>0.462</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">GRU (full)</th>
+<td>2.95 [2.09, 5.10]</td>
+<td>-0.085 [-0.179, 0.006]</td>
+<td>0.838</td>
+<td>0.149</td>
+<td>0.121</td>
+<td>0.368</td>
+<td>0.182</td>
+<td>0.615</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Stacked ensemble (full)</th>
+<td>4.10 [2.76, 8.73]</td>
+<td>-0.247 [-0.677, 0.013]</td>
+<td>0.874</td>
+<td>0.138</td>
+<td>0.129</td>
+<td>0.395</td>
+<td>0.195</td>
+<td>0.615</td>
+</tr>
+<tr class="odd">
+<th rowspan="26" data-quarto-table-cell-role="th" data-valign="top">5</th>
+<th data-quarto-table-cell-role="th">Persistence</th>
+<td>1.80 [1.34, 2.75]</td>
+<td></td>
+<td>0.725</td>
+<td>0.200</td>
+<td>0.088</td>
+<td>0.179</td>
+<td>0.118</td>
+<td>0.417</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EDI momentum</th>
+<td>4.63 [2.85, 8.88]</td>
+<td>0.127 [0.056, 0.189]</td>
+<td>0.896</td>
+<td>0.159</td>
+<td>0.245</td>
+<td>0.429</td>
+<td>0.312</td>
+<td>0.750</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ridge (clean)</th>
+<td>2.93 [1.94, 5.32]</td>
+<td>0.046 [-0.023, 0.125]</td>
+<td>0.820</td>
+<td>0.188</td>
+<td>0.163</td>
+<td>0.286</td>
+<td>0.208</td>
+<td>0.667</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Lasso (clean)</th>
+<td>2.72 [1.73, 5.65]</td>
+<td>0.028 [-0.071, 0.128]</td>
+<td>0.797</td>
+<td>0.190</td>
+<td>0.163</td>
+<td>0.286</td>
+<td>0.208</td>
+<td>0.583</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Elastic net (clean)</th>
+<td>2.81 [1.85, 5.53]</td>
+<td>0.042 [-0.040, 0.131]</td>
+<td>0.812</td>
+<td>0.187</td>
+<td>0.163</td>
+<td>0.286</td>
+<td>0.208</td>
+<td>0.667</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Spline ridge (clean)</th>
+<td>2.33 [1.68, 4.53]</td>
+<td>-0.039 [-0.184, 0.074]</td>
+<td>0.788</td>
+<td>0.205</td>
+<td>0.143</td>
+<td>0.250</td>
+<td>0.182</td>
+<td>0.417</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random forest (clean)</th>
+<td>2.56 [1.84, 4.37]</td>
+<td>-0.023 [-0.146, 0.074]</td>
+<td>0.809</td>
+<td>0.191</td>
+<td>0.143</td>
+<td>0.250</td>
+<td>0.182</td>
+<td>0.667</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (clean)</th>
+<td>4.21 [2.32, 9.05]</td>
+<td>0.065 [-0.028, 0.171]</td>
+<td>0.812</td>
+<td>0.183</td>
+<td>0.184</td>
+<td>0.321</td>
+<td>0.234</td>
+<td>0.583</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (clean)</th>
+<td>3.53 [1.94, 7.50]</td>
+<td>0.054 [-0.035, 0.151]</td>
+<td>0.802</td>
+<td>0.185</td>
+<td>0.153</td>
+<td>0.268</td>
+<td>0.195</td>
+<td>0.667</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">XGBoost (clean)</th>
+<td>2.56 [1.73, 5.27]</td>
+<td>0.007 [-0.100, 0.104]</td>
+<td>0.793</td>
+<td>0.193</td>
+<td>0.122</td>
+<td>0.214</td>
+<td>0.156</td>
+<td>0.667</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CatBoost (clean)</th>
+<td>3.00 [2.05, 5.68]</td>
+<td>0.041 [-0.037, 0.126]</td>
+<td>0.825</td>
+<td>0.184</td>
+<td>0.163</td>
+<td>0.286</td>
+<td>0.208</td>
+<td>0.667</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EBM (clean)</th>
+<td>1.74 [1.12, 3.46]</td>
+<td>-0.155 [-0.306, -0.026]</td>
+<td>0.662</td>
+<td>0.324</td>
+<td>0.122</td>
+<td>0.214</td>
+<td>0.156</td>
+<td>0.417</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">GRU (clean)</th>
+<td>2.47 [1.62, 4.99]</td>
+<td>-0.047 [-0.165, 0.087]</td>
+<td>0.773</td>
+<td>0.220</td>
+<td>0.184</td>
+<td>0.321</td>
+<td>0.234</td>
+<td>0.500</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Stacked ensemble (clean)</th>
+<td>3.01 [2.19, 5.19]</td>
+<td>-0.032 [-0.166, 0.072]</td>
+<td>0.838</td>
+<td>0.189</td>
+<td>0.214</td>
+<td>0.375</td>
+<td>0.273</td>
+<td>0.833</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Ridge (full)</th>
+<td>3.84 [2.49, 7.36]</td>
+<td>0.079 [0.013, 0.153]</td>
+<td>0.853</td>
+<td>0.175</td>
+<td>0.184</td>
+<td>0.321</td>
+<td>0.234</td>
+<td>0.583</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Lasso (full)</th>
+<td>3.97 [2.41, 8.00]</td>
+<td>0.081 [-0.052, 0.183]</td>
+<td>0.860</td>
+<td>0.171</td>
+<td>0.245</td>
+<td>0.429</td>
+<td>0.312</td>
+<td>0.583</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Elastic net (full)</th>
+<td>3.86 [2.51, 7.60]</td>
+<td>0.078 [-0.012, 0.163]</td>
+<td>0.861</td>
+<td>0.172</td>
+<td>0.204</td>
+<td>0.357</td>
+<td>0.260</td>
+<td>0.583</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Spline ridge (full)</th>
+<td>2.96 [2.05, 5.79]</td>
+<td>-0.028 [-0.220, 0.106]</td>
+<td>0.830</td>
+<td>0.196</td>
+<td>0.143</td>
+<td>0.250</td>
+<td>0.182</td>
+<td>0.417</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Random forest (full)</th>
+<td>4.44 [2.67, 8.34]</td>
+<td>0.086 [-0.068, 0.211]</td>
+<td>0.863</td>
+<td>0.171</td>
+<td>0.235</td>
+<td>0.411</td>
+<td>0.299</td>
+<td>0.750</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">LightGBM (full)</th>
+<td>5.02 [2.90, 10.14]</td>
+<td>0.110 [-0.006, 0.220]</td>
+<td>0.867</td>
+<td>0.167</td>
+<td>0.235</td>
+<td>0.411</td>
+<td>0.299</td>
+<td>0.667</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">LightGBM (depth 1) (full)</th>
+<td>4.00 [2.32, 8.04]</td>
+<td>0.063 [-0.062, 0.171]</td>
+<td>0.839</td>
+<td>0.176</td>
+<td>0.194</td>
+<td>0.339</td>
+<td>0.247</td>
+<td>0.583</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">XGBoost (full)</th>
+<td>4.79 [2.79, 9.52]</td>
+<td>0.096 [-0.017, 0.199]</td>
+<td>0.861</td>
+<td>0.169</td>
+<td>0.204</td>
+<td>0.357</td>
+<td>0.260</td>
+<td>0.583</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CatBoost (full)</th>
+<td>4.29 [2.53, 8.22]</td>
+<td>0.092 [0.017, 0.167]</td>
+<td>0.847</td>
+<td>0.171</td>
+<td>0.194</td>
+<td>0.339</td>
+<td>0.247</td>
+<td>0.667</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">EBM (full)</th>
+<td>2.42 [1.47, 5.30]</td>
+<td>-0.309 [-0.652, -0.078]</td>
+<td>0.739</td>
+<td>0.321</td>
+<td>0.112</td>
+<td>0.196</td>
+<td>0.143</td>
+<td>0.417</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">GRU (full)</th>
+<td>2.84 [1.84, 5.64]</td>
+<td>-0.030 [-0.195, 0.124]</td>
+<td>0.808</td>
+<td>0.205</td>
+<td>0.173</td>
+<td>0.304</td>
+<td>0.221</td>
+<td>0.333</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Stacked ensemble (full)</th>
+<td>4.41 [2.70, 8.29]</td>
+<td>-0.003 [-0.309, 0.197]</td>
+<td>0.869</td>
+<td>0.176</td>
+<td>0.214</td>
+<td>0.375</td>
+<td>0.273</td>
+<td>0.583</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
