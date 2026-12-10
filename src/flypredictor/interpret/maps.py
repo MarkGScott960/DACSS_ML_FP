@@ -7,15 +7,15 @@ Input contract: a long table with one row per country x horizon x model x stage
     country_text_id, country_name, k, model, stage, p, lo, hi
 
 * ``model``: ``"ridge_clean"`` or ``"ridge_full"`` (any labels work; ``MODEL_LABEL`` names the known ones)
-* ``stage``: ``"onset"`` (democracy not in a recognised episode; P(ERT recognises an episode within k years))
-  or ``"in_episode"`` (democracy inside a recognised episode; P(breakdown within k years))
+* ``stage``: ``"onset"`` (democracy not in a recognized episode; P(ERT recognizes an episode within k years))
+  or ``"in_episode"`` (democracy inside a recognized episode; P(breakdown within k years))
 * ``lo`` / ``hi``: 95% country-clustered bootstrap interval
 
 Geometry: Natural Earth 1:110m admin-0 countries (public domain), recoded to V-Dem
 ``country_text_id`` and bundled in ``assets/`` so no download or GIS library is needed.
 Small states that 1:110m drops (Cabo Verde, Mauritius, Malta, ...) are drawn as dots.
 
-Colour: both stages use the same probability bins on an ordinal scale, blue for onset risk
+Color: both stages use the same probability bins on an ordinal scale, blue for onset risk
 and orange for in-episode breakdown risk (two sequential contexts, two hues); grey = not scored.
 """
 
@@ -42,10 +42,31 @@ TEXT_2 = "#666666"
 # Model identity (shared with talk_figures): violet = ridge clean, aqua = ridge full. Not blue/orange, which the
 # map uses for the two stages.
 MODEL_COLOUR = {"ridge_clean": "#6a4ce2", "ridge_full": "#00b894"}
+SURFACE = "#ffffff"
+
+_THEMES = {
+    "light": dict(BLUE=list(BLUE), ORANGE=list(ORANGE), NOT_SCORED=NOT_SCORED, BORDER=BORDER, TEXT=TEXT, TEXT_2=TEXT_2,
+                  SURFACE="#ffffff", MODEL_COLOUR={"ridge_clean": "#6a4ce2", "ridge_full": "#00b894"}),
+    # Dark surface: low risk recedes into the background (dark step), high risk is brightest.
+    "dark": dict(BLUE=["#1b64be", "#2370cd", "#338ced", "#6aabf1", "#9dc8f7", "#cce3fd"],
+                 ORANGE=["#a8461a", "#c9551a", "#e76624", "#f68a52", "#f9ad84", "#fcd2b8"],
+                 NOT_SCORED="#383838", BORDER="#191919", TEXT="#efefef", TEXT_2="#9c9c9c", SURFACE="#191919",
+                 MODEL_COLOUR={"ridge_clean": "#9887ef", "ridge_full": "#00a888"}),
+}
+
+
+def set_theme(name: str = "light") -> None:
+    """Light (default) or dark (noir slide deck) colors for every map and interval plot."""
+    g = globals()
+    for key, val in _THEMES[name].items():
+        if key == "MODEL_COLOUR":
+            MODEL_COLOUR.clear(); MODEL_COLOUR.update(val)
+        else:
+            g[key] = list(val) if isinstance(val, list) else val
 
 MODEL_LABEL = {"ridge_clean": "Ridge, clean features (H1 model)",
-               "ridge_full": "Ridge, full features (adds the EDI's own trajectory)"}
-STAGE_LABEL = {"onset": "Onset risk: ERT recognises an autocratization episode",
+               "ridge_full": "Ridge, full features (adds the democracy score's own trend)"}
+STAGE_LABEL = {"onset": "Onset risk: ERT recognizes an autocratization episode",
                "in_episode": "Already in an episode: breakdown of democracy"}
 
 
@@ -126,7 +147,7 @@ def _legend(fig, ax_anchor, ramp, title, x0) -> None:
 
 
 def static_map(risk: pd.DataFrame, k: int, models=("ridge_clean", "ridge_full"), origin: int = 2025,
-               path: str | Path | None = None, dpi: int = 200):
+               path: str | Path | None = None, dpi: int = 200, title: bool = True):
     """Side-by-side world maps (one panel per model) for horizon ``k``. Returns the figure."""
     import matplotlib.pyplot as plt
 
@@ -135,15 +156,17 @@ def static_map(risk: pd.DataFrame, k: int, models=("ridge_clean", "ridge_full"),
     for ax, m in zip(np.atleast_1d(axes), models):
         sub = risk[(risk.k == k) & (risk.model == m)]
         _draw_panel(ax, sub, MODEL_LABEL.get(m, m))
-    fig.suptitle(f"Model output, origin {origin}: probability of each event within {k} year{'s' if k > 1 else ''} "
-                 f"(grey: not scored, i.e. not a democracy in {origin})", x=0.01, ha="left", fontsize=11, color=TEXT)
-    _legend(fig, None, BLUE, "Democracies not in an episode: P(ERT recognises an autocratization episode)", 0.01)
+    if title:
+        fig.suptitle(f"Model output, origin {origin}: probability of each event within {k} year{'s' if k > 1 else ''} "
+                     f"(grey: not scored, i.e. not a democracy in {origin})", x=0.01, ha="left", fontsize=11,
+                     color=TEXT)
+    _legend(fig, None, BLUE, "Democracies not in an episode: P(ERT recognizes an autocratization episode)", 0.01)
     _legend(fig, None, ORANGE, "Democracies already in an episode: P(breakdown of democracy)", 0.51)
     fig.text(0.01, 0.008, "Episode status from ERT v16, not from this model. Intervals: see the interval plot. "
              "Small states drawn as dots. Map: Natural Earth 1:110m.", ha="left", va="bottom", fontsize=7, color=TEXT_2)
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.88, bottom=0.17, wspace=0.03)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.88 if title else 0.93, bottom=0.17, wspace=0.03)
     if path is not None:
-        fig.savefig(path, dpi=dpi, facecolor="white")
+        fig.savefig(path, dpi=dpi, facecolor=SURFACE)
     return fig
 
 
@@ -178,7 +201,7 @@ def interval_plot(risk: pd.DataFrame, k: int, models=("ridge_clean", "ridge_full
             y = gm.country_text_id.map(ys).to_numpy() + (j - (len(models) - 1) / 2) * 0.28
             col = colours[m]
             ax.hlines(y, gm.lo, gm.hi, color=col, lw=1.6, alpha=0.75)
-            ax.scatter(gm.p, y, s=26, color=col, edgecolors="white", linewidths=0.8, zorder=3,
+            ax.scatter(gm.p, y, s=26, color=col, edgecolors=SURFACE, linewidths=0.8, zorder=3,
                        label=MODEL_LABEL.get(m, m))
         ax.set_yticks(range(len(ys)), [str(names.get(c, c))[:28] for c in ys], fontsize=7.5, color=TEXT)
         ax.set_xlim(0, 1)
@@ -194,7 +217,7 @@ def interval_plot(risk: pd.DataFrame, k: int, models=("ridge_clean", "ridge_full
     axes[0, 0].legend(frameon=False, fontsize=7.5, loc="lower right")
     fig.tight_layout()
     if path is not None:
-        fig.savefig(path, dpi=dpi, facecolor="white")
+        fig.savefig(path, dpi=dpi, facecolor=SURFACE)
     return fig
 
 
@@ -210,7 +233,7 @@ def _stepped(ramp: list[str]) -> list:
 
 
 def _hover(r) -> str:
-    what = "P(episode recognised)" if r.stage == "onset" else "P(breakdown, already in episode)"
+    what = "P(episode recognized)" if r.stage == "onset" else "P(breakdown, already in episode)"
     return (f"<b>{r.country_name}</b><br>{what} within {int(r.k)} yr: <b>{100 * r.p:.1f}%</b>"
             f"<br>95% interval {100 * r.lo:.1f}% to {100 * r.hi:.1f}%")
 
@@ -273,9 +296,9 @@ def interactive_map(risk: pd.DataFrame, ks=(1, 2, 5), models=("ridge_clean", "ri
         title=dict(text=f"Model output, origin {origin}. Grey: not scored (not a democracy). "
                         f"Episode status from ERT v16. Hover for the estimate and its 95% interval.",
                    x=0.01, y=0.98, font=dict(size=13, color=TEXT)),
-        margin=dict(l=10, r=10, t=90, b=10), height=520, paper_bgcolor="white",
+        margin=dict(l=10, r=10, t=90, b=10), height=520, paper_bgcolor=SURFACE,
         font=dict(family="Arial, sans-serif", color=TEXT))
-    fig.update_geos(visible=False, projection_type="natural earth", lataxis_range=[-58, 85], bgcolor="white")
+    fig.update_geos(visible=False, projection_type="natural earth", lataxis_range=[-58, 85], bgcolor=SURFACE)
     if path is not None:
         write_offline_html(fig, path)
     return fig

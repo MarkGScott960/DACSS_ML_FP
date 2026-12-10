@@ -7,6 +7,7 @@ Forecasting, for the world's democracies, whether a backsliding episode will beg
 * **Plan of record:** [`docs/plan_of_record.md`](docs/plan_of_record.md)
 * **Decisions** (none pending; ready to freeze): [`docs/decisions_log.md`](docs/decisions_log.md)
 * **Progress:** [`docs/progress_log.md`](docs/progress_log.md)
+* **After the course:** [`docs/roadmap.md`](docs/roadmap.md)
 * **Pre-registration (draft):** [`prereg/preregistration.md`](prereg/preregistration.md)
 
 **Current phase (2026-12-08):** every model run and the locked test scored once (`locked-run`); robustness notebooks 30-33 run. Headline: the one confirmatory hypothesis (H1) is **not supported**. Clean ridge ranks onsets well above chance (PR-AUC / base rate 5.1 at *k* = 1), but its Brier skill over persistence has intervals that include 0 at *k* = 1 and 2. Now: present-day map with both ridge models (34), talk figures (40), then the paper.

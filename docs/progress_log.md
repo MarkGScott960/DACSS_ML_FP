@@ -219,3 +219,4 @@ Files: `results/dev/power/mde.csv`, `power_table.csv`, `stand_in_check.csv`. β 
 
 **Next.** Mark: run 34 -> 40, commit. Then the 5-minute deck, the 60-minute talk, the paper.
 
+**Logged (2026-12-09).** D-40: no macroeconomic controls. Every macro series in V-Dem v16 (`e_gdppc`, `e_miinflat`, trade, resource income, civil war) ends before 2020, so none covers the locked window; the locked test was already scored, so nothing is added. Stated as a limitation in the paper, with a WDI-chained GDP series and a 1960-onward inflation arm as future work (note D-40).

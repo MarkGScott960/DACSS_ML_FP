@@ -1,0 +1,108 @@
+---
+# Speaker script and timing: five-minute-talk-script.md (same folder).
+title: "Divining Democratic Decline Deploying V-Dem Data"
+subtitle: "Can warning signs forecast democratic backsliding?"
+author: "Mark Scott"
+institute: "DACSS 756 Machine Learning | UMass Amherst | December 2026"
+format:
+  revealjs:
+    theme: [default, talk-theme.scss]
+    width: 1600
+    height: 900
+    margin: 0.06
+    slide-number: c/t
+    footer: "Mark Scott | DACSS 756 | Forecasting democratic backsliding"
+    embed-resources: true
+    hash-type: number
+    controls: false
+    progress: true
+    transition: none
+    background-transition: none
+    center: false
+---
+
+
+## The data: 1,707 test rows, 53 positives, one shot
+
+- Predictors: V-Dem v16 (1789-2025), 59 warning-sign indicators
+- Outcome: does an autocratization episode (a sustained fall in the EDI) start within *k* years? 1,707 country-years in the locked test, 53 positives (3%). Table shows *k* = 1.
+
+
+| Country | Year | Polarization | Political violence | Courts check the executive (0-1) | Legislature checks the executive (0-1) | [Democracy score, EDI (0-1)]{.edicol} | [Backsliding starts next year?]{.labelcol} |
+|---|---|---|---|---|---|---|---|
+| Sweden | 2024 | -0.67 | -1.56 | 0.98 | 0.99 | [0.88]{.edicol} | [0]{.labelcol} |
+| Poland | 2015 | 1.80 | -1.18 | 0.87 | 0.85 | [0.88]{.edicol} | [1]{.labelcol} |
+| United States | 2024 | 1.94 | 0.33 | 0.90 | 0.86 | [0.84]{.edicol} | [1]{.labelcol} |
+| ... 1,704 more test rows | | | | | | | ... 97% zeros |
+: {.toy}
+
+::: {.timeline}
+::: {.seg .tune}
+**Tune: 1970-2004**
+2 baselines and 11 model classes (penalized logits, random forests, gradient boosting, an EBM, a GRU), each with the same 39-configuration budget. Rolling-origin folds, not random k-fold, so no peeking at the future.
+:::
+::: {.seg .lock}
+**Locked test: 2005-2024**
+Scored once, after the code was frozen. Labels rebuilt year by year, as they could have been known at the time.
+:::
+:::
+
+[V-Dem: expert-coded indicators for every country since 1789. EDI: V-Dem's Electoral Democracy Index. Grey column: shown for context only; the warning-sign model never sees it.]{.caption-line}
+
+## My Primary Hypothesis
+
+::: {.kicker}
+H1 | the only confirmatory test
+:::
+
+::: {.claim}
+A model that sees only the warning signs can forecast whether a democracy will start backsliding within 1 year, and within 2 years, better than a "Lazy Forecaster", who just guesses the historical backsliding rate for similar democracies.
+:::
+
+::: {.terms}
+<div>**Warning signs:** 59 V-Dem indicators in eight groups (polarization, political violence, elite alignment, courts, legislatures, media, opposition, elections), drawn from Paxton's account of how democracies slid into fascism.</div>
+<div>**Backsliding starts:** an autocratization episode, a sustained fall in V-Dem's democracy score, as it could have been seen at that time.</div>
+<div>**Better** means it both ranks future cases higher than the Lazy Forecaster does (gain in PR-AUC / base rate), and its probabilities are more accurate (Brier skill above zero).</div>
+<div>**Pass rule:** both criteria, at both horizons (k = 1 and k = 2), with 95% intervals clear of zero, on a locked 2005-2024 test scored once. [The null: no better than the Lazy Forecaster.]{.muted}</div>
+:::
+
+## Ranks suspects, barely; misses on probabilities
+
+![](../../../reports/figures/talk/slides/h1_verdict.png){.fig}
+
+[H1 is not supported. Locked test, 2005-2024 (k = 1: 1,707 democracy-years, 53 onsets). Hollow dot: the interval includes zero.]{.caption-line}
+
+## The best predictor of decline is decline
+
+![](../../../reports/figures/talk/slides/slide_predicts_slide.png){.fig}
+
+[Locked test. Lift over chance with 95% intervals (log scale; 1 = random guessing). Breakdown: the democracy falls into autocracy outright.]{.caption-line}
+
+## The neural network peaked in rehearsal
+
+![](../../../reports/figures/talk/slides/winners_curse.png){.fig}
+
+[Rank of each model class by log loss (1 = best), warning signs only, onset of backsliding.]{.caption-line}
+
+## The takeaway and next steps
+
+::: {.claim}
+Warning signs pick suspects, but they do not beat base rates on probability. The strongest signal is a slide already under way.
+:::
+
+::: {.closing}
+::: {.cblock}
+
+- **Interwar hindcast:** trained only on post-1945 data, it put Germany in 1932 at 11%, about 11 times the interwar median; it missed Weimar's slide once it had begun.
+- **Present-day risk map:** origin 2025, with intervals; the two ridge models disagree by more than tenfold for some countries.
+- **Error disparities:** weakest for low-income democracies, where outside attention is lowest.
+
+:::
+::: {.cblock}
+
+- **New controls:** GDP and inflation (every V-Dem macro series ends before 2020), regional diffusion, election timing.
+- **New models:** hierarchical logits by region, survival models, multi-seed selection for the GRU.
+- **Tooling:** a Python port of V-Dem's episode coder (ERT) that matches the R original row for row.
+
+:::
+:::

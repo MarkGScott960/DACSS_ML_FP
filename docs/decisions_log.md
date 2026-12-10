@@ -54,6 +54,7 @@ Status: **D** decided · **P** pending (needs Mark's call before the pre-registr
 | D-37 | 2026-12-06 | D (transparency note) | **Smoke tests touched locked-window data in a scratch copy.** To check that notebooks 21-33 execute, the AI coding assistant ran them on a throwaway copy of the repository (temporary `prereg-v1` tag, 1 configuration per population instead of 39, *k* = 1 and 2 only). That run scored locked-window rows with these placeholder models, and the AI coding assistant saw one set of placeholder locked-window tables (H1/H5/H6/H3 for untuned models, plus the persistence baseline) while checking for errors. The scratch copy and its outputs are discarded; nothing was changed in the code, designs or hyperparameters because of them (all later edits were execution fixes: memory use, worker scheduling, plot error bars, event naming). Mark's own lockbox ledger is untouched. Recommend logging this in pre-registration section 10 before notebook 21 is run | Honest reporting of analyst exposure to locked-window data |
 | D-38 | 2026-12-06 | D (deviation from D-35) | **Leakage-gate pass rules revised after the first run failed.** Placebo: median (not mean) PR-AUC / base rate < 2, real model above the placebo 95th percentile, and placebo mean log loss worse than the real model's. Planted leak: the leaky model's pooled log loss must beat the real model's with a paired country-clustered 95% interval excluding 0 (instead of a 3x PR-AUC ratio). Both verdicts are stored in `results/dev/leakage_gate.json` (`d35_rule_passed`) | First run (22:21): truncation and split arithmetic passed; placebo failed only on its mean (ridge 2.03, GRU 3.26 vs cutoff 2; real 17.4 and 18.0 vs placebo 95th percentiles 4.4 and 8.5); planted leak 41.4x vs 17.4x (2.4x, rule 3x) while cutting log loss 0.0417 -> 0.0329. Check in the AI coding assistant's workspace (ridge, Check-in 4 setting, 40 permutations): placebo median 1.58, 68% below 2, max 7.6; purely random scores on the same rows average 1.43; placebo log loss 0.0516 vs real 0.0417. With 17 scored events the ratio is heavy-tailed, so a mean cutoff was the wrong statistic, and the 3x bar depended on the chosen leak noise. Revised before any locked scoring; Mark chose this option over keeping D-35 or investigating further |
 | D-39 | 2026-12-08 | D (post-lock display choice) | **The present-day map shows ridge clean and ridge full side by side, not the development winner.** D-29 named the clean development winner as the forecasting model for the demo; the locked test then showed that winner (the GRU) was the worst clean model (H6 log-loss intervals exclude 0 at *k* = 1-5). Ridge clean is the pre-specified H1 model; ridge full is shown because it adds the EDI's own trajectory, and that choice was made after seeing the locked results (the figure and talk say so). In-episode (stage-2) countries now get country-clustered bootstrap intervals too (200 refits). Notebook 34; notebook 31's outputs are kept unchanged. Nothing confirmatory changes | Showing the model the locked test discredited would contradict the talk's own result; plan 12 requires an interval on every displayed number |
+| D-40 | 2026-12-09 | D (known limitation; future work) | **No macroeconomic controls in any model; not added after the locked test.** The V-Dem v16 external indicators that carry macro data all end before the locked window (2020-2024): `e_gdppc`/`e_gdp`/`e_pop` 2019, `e_miinflat` 2010, `e_cow_imports`/`e_cow_exports` 2014, resource and oil income 2006, `e_civil_war` 2006, `e_miurbani` 2000 (0% coverage of locked democracy rows). Only population (`e_wb_pop`), life expectancy, fertility, child mortality and coups run through 2024. Adding a new source now would be a post-lock change, so the confirmatory models stay as preregistered and the gap is reported as a limitation. See note D-40 | Locked test already scored (2026-12-08); the reason for raising it is general best practice, not a diagnosed failure |
 
 ## Note D-07 · What does stage 1 predict? (pending)
 
@@ -150,3 +151,31 @@ Found in the zip-1 review (audits A7 and A7b, `era_proxy_flags.csv`, `window_cov
 ## Note D-12 · Party arm coverage
 
 `v2xpas_*` cover 1970–2019 and only about 16% of democracy country-years. A party arm fit on that subset will be small and will end before the locked window's last 5 years. It is already near the top of the cut order; consider cutting it outright once the power simulation is done.
+
+## Note D-40 - Missing macroeconomic controls (known limitation; future work)
+
+**What is missing.** No model includes economic growth, income level, inflation, trade or resource income. GDP per capita was the only planned macro predictor, and it was dropped in D-17b because `e_gdppc` ends in 2019 and its carry-forward feature was out of distribution in the locked window (note D-16).
+
+**Coverage check (2026-12-09, `cache/vdem_v16.parquet`, democracy rows by `v2x_regime`):**
+
+| Variable | Source | Last year | Coverage 1950-2019 | Coverage 2020-2024 |
+|---|---|---|---|---|
+| `e_gdppc`, `e_gdp`, `e_pop` | Fariss et al. | 2019 | 100% | 0% |
+| `e_miinflat` | Clio Infra | 2010 | 73% | 0% |
+| `e_cow_imports`, `e_cow_exports` | COW | 2014 | 83-85% | 0% |
+| `e_total_oil_income_pc` and related | Haber and Menaldo | 2006 | 63% | 0% |
+| `e_civil_war` | | 2006 | 63% | 0% |
+| `e_miurbani` | Clio Infra | 2000 | 52% | 0% |
+| `e_wb_pop` | World Bank | 2024 | 90% | 98% |
+| `e_pelifeex`, `e_miferrat`, `e_pechmor` | | 2025 | 100% | 99% |
+
+**Why it was not fixed.** The locked test was scored on 2026-12-08. Adding predictors and rescoring after seeing locked results would be an unplanned, results-informed change to the confirmatory models. The issue was raised as general best practice, not because a specific failure was traced to it.
+
+**What it may cost.** The literature links wealth and growth more strongly to democratic breakdown than to the start of an autocratization episode, so the omission is likely to matter more for stage 2 and H5 than for stage 1 and H1. Without macro controls, some predictive signal that is economic in origin may be absorbed by political indicators that move with it (for example, the 2020 shock), so feature-group attributions (H2, H4) should be read with this in mind. The error-disparity check (notebook 33) is consistent with this: clean ridge ranks events far worse in low-income democracies (PR-AUC / base rate 2.8) than in high-income ones (34.5), the group where economic shocks are most plausible as triggers. This is suggestive only; it was not tested.
+
+**Future work (not run).**
+1. Extend `e_gdppc` past 2019 by chaining World Bank WDI real GDP per capita growth (`NY.GDP.PCAP.KD.ZG`) onto the 2019 value, then build level and 1- and 3-year growth with the existing rules. Keeps full history and avoids a "years since observed" flag.
+2. A separate 1960-onward arm adding WDI CPI inflation (`FP.CPI.TOTL.ZG`). Pre-1960 rows cannot be imputed without recreating the era-proxy problem from note D-16.
+3. Penn World Table or the Maddison Project as alternatives; both end before 2024 in their current releases.
+Any of these would be pinned with a hash in the data manifest and scored as exploratory against a fresh window, not the current locked window.
+
